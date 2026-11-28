@@ -198,6 +198,8 @@ button { cursor: pointer; }
 .auth-card input:focus { border-color: var(--gold); }
 .auth-card button { width: 100%; margin-top: 20px; }
 .auth-card a { color: var(--gold); }
+.auth-card .auth-switch { width: auto; margin: 0; border: 0; padding: 0; background: none; color: var(--gold); font-size: 12px; font-weight: 700; letter-spacing: 0; text-transform: none; box-shadow: none; cursor: pointer; }
+.auth-card .auth-switch { width: auto; margin: 0; border: 0; padding: 0; background: none; color: var(--gold); font-size: 12px; font-weight: 700; letter-spacing: 0; text-transform: none; box-shadow: none; cursor: pointer; }
 .auth-message { margin-top: 13px; font-size: 12px; }
 
 @media (max-width: 860px) {
