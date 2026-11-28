@@ -89,6 +89,12 @@ button { cursor: pointer; }
 .invite-text strong { display: block; margin-top: 13px; font-family: 'Playfair Display',Georgia,serif; font-size: 32px; font-weight: 500; }
 .invite-text span { display: block; margin: 4px; color: var(--gold); font-family: Georgia,serif; font-size: 14px; font-style: italic; }
 .invite-date { position: absolute; bottom: 32px; left: 0; width: 100%; color: #f8e6be; text-align: center; font-size: 9px; letter-spacing: .22em; }
+.invite-midnight { background: radial-gradient(circle at 50% 26%,rgba(135,107,224,.46),transparent 28%),linear-gradient(150deg,#17112e,#080714 75%); }
+.invite-midnight .invite-arch { border-color: rgba(174,157,255,.62); }
+.invite-temple { background: radial-gradient(circle at 50% 28%,rgba(244,170,48,.42),transparent 28%),linear-gradient(150deg,#67401e,#211121 72%); }
+.invite-temple .invite-arch { border-color: rgba(255,198,94,.68); }
+.invite-marigold { background: radial-gradient(circle at 50% 28%,rgba(255,174,51,.43),transparent 28%),linear-gradient(150deg,#762f2a,#24111c 72%); }
+.invite-marigold .invite-arch { border-color: rgba(255,191,91,.68); }
 .phone-cta { display: block; margin: 12px 17px 18px; border: 1px solid rgba(255,191,22,.3); border-radius: 999px; padding: 9px; color: var(--gold); text-align: center; font-size: 8px; font-weight: 800; letter-spacing: .12em; }
 .floating-chip { position: absolute; z-index: 3; border: 1px solid rgba(255,191,22,.25); border-radius: 999px; padding: 8px 13px; background: rgba(18,12,33,.92); color: var(--gold); font-size: 8px; font-weight: 800; letter-spacing: .12em; }
 .floating-chip.top { top: 88px; right: 0; }

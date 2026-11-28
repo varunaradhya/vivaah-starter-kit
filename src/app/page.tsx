@@ -43,7 +43,7 @@ export default function Home() {
               <div className="hero-glow" /><span className="preview-hint">A LITTLE PREVIEW OF YOUR BIG DAY</span>
               <span className="floating-chip top">✦ MADE FOR YOUR STORY</span>
               <div className="phone-shell"><div className="phone-screen"><div className="phone-notch"/><div className="phone-bar"><span>9:41</span><span>••• ▰</span></div>
-                <div className="invite-art"><div className="invite-arch"/><div className="invite-stars">✦ ✧ ✦</div><div className="invite-text"><small>TOGETHER WITH THEIR FAMILIES</small><strong>{bride || 'Aarav'}</strong><span>&amp;</span><strong>{groom || 'Meera'}</strong></div><div className="invite-date">SAVE THE DATE · {dateLabel.toUpperCase()}</div></div>
+                <div className={`invite-art invite-${theme.toLowerCase()}`}><div className="invite-arch"/><div className="invite-stars">✦ ✧ ✦</div><div className="invite-text"><small>TOGETHER WITH THEIR FAMILIES</small><strong>{bride || 'Aarav'}</strong><span>&amp;</span><strong>{groom || 'Meera'}</strong></div><div className="invite-date">SAVE THE DATE · {dateLabel.toUpperCase()}</div></div>
                 <a className="phone-cta" href="#create-card">YOU ARE INVITED</a>
               </div></div>
               <span className="floating-chip bottom">♥ YOUR MOMENTS, BEAUTIFULLY TOLD</span>
