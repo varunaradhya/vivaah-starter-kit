@@ -27,6 +27,9 @@ export async function POST(request: Request) {
     const { data, error } = await supabase.auth.signUp({
       email: input.data.email,
       password: input.data.password,
+      options: {
+        emailRedirectTo: new URL('/auth/confirm', request.url).toString(),
+      },
     });
 
     if (error) {
