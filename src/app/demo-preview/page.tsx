@@ -41,6 +41,7 @@ export default function DemoPreviewPage() {
   const [sent, setSent] = useState(false);
   const audioContext = useRef<AudioContext | null>(null);
   const musicNodes = useRef<OscillatorNode[]>([]);
+  const musicOutputNodes = useRef<AudioNode[]>([]);
   const musicTimer = useRef<number | null>(null);
   const openingTimer = useRef<number | null>(null);
   const [countdown, setCountdown] = useState([12, 7, 27, 30]);
@@ -81,6 +82,7 @@ export default function DemoPreviewPage() {
     if (musicTimer.current) window.clearInterval(musicTimer.current);
     if (openingTimer.current) window.clearTimeout(openingTimer.current);
     musicNodes.current.forEach((node) => { try { node.stop(); } catch { /* already stopped */ } });
+    musicOutputNodes.current.forEach((node) => node.disconnect());
     void audioContext.current?.close();
   }, []);
 
@@ -91,53 +93,68 @@ export default function DemoPreviewPage() {
     audioContext.current = context;
     await context.resume();
     const master = context.createGain();
-    master.gain.value = 0.55;
-    master.connect(context.destination);
+    master.gain.setValueAtTime(0.0001, context.currentTime);
+    master.gain.exponentialRampToValueAtTime(0.34, context.currentTime + 1.2);
+    const warmth = context.createBiquadFilter();
+    warmth.type = 'lowpass';
+    warmth.frequency.value = 2400;
+    warmth.connect(master).connect(context.destination);
+    musicOutputNodes.current = [warmth, master];
 
-    const notes = [587.33, 659.25, 783.99, 659.25, 587.33, 523.25, 587.33, 440, 523.25, 587.33, 659.25, 523.25, 440, 392, 440, 523.25];
-    const beat = 0.36;
+    // A soft tanpura-like bed replaces the old staccato, metronomic beeps.
+    [146.83, 220, 293.66].forEach((frequency, index) => {
+      const drone = context.createOscillator();
+      const gain = context.createGain();
+      drone.type = index === 0 ? 'sine' : 'triangle';
+      drone.frequency.value = frequency;
+      gain.gain.value = index === 0 ? 0.055 : 0.018;
+      drone.connect(gain).connect(warmth);
+      drone.start();
+      musicNodes.current.push(drone);
+      musicOutputNodes.current.push(gain);
+    });
+
+    // Slow, breathy phrases leave space between notes and have no drum pulse.
+    const phrases = [
+      [440, 523.25, 587.33, 659.25, 587.33, 523.25, 493.88],
+      [440, 493.88, 523.25, 587.33, 523.25, 493.88, 440],
+    ];
+    let phraseNumber = 0;
     const playPhrase = () => {
-      const phraseStart = context.currentTime + 0.06;
-      notes.forEach((frequency, index) => {
-        const startAt = phraseStart + index * beat;
+      const phrase = phrases[phraseNumber++ % phrases.length];
+      const phraseStart = context.currentTime + 0.08;
+      phrase.forEach((frequency, index) => {
+        const startAt = phraseStart + index * 1.48;
+        const noteLength = 1.9;
         const oscillator = context.createOscillator();
         const envelope = context.createGain();
-        const warmth = context.createOscillator();
-        const warmthGain = context.createGain();
-        oscillator.type = 'triangle';
+        const vibrato = context.createOscillator();
+        const vibratoDepth = context.createGain();
+        oscillator.type = 'sine';
         oscillator.frequency.setValueAtTime(frequency, startAt);
-        warmth.type = 'sine';
-        warmth.frequency.setValueAtTime(frequency * 2, startAt);
+        oscillator.frequency.linearRampToValueAtTime(frequency * 1.012, startAt + 0.55);
+        oscillator.frequency.linearRampToValueAtTime(frequency, startAt + noteLength);
+        vibrato.type = 'sine';
+        vibrato.frequency.value = 4.8;
+        vibratoDepth.gain.value = 2.5;
+        vibrato.connect(vibratoDepth).connect(oscillator.detune);
         envelope.gain.setValueAtTime(0.0001, startAt);
-        envelope.gain.exponentialRampToValueAtTime(0.24, startAt + 0.035);
-        envelope.gain.exponentialRampToValueAtTime(0.0001, startAt + beat * 0.92);
-        warmthGain.gain.setValueAtTime(0.0001, startAt);
-        warmthGain.gain.exponentialRampToValueAtTime(0.035, startAt + 0.025);
-        warmthGain.gain.exponentialRampToValueAtTime(0.0001, startAt + beat * 0.7);
-        oscillator.connect(envelope).connect(master);
-        warmth.connect(warmthGain).connect(master);
+        envelope.gain.exponentialRampToValueAtTime(0.075, startAt + 0.42);
+        envelope.gain.setValueAtTime(0.075, startAt + 1.08);
+        envelope.gain.exponentialRampToValueAtTime(0.0001, startAt + noteLength);
+        oscillator.connect(envelope).connect(warmth);
         oscillator.start(startAt);
-        warmth.start(startAt);
-        oscillator.stop(startAt + beat);
-        warmth.stop(startAt + beat);
-        musicNodes.current.push(oscillator, warmth);
+        vibrato.start(startAt);
+        oscillator.stop(startAt + noteLength + 0.04);
+        vibrato.stop(startAt + noteLength + 0.04);
+        musicNodes.current.push(oscillator, vibrato);
         oscillator.onended = () => { musicNodes.current = musicNodes.current.filter((node) => node !== oscillator); oscillator.disconnect(); envelope.disconnect(); };
-        warmth.onended = () => { musicNodes.current = musicNodes.current.filter((node) => node !== warmth); warmth.disconnect(); warmthGain.disconnect(); };
+        vibrato.onended = () => { musicNodes.current = musicNodes.current.filter((node) => node !== vibrato); vibrato.disconnect(); vibratoDepth.disconnect(); };
       });
     };
 
-    [146.83, 220].forEach((frequency) => {
-      const oscillator = context.createOscillator();
-      const gain = context.createGain();
-      oscillator.type = 'sine';
-      oscillator.frequency.value = frequency;
-      gain.gain.value = 0.028;
-      oscillator.connect(gain).connect(master);
-      oscillator.start();
-      musicNodes.current.push(oscillator);
-    });
     playPhrase();
-    musicTimer.current = window.setInterval(playPhrase, notes.length * beat * 1000);
+    musicTimer.current = window.setInterval(playPhrase, 11_200);
     setMusicOn(true);
   }
 
@@ -146,6 +163,8 @@ export default function DemoPreviewPage() {
     musicTimer.current = null;
     musicNodes.current.forEach((node) => { try { node.stop(); } catch { /* already stopped */ } });
     musicNodes.current = [];
+    musicOutputNodes.current.forEach((node) => node.disconnect());
+    musicOutputNodes.current = [];
     setMusicOn(false);
   }
 
@@ -248,7 +267,7 @@ export default function DemoPreviewPage() {
         <footer className="demo-footer">ADITI &amp; KARAN &nbsp; WITH BEST WISHES 🙏<br/><span>Beautiful wedding websites crafted with ❤️ by <Link href="/">GetShaadilink.in</Link></span></footer>
       </div>}
 
-      <div className="demo-floating-controls"><button aria-label={musicOn ? 'Pause music' : 'Play classical background music'} aria-pressed={musicOn} title={musicOn?'Pause music':'Play classical background music'} onClick={() => void toggleMusic()}>{musicOn ? '♫' : '♪'}</button><a href={`https://wa.me/?text=${shareText}`} target="_blank" rel="noreferrer">WHATSAPP INVITE</a><button onClick={() => void copyInvitation()}>{copied ? 'LINK COPIED ✓' : 'COPY LINK'}</button></div>
+      <div className="demo-floating-controls"><button aria-label={musicOn ? 'Pause music' : 'Play wedding music'} aria-pressed={musicOn} title={musicOn?'Pause music':'Play wedding music'} onClick={() => void toggleMusic()}>{musicOn ? '♫' : '♪'}</button><a href={`https://wa.me/?text=${shareText}`} target="_blank" rel="noreferrer">WHATSAPP INVITE</a><button onClick={() => void copyInvitation()}>{copied ? 'LINK COPIED ✓' : 'COPY LINK'}</button></div>
       <div className="demo-music-bars" aria-hidden="true">{[0,1,2,3,4].map((bar)=><i key={bar} className={musicOn?'playing':''}/>)}</div>
     </main>
   );

@@ -97,7 +97,8 @@ describe('interactive invitation preview', () => {
     });
     const makeOscillator = () => ({
       type: 'sine',
-      frequency: { value: 0, setValueAtTime: jest.fn() },
+      frequency: { value: 0, setValueAtTime: jest.fn(), linearRampToValueAtTime: jest.fn() },
+      detune: { value: 0 },
       connect: jest.fn((target: unknown) => target),
       start: jest.fn(),
       stop: jest.fn(),
@@ -111,13 +112,14 @@ describe('interactive invitation preview', () => {
       resume: jest.fn().mockResolvedValue(undefined),
       close: jest.fn().mockResolvedValue(undefined),
       createGain: jest.fn(makeGain),
+      createBiquadFilter: jest.fn(() => ({ type: 'lowpass', frequency: { value: 0 }, connect: jest.fn((target: unknown) => target), disconnect: jest.fn() })),
       createOscillator: jest.fn(() => { const oscillator = makeOscillator(); oscillators.push(oscillator); return oscillator; }),
     };
     class FakeAudioContext { constructor() { return audio as unknown as FakeAudioContext; } }
     Object.defineProperty(window, 'AudioContext', { configurable: true, writable: true, value: FakeAudioContext });
 
     render(<DemoPreviewPage />);
-    fireEvent.click(screen.getByRole('button', { name: 'Play classical background music' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Play wedding music' }));
     await waitFor(() => expect(screen.getByRole('button', { name: 'Pause music' })).toHaveAttribute('aria-pressed', 'true'));
     expect(audio.resume).toHaveBeenCalled();
     expect(oscillators.length).toBeGreaterThan(10);
