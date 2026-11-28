@@ -57,6 +57,16 @@ describe('GetShaadiLink homepage interactions', () => {
 });
 
 describe('interactive invitation preview', () => {
+  it.each(['jaipur', 'diya', 'lotus', 'elephant', 'thread', 'garland'] as const)('loads the %s cover and its own opening motif', (theme) => {
+    window.history.replaceState({}, '', `/demo-preview?theme=${theme}`);
+    const { container, unmount } = render(<DemoPreviewPage />);
+    const page = container.querySelector('.demo-page');
+    expect(page).toHaveAttribute('data-theme', theme);
+    expect(page?.querySelector(`.ceremony-${theme}`)).toBeInTheDocument();
+    unmount();
+    window.history.replaceState({}, '', '/');
+  });
+
   it('opens the invitation, advances the gallery, and adds a blessing locally', async () => {
     render(<DemoPreviewPage />);
     fireEvent.click(screen.getByRole('button', { name: /OPEN PALACE DOORS/ }));
