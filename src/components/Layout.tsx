@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 
@@ -7,22 +8,25 @@ export default function Layout({ children, title }: { children: ReactNode; title
       <header className="site-header">
         <div className="site-header-inner">
           <Link href="/" className="brand-mark" aria-label="GetShaadiLink home">
-            <span className="brand-symbol" aria-hidden="true">✦</span>
-            <span>GET<span className="brand-gold">SHAADI</span>LINK</span>
+            <Image src="https://getshaadilink.in/logo_transparent.png" alt="" width={28} height={28} unoptimized />
+            <span>GET <span className="brand-gold">SHAADI</span> LINK</span>
           </Link>
-          <Link className="manage-card-link" href="/login">↗ <span>Manage Card</span></Link>
+          <Link className="manage-card-link" href="/login"><span aria-hidden="true">🔑</span> Manage Card</Link>
         </div>
       </header>
       {children}
       <footer className="site-footer">
-        <Link href="/" className="brand-mark"><span className="brand-symbol" aria-hidden="true">✦</span><span>GET<span className="brand-gold">SHAADI</span>LINK</span></Link>
-        <p>Beautiful invitations for moments that matter.</p>
-        <div className="footer-links">
-          <Link href="/pricing">Pricing</Link>
-          <Link href="/faq">FAQs</Link>
-          <Link href="/login">Manage card</Link>
-        </div>
-        <small>© {new Date().getFullYear()} GetShaadiLink · Made with love in Bengaluru, India</small>
+        <div className="footer-sparkles" aria-hidden="true">🌸　✦　🌸</div>
+        <Link href="/" className="brand-mark footer-brand" aria-label="GetShaadiLink home">
+          <Image src="https://getshaadilink.in/logo_transparent.png" alt="" width={32} height={32} unoptimized />
+          <span>GET <span className="brand-gold">SHAADI</span> LINK</span>
+        </Link>
+        <p>Premium Interactive Digital Wedding Invitations</p>
+        <a className="footer-instagram" href="https://instagram.com/getshaadilink.in" target="_blank" rel="noreferrer">FOLLOW US ON INSTAGRAM</a>
+        <nav className="footer-links" aria-label="Footer navigation">
+          <Link href="/pricing">Pricing Details</Link><i>•</i><Link href="/faq">Terms &amp; FAQs</Link><i>•</i><Link href="/faq">Privacy Policy</Link><i>•</i><Link href="/pricing">Refund/Cancellation</Link><i>•</i><a href="mailto:hello@getshaadilink.in">Contact Us</a>
+        </nav>
+        <small>© {new Date().getFullYear()} SHAADILINK · GETSHAADILINK.IN · MADE WITH ❤️ IN BENGALURU 🇮🇳</small>
       </footer>
     </div>
   );
