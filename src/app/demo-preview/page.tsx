@@ -27,6 +27,7 @@ const samples: Record<string, { names: [string, string]; date: string; city: str
 export default function DemoPreviewPage() {
   const [sample, setSample] = useState(samples.elephant);
   const [entered, setEntered] = useState(false);
+  const [paperStage, setPaperStage] = useState(false);
   const [opening, setOpening] = useState(false);
   const [musicOn, setMusicOn] = useState(false);
   const [photoIndex, setPhotoIndex] = useState(0);
@@ -47,6 +48,17 @@ export default function DemoPreviewPage() {
   useEffect(() => {
     const theme = new URLSearchParams(window.location.search).get('theme');
     if (theme && samples[theme]) setSample(samples[theme]);
+  }, []);
+
+  useEffect(() => {
+    const updateStage = () => setPaperStage(window.scrollY > window.innerHeight * 0.72);
+    updateStage();
+    window.addEventListener('scroll', updateStage, { passive: true });
+    window.addEventListener('resize', updateStage);
+    return () => {
+      window.removeEventListener('scroll', updateStage);
+      window.removeEventListener('resize', updateStage);
+    };
   }, []);
 
   useEffect(() => {
@@ -176,7 +188,7 @@ export default function DemoPreviewPage() {
   const shareText = encodeURIComponent(`You are invited to celebrate ${bride} & ${groom}’s wedding!`);
 
   return (
-    <main className={`demo-page ${entered ? 'demo-entered' : ''} ${opening ? 'demo-opening' : ''}`}>
+    <main className={`demo-page ${entered ? 'demo-entered' : ''} ${paperStage ? 'demo-paper-stage' : ''} ${opening ? 'demo-opening' : ''}`}>
       <div className="demo-preview-bar"><span>💡 &nbsp; LIVE PREVIEW MODE (SAVE 40% ACTIVE)</span><Link href="/" className="demo-close">✕ Close Preview</Link></div>
 
       {!entered ? <section className="demo-cover-wrap" aria-label="Wedding invitation cover preview">
@@ -187,7 +199,7 @@ export default function DemoPreviewPage() {
             <div className="demo-cover-kicker">✦ YOU&apos;RE INVITED ✦</div>
             <h1>{bride}</h1><span className="demo-weds">WEDS</span><h1>{groom}</h1>
             <div className="demo-countdown" aria-label="Wedding countdown">{countdown.map((value,index)=><span key={index}><b>{String(value).padStart(index===0?3:2,'0')}</b><small>{['DAYS','HRS','MIN','SEC'][index]}</small></span>).flatMap((item,index)=>index===countdown.length-1?[item]:[item,<i key={`sep-${index}`}>:</i>])}</div>
-            <button className="demo-enter-button" disabled={opening} onClick={() => void openPalace()}>{opening ? '✦ &nbsp; UNVEILING INVITATION...' : '🚪 &nbsp; OPEN PALACE DOORS'}</button>
+            <button className="demo-enter-button" disabled={opening} onClick={() => void openPalace()}>{opening ? '✦ UNVEILING INVITATION...' : '🚪 OPEN PALACE DOORS'}</button>
           </div>
           <div className="demo-cover-bottom">📍 {sample.date} &nbsp; • &nbsp; {sample.city}</div>
         </div>
@@ -221,7 +233,7 @@ export default function DemoPreviewPage() {
 
         <section className="demo-paper-card demo-story-card"><span className="demo-section-eyebrow">OUR STORY</span><p>“ We first met on a beautiful afternoon, sharing a quiet moment and a smile. What began as an accidental meeting soon blossomed into a wonderful journey of shared dreams, laughter, and support. Today, we are taking our most beautiful step forward, together. ”</p></section>
 
-        <section className="demo-paper-card demo-couple-card"><span className="demo-section-eyebrow">MEET THE COUPLE</span><div className="demo-flower-row">🧡 💛 🧡 💛 🧡 💛 🧡 💛 🧡</div><div className="demo-couple-photos"><figure><img src={photos[1]} alt="Aditi"/><figcaption>Aditi</figcaption></figure><figure><img src={photos[0]} alt="Karan"/><figcaption>Karan</figcaption></figure></div><b className="demo-together">💖 TOGETHER FOREVER</b><p className="demo-romance">SCROLL DOWN TO WALK CLOSER<br/>HOPELESS ROMANTICS · SOUL MATES · BEST FRIENDS · FOREVER &amp; ALWAYS</p></section>
+        <section className="demo-paper-card demo-couple-card"><span className="demo-section-eyebrow">MEET THE COUPLE</span><div className="demo-flower-row" aria-hidden="true">🧡 💛 🧡 💛 🧡 💛 🧡 💛 🧡</div><div className="demo-couple-photos"><figure><img src={photos[1]} alt="Karan"/><figcaption>Karan</figcaption></figure><figure><img src={photos[2]} alt="Aditi"/><figcaption>Aditi</figcaption></figure></div><b className="demo-together">💖 ROYAL UNION</b><p className="demo-romance">SCROLL TO WALK UNDER CANOPY<br/>HOPELESS ROMANTICS · SOUL MATES · BEST FRIENDS · FOREVER &amp; ALWAYS</p></section>
 
         <section className="demo-paper-card demo-sacred-card"><span className="demo-section-eyebrow">OUR SACRED MOMENT</span><div className="demo-sacred-image"><img src={photos[0]} alt="Couple Sacred Moment"/><span>Made for Each Other</span></div><p>SCROLL TO POP PHOTO OUT OF FRAME</p></section>
 

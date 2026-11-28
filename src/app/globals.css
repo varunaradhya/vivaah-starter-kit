@@ -614,6 +614,104 @@ body { background:#0c0717; color:#f3efe0; font-family:Inter,Arial,sans-serif; }
 @keyframes demo-equalizer { from { height:4px; } to { height:18px; } }
 @media (max-width:600px) { .demo-preview-bar { min-height:50px; gap:9px; font-size:9px; }.demo-close { padding:7px 10px; font-size:9px; }.demo-cover-card { height:min(616px,calc(100svh - 92px)); min-height:450px; }.demo-invitation { padding:14px 12px; }.demo-welcome-card { min-height:430px; }.demo-paper-card { border-radius:22px; padding:22px 18px; }.demo-floating-controls { right:8px; bottom:8px; gap:5px; }.demo-floating-controls button,.demo-floating-controls a { min-height:34px; padding:0 9px; font-size:7px; }.demo-floating-controls button:first-child { width:34px; }.demo-gallery-frame { height:430px; }.demo-sacred-image { height:430px; } }
 
+/* Reference invitation: a portrait palace cover opens into a full-bleed photo scene,
+   then transitions into a patterned paper invitation as guests scroll. */
+.demo-page { position:relative; isolation:isolate; background:#faf7f0; }
+.demo-page::before { position:fixed; inset:-2%; z-index:0; background-position:center 39%; background-size:cover; content:""; opacity:0; pointer-events:none; transform:scale(1.025); transition:opacity .9s ease,background-image .7s ease; }
+.demo-page.demo-entered:not(.demo-paper-stage)::before { background-image:linear-gradient(180deg,rgba(37,24,18,.2),rgba(49,30,20,.34)),url('https://getshaadilink.in/samples/couple_realistic.png'); opacity:1; animation:demo-scene-drift 22s ease-in-out infinite alternate; }
+.demo-page.demo-entered.demo-paper-stage::before { background-color:#fbf8f1; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='90' viewBox='0 0 180 90'%3E%3Cpath d='M-20 14 C10 2 28 2 58 14 S106 26 136 14 S184 2 210 14 M-20 42 C10 30 28 30 58 42 S106 54 136 42 S184 30 210 42 M-20 70 C10 58 28 58 58 70 S106 82 136 70 S184 58 210 70' fill='none' stroke='%23e9dfd0' stroke-width='1.4'/%3E%3Ccircle cx='24' cy='31' r='2' fill='%23e9c876' opacity='.65'/%3E%3Ccircle cx='154' cy='59' r='2' fill='%23e9c876' opacity='.65'/%3E%3C/svg%3E"); background-repeat:repeat; background-size:180px 90px; opacity:1; transform:none; animation:demo-paper-float 30s linear infinite; }
+.demo-page.demo-entered .demo-cover-wrap { display:none; }
+.demo-page.demo-entered .demo-invitation { position:relative; z-index:1; width:min(544px,calc(100% - 32px)); padding:26px 0 15px; }
+.demo-page.demo-entered:not(.demo-paper-stage) .demo-invitation { min-height:calc(100svh - 53px); }
+.demo-page.demo-entered .demo-welcome-card { min-height:min(474px,calc(100svh - 180px)); margin-top:0; border-color:rgba(255,255,255,.6); background:rgba(255,253,249,.9); box-shadow:0 26px 80px rgba(34,19,12,.22); backdrop-filter:blur(8px); }
+.demo-page.demo-entered .demo-paper-card { border-color:rgba(224,215,201,.85); background:rgba(255,255,255,.94); box-shadow:0 16px 42px rgba(88,64,41,.09); }
+.demo-page.demo-entered .demo-lagna { min-height:484px; }
+.demo-page.demo-entered .demo-section-eyebrow { color:#ab8a5a; }
+.demo-page.demo-entered .demo-welcome-card h1 { color:#8a3a1a; font-family:'Cormorant Garamond','Playfair Display',Georgia,serif; font-size:clamp(46px,10vw,68px); font-weight:500; font-style:italic; line-height:.98; }
+.demo-page.demo-entered .demo-welcome-card h1 i { display:block; margin:12px 0; color:#b99b6b; font-family:Inter,Arial,sans-serif; font-size:11px; letter-spacing:.25em; }
+.demo-page.demo-entered .demo-welcome-card p,.demo-page.demo-entered .demo-story-card>p { color:#8a6c57; font-family:'Cormorant Garamond',Georgia,serif; font-size:18px; }
+.demo-page.demo-entered .demo-ornament { color:#8a3a1a; font-size:29px; }
+.demo-page.demo-entered .demo-welcome-card>a { margin-top:34px; color:#a0845d; font-size:8px; letter-spacing:.3em; }
+.demo-page.demo-entered .demo-lagna h2 { color:#a48c68; font-family:'Cormorant Garamond',Georgia,serif; font-size:13px; font-weight:500; letter-spacing:.1em; text-transform:uppercase; }
+.demo-page.demo-entered .demo-lagna p { margin:16px 0; color:#8a3a1a; font-family:'Cormorant Garamond',Georgia,serif; font-size:16px; font-style:italic; }
+.demo-page.demo-entered .demo-lagna p b { display:inline-block; margin-bottom:5px; color:#ae9472; font-family:Inter,Arial,sans-serif; font-size:9px; font-weight:500; letter-spacing:.2em; }
+.demo-page.demo-entered .demo-divider { color:#c4aa7b; }
+.demo-page.demo-entered .demo-event-card { min-height:0; }
+.demo-page.demo-entered .demo-event { grid-template-columns:58px 1fr; gap:18px; margin:12px 0; padding:17px 0 22px; }
+.demo-page.demo-entered .demo-event-icon { width:48px; height:48px; color:#9c7744; }
+.demo-page.demo-entered .demo-event h3 { color:#8a3a1a; font-family:'Cormorant Garamond',Georgia,serif; font-size:25px; }
+.demo-page.demo-entered .demo-event b { color:#a48259; font-size:10px; letter-spacing:.04em; }
+.demo-page.demo-entered .demo-event p { color:#826d58; font-family:'Cormorant Garamond',Georgia,serif; font-size:15px; }
+.demo-page.demo-entered .demo-couple-photos figure { perspective:900px; }
+.demo-page.demo-entered .demo-couple-photos img { border:7px solid #fff; border-radius:140px 140px 12px 12px; transition:transform .65s cubic-bezier(.2,.75,.25,1),box-shadow .65s; }
+.demo-page.demo-entered .demo-couple-photos figure:first-child img { transform:rotate(-4deg) translateY(8px); }
+.demo-page.demo-entered .demo-couple-photos figure:last-child img { transform:rotate(4deg) translateY(-4px); }
+.demo-page.demo-entered .demo-couple-photos figure:hover img { transform:translateY(-8px) rotateY(-7deg) rotateZ(0) scale(1.035); box-shadow:0 22px 42px rgba(75,43,28,.23); }
+.demo-page.demo-entered .demo-sacred-image { overflow:visible; transform:perspective(1300px) rotateX(2deg); transition:transform .7s,box-shadow .7s; }
+.demo-page.demo-entered .demo-sacred-image img { border-radius:inherit; transform:translateZ(30px) scale(.98); transition:transform .8s cubic-bezier(.2,.7,.2,1); }
+.demo-page.demo-entered .demo-sacred-image:hover { transform:perspective(1300px) rotateX(0) translateY(-4px); box-shadow:0 24px 50px rgba(87,55,30,.22); }
+.demo-page.demo-entered .demo-sacred-image:hover img { transform:translateZ(48px) scale(1.02); }
+.demo-page.demo-entered .demo-gallery-frame { height:544px; border:10px solid #fff; border-radius:8px; transform:perspective(1200px) rotateY(-1deg); transition:transform .65s,box-shadow .65s; }
+.demo-page.demo-entered .demo-gallery-frame:hover { transform:perspective(1200px) rotateY(0) translateY(-5px); box-shadow:0 26px 52px rgba(82,54,32,.22); }
+.demo-page.demo-entered .demo-blessings-card { min-height:0; }
+.demo-page.demo-entered .demo-floating-controls { right:50%; bottom:0; width:min(672px,100%); min-height:64px; justify-content:space-evenly; gap:16px; padding:8px 18px max(8px,env(safe-area-inset-bottom)); background:rgba(255,253,249,.96); box-shadow:0 -8px 28px rgba(55,38,25,.1); transform:translateX(50%); backdrop-filter:blur(14px); }
+.demo-page.demo-entered .demo-floating-controls button,.demo-page.demo-entered .demo-floating-controls a { min-height:40px; padding-inline:18px; color:#76553f; font-size:9px; }
+.demo-page.demo-entered .demo-floating-controls a { border-color:#0b8b64; background:#0b8b64; color:#fff; }
+.demo-page.demo-entered .demo-floating-controls button:first-child { width:40px; padding:0; }
+.demo-page.demo-entered .demo-music-bars { right:calc(50% - 360px); bottom:75px; }
+.demo-page.demo-entered .demo-footer { padding-bottom:92px; }
+.demo-page.demo-entered .demo-paper-card,.demo-page.demo-entered .demo-welcome-card { animation:demo-card-reveal .72s cubic-bezier(.18,.7,.25,1) both; }
+.demo-opening .demo-cover-card { transform:perspective(1600px) rotateY(-2deg) scale(.985); box-shadow:0 32px 90px rgba(80,49,29,.38); }
+.demo-opening .demo-cover-glass { opacity:0; transform:translateY(-18px) scale(.97); transition:opacity .45s,transform .65s; }
+.demo-entered .demo-preview-bar { background:#9a421b; }
+.demo-entered .demo-cover-card { display:none; }
+.demo-cover-wrap { transition:opacity .7s,transform .85s; }
+.demo-opening .demo-cover-wrap { opacity:0; transform:scale(1.035); pointer-events:none; }
+.demo-cover-card { width:min(390px,calc(100vw - 30px)); height:min(604px,calc(100svh - 104px)); min-height:468px; border-radius:30px; box-shadow:0 28px 80px rgba(75,45,28,.24),0 0 0 1px rgba(255,255,255,.4); }
+.demo-cover-photo { background-position:center 37%; animation:demo-photo-arrive 2.2s cubic-bezier(.2,.65,.2,1) both,demo-photo-breathe 12s ease-in-out 2.2s infinite alternate; }
+.demo-cover-card::before { border:9px solid rgba(255,246,220,.22); }
+.demo-cover-kicker { margin:0 0 20px; font-family:Inter,Arial,sans-serif; font-size:8px; letter-spacing:.28em; }
+.demo-cover-glass h1 { font-family:'Cormorant Garamond','Playfair Display',Georgia,serif; font-size:clamp(54px,13vw,76px); font-weight:500; line-height:.95; }
+.demo-weds { margin:11px 0 5px; font-size:10px; letter-spacing:.27em; }
+.demo-countdown { gap:9px; margin-top:28px; }
+.demo-countdown span { min-width:37px; }
+.demo-countdown b { font-family:'Cormorant Garamond',Georgia,serif; font-size:25px; }
+.demo-countdown small { font-size:7px; letter-spacing:.15em; }
+.demo-palace-doors { right:10%; bottom:8.5%; left:10%; height:25%; perspective:1200px; }
+.demo-palace-door { border:2px solid #d6a84b; background:linear-gradient(135deg,#843b23,#5d281c 56%,#984629); box-shadow:inset 0 0 0 5px rgba(255,224,141,.17),inset 0 0 26px rgba(31,11,8,.4),0 8px 22px rgba(35,13,6,.24); }
+.demo-palace-door::before { content:'♧'; font-size:clamp(26px,6vw,40px); }
+.demo-palace-door::after { inset:9% 9%; border:1px dotted rgba(255,213,114,.85); }
+.demo-palace-door.left::after { border-radius:100% 0 0 0; }
+.demo-palace-door.right::after { border-radius:0 100% 0 0; }
+.demo-opening .demo-palace-door.left { transform:rotateY(-102deg); opacity:.08; }
+.demo-opening .demo-palace-door.right { transform:rotateY(102deg); opacity:.08; }
+.demo-enter-button { bottom:19%; border:0; border-radius:999px; padding:12px 22px; background:rgba(150,57,23,.88); font-size:10px; letter-spacing:.08em; }
+.demo-cover-bottom { bottom:5.5%; font-size:8px; letter-spacing:.16em; }
+.demo-watermark { margin-top:10px; }
+.demo-page:not(.demo-entered) .demo-floating-controls,.demo-page:not(.demo-entered) .demo-music-bars { display:none; }
+.demo-page:not(.demo-entered) .demo-cover-glass { z-index:5; background:linear-gradient(180deg,rgba(28,18,13,.26),rgba(20,17,16,.08) 66%,transparent); pointer-events:none; }
+.demo-page:not(.demo-entered) .demo-enter-button { bottom:7%; pointer-events:auto; }
+@keyframes demo-scene-drift { from { background-position:50% 39%; } to { background-position:52% 45%; } }
+@keyframes demo-paper-float { from { background-position:0 0; } to { background-position:180px 90px; } }
+@keyframes demo-photo-breathe { from { transform:scale(1); } to { transform:scale(1.045); } }
+@keyframes demo-card-reveal { from { opacity:.68; transform:translateY(18px) perspective(1300px) rotateX(1.8deg); } to { opacity:1; transform:translateY(0) perspective(1300px) rotateX(0); } }
+@media (max-width:600px) {
+  .demo-page.demo-entered .demo-invitation { width:calc(100% - 24px); padding:15px 0 12px; }
+  .demo-cover-card { height:min(604px,calc(100svh - 92px)); min-height:440px; }
+  .demo-page.demo-entered .demo-welcome-card { min-height:min(430px,calc(100svh - 150px)); }
+  .demo-page.demo-entered .demo-lagna { min-height:460px; }
+  .demo-page.demo-entered .demo-gallery-frame { height:430px; }
+  .demo-page.demo-entered .demo-floating-controls { min-height:56px; gap:5px; padding-inline:8px; }
+  .demo-page.demo-entered .demo-floating-controls button,.demo-page.demo-entered .demo-floating-controls a { min-height:36px; padding-inline:10px; font-size:7px; }
+  .demo-page.demo-entered .demo-floating-controls button:first-child { width:36px; padding:0; }
+  .demo-page.demo-entered .demo-music-bars { right:12px; bottom:64px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .demo-page::before,.demo-page.demo-entered::before,.demo-page.demo-entered .demo-paper-card,.demo-page.demo-entered .demo-welcome-card,.demo-cover-photo { animation:none!important; }
+  .demo-opening .demo-cover-wrap { opacity:0; }
+  .demo-palace-door,.demo-cover-photo,.demo-cover-glass,.demo-sacred-image,.demo-gallery-frame { transition-duration:.01ms!important; }
+}
+
 /* Match the reference site's measured font pair and hero wrapping. */
 .ref-hero { grid-template-columns:minmax(0,7fr) minmax(360px,4fr); gap:80px; }
 .ref-intro-copy { width:min(576px,100%); max-width:576px; font-family:'Cormorant Garamond',Georgia,serif; font-size:16px; letter-spacing:.025em; line-height:26px; }
