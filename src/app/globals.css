@@ -1,8 +1,8 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Great+Vibes&family=Inter:wght@400;500;600;700;800&family=Marcellus&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
-
-@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Inter:wght@400;500;600;700;800&family=Marcellus&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap');
 
 :root {
   color-scheme: dark;
@@ -613,3 +613,41 @@ body { background:#0c0717; color:#f3efe0; font-family:Inter,Arial,sans-serif; }
 @keyframes demo-photo-arrive { from { transform:scale(1.06); filter:saturate(.7); } to { transform:scale(1); filter:saturate(1); } }
 @keyframes demo-equalizer { from { height:4px; } to { height:18px; } }
 @media (max-width:600px) { .demo-preview-bar { min-height:50px; gap:9px; font-size:9px; }.demo-close { padding:7px 10px; font-size:9px; }.demo-cover-card { height:min(616px,calc(100svh - 92px)); min-height:450px; }.demo-invitation { padding:14px 12px; }.demo-welcome-card { min-height:430px; }.demo-paper-card { border-radius:22px; padding:22px 18px; }.demo-floating-controls { right:8px; bottom:8px; gap:5px; }.demo-floating-controls button,.demo-floating-controls a { min-height:34px; padding:0 9px; font-size:7px; }.demo-floating-controls button:first-child { width:34px; }.demo-gallery-frame { height:430px; }.demo-sacred-image { height:430px; } }
+
+/* Match the reference site's measured font pair and hero wrapping. */
+.ref-hero { grid-template-columns:minmax(0,7fr) minmax(360px,4fr); gap:80px; }
+.ref-intro-copy { width:min(576px,100%); max-width:576px; font-family:'Cormorant Garamond',Georgia,serif; font-size:16px; letter-spacing:.025em; line-height:26px; }
+.ref-section-intro,.ref-process-card p,.ref-builder-lede,.ref-photo-copy,.ref-theme-card>p,.ref-feature-card p,.ref-faq-list details p,.ref-more-help { font-family:'Cormorant Garamond',Georgia,serif; }
+.ref-section-intro { max-width:730px; font-size:12px; line-height:1.625; }
+.ref-process-card p { font-size:12px; line-height:1.625; }
+.ref-builder-lede { font-size:12px; line-height:1.625; }
+.ref-photo-copy { font-size:12px; }
+.ref-theme-card>p { font-size:11px; }
+.ref-feature-card p { font-size:11px; }
+.ref-faq-list details p { font-size:12px; line-height:1.625; }
+.ref-more-help { font-size:14px; }
+.ref-mini-invite strong,.ref-live-card-copy strong,.ref-theme-invite-copy strong { font-family:'Great Vibes','Playfair Display',serif; font-weight:400; }
+.demo-cover-card { isolation:isolate; }
+.demo-cover-photo { transform-origin:center 70%; transition:filter .8s,transform 1.3s; }
+.demo-palace-doors { position:absolute; right:11%; bottom:11%; left:11%; z-index:4; display:flex; height:26%; perspective:900px; pointer-events:none; }
+.demo-palace-door { position:relative; width:50%; height:100%; border:2px solid #d4a53f; background:linear-gradient(135deg,#9d3d16,#6d2512 54%,#aa481d); box-shadow:inset 0 0 0 6px rgba(255,210,95,.13),inset 0 0 24px rgba(31,11,8,.35),0 5px 20px rgba(35,13,6,.22); transition:transform 1.05s cubic-bezier(.2,.7,.2,1),opacity .65s; }
+.demo-palace-door::before { position:absolute; top:14%; left:50%; color:#f3d171; content:'❀'; font-size:clamp(18px,5vw,35px); transform:translateX(-50%); text-shadow:0 2px 7px rgba(29,10,7,.5); }
+.demo-palace-door::after { position:absolute; inset:13% 12%; border:1px solid rgba(255,213,114,.72); content:""; }
+.demo-palace-door.left { transform-origin:left center; border-radius:12px 2px 2px 8px; }
+.demo-palace-door.right { transform-origin:right center; border-radius:2px 12px 8px 2px; }
+.demo-palace-door.left::after { border-radius:80% 0 0 0; }
+.demo-palace-door.right::after { border-radius:0 80% 0 0; }
+.demo-palace-door.left::marker,.demo-palace-door.right::marker { content:""; }
+.demo-palace-door.left { background-image:radial-gradient(circle at 84% 50%,#e4bf5f 0 3px,transparent 4px),linear-gradient(135deg,#9d3d16,#6d2512 54%,#aa481d); }
+.demo-palace-door.right { background-image:radial-gradient(circle at 16% 50%,#e4bf5f 0 3px,transparent 4px),linear-gradient(225deg,#9d3d16,#6d2512 54%,#aa481d); }
+.demo-opening .demo-palace-door.left { transform:rotateY(-76deg); opacity:.3; }
+.demo-opening .demo-palace-door.right { transform:rotateY(76deg); opacity:.3; }
+.demo-opening .demo-cover-photo { transform:scale(1.08); filter:brightness(1.15) saturate(1.14); }
+.demo-cover-glass { inset:36px 27px 82px; }
+.demo-enter-button { position:absolute; bottom:19%; z-index:6; box-shadow:0 0 0 5px rgba(255,194,59,.13),0 10px 26px rgba(52,18,7,.42); transition:transform .25s,filter .25s; }
+.demo-enter-button:hover { transform:translateY(-2px) scale(1.03); filter:brightness(1.1); }
+.demo-opening .demo-enter-button { animation:demo-button-glow .7s ease-in-out infinite alternate; }
+@keyframes demo-button-glow { to { box-shadow:0 0 0 9px rgba(255,194,59,.05),0 0 24px rgba(255,205,86,.65); } }
+@media (prefers-reduced-motion:reduce) { .demo-palace-door,.demo-cover-photo,.demo-enter-button,.ref-phone,.ref-phone-scroll { animation:none!important; transition-duration:.01ms!important; } }
+@media (max-width:1050px) { .ref-hero { grid-template-columns:minmax(0,1.1fr) minmax(300px,.9fr); gap:25px; } }
+@media (max-width:760px) { .ref-hero { display:flex; align-items:stretch; flex-direction:column; gap:24px; min-height:0; padding:37px 14px 48px; }.ref-intro-copy { font-size:12px; letter-spacing:.01em; line-height:1.72; } }

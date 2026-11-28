@@ -1,13 +1,21 @@
 /** @jest-environment jsdom */
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import Home from './page';
 import DemoPreviewPage from './demo-preview/page';
 
 describe('GetShaadiLink homepage interactions', () => {
   it('updates the language, hero theme, and live creator preview', () => {
     render(<Home />);
-    fireEvent.click(screen.getByRole('button', { name: 'ಕನ್ನಡ' }));
-    expect(screen.getByRole('button', { name: 'ಕನ್ನಡ' })).toHaveClass('selected');
+    const languageExamples: [string, RegExp][] = [
+      ['Kannada', /ನಿಮ್ಮ ಅತಿಥಿಗಳೊಂದಿಗೆ/], ['Hindi', /अपने मेहमानों के साथ साझा/],
+      ['Tamil', /உங்கள் விருந்தினர்களுடன்/], ['Telugu', /మీ అతిథులతో/],
+      ['Malayalam', /നിങ്ങളുടെ അതിഥികളുമായി/], ['English', /Make a premium mobile-friendly wedding website/],
+    ];
+    for (const [name, expectedText] of languageExamples) {
+      fireEvent.click(screen.getByRole('button', { name }));
+      expect(screen.getByRole('button', { name })).toHaveClass('selected');
+      expect(screen.getByText(expectedText)).toBeInTheDocument();
+    }
 
     fireEvent.click(document.querySelector('.ref-theme-tags button') as HTMLButtonElement);
     expect(document.querySelector('.ref-phone')).toHaveClass('theme-jaipur');
@@ -49,9 +57,11 @@ describe('GetShaadiLink homepage interactions', () => {
 });
 
 describe('interactive invitation preview', () => {
-  it('opens the invitation, advances the gallery, and adds a blessing locally', () => {
+  it('opens the invitation, advances the gallery, and adds a blessing locally', async () => {
     render(<DemoPreviewPage />);
-    fireEvent.click(screen.getByRole('button', { name: /ENTER CELEBRATION/ }));
+    fireEvent.click(screen.getByRole('button', { name: /OPEN PALACE DOORS/ }));
+    await waitFor(() => expect(screen.getByRole('heading', { name: /Aditi WEDS Karan/ })).toBeInTheDocument(), { timeout: 3000 });
+    expect(screen.getByRole('button', { name: 'Pause music' })).toHaveAttribute('aria-pressed', 'true');
     expect(screen.getByRole('heading', { name: /Aditi WEDS Karan/ })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Mehendi Ceremony' })).toBeInTheDocument();
 
@@ -75,5 +85,45 @@ describe('interactive invitation preview', () => {
     expect(screen.getByRole('link', { name: 'WHATSAPP INVITE' })).toHaveAttribute('href', expect.stringContaining('wa.me'));
     expect(screen.getByRole('button', { name: 'COPY LINK' })).toBeEnabled();
     expect(screen.getByRole('link', { name: /Close Preview/ })).toHaveAttribute('href', '/');
+  });
+
+  it('schedules audible notes through the browser audio output', async () => {
+    const original = Object.getOwnPropertyDescriptor(window, 'AudioContext');
+    const destination = {};
+    const makeGain = () => ({
+      gain: { value: 1, setValueAtTime: jest.fn(), exponentialRampToValueAtTime: jest.fn() },
+      connect: jest.fn(() => destination),
+      disconnect: jest.fn(),
+    });
+    const makeOscillator = () => ({
+      type: 'sine',
+      frequency: { value: 0, setValueAtTime: jest.fn() },
+      connect: jest.fn((target: unknown) => target),
+      start: jest.fn(),
+      stop: jest.fn(),
+      disconnect: jest.fn(),
+      onended: null as (() => void) | null,
+    });
+    const oscillators: ReturnType<typeof makeOscillator>[] = [];
+    const audio = {
+      currentTime: 2,
+      destination,
+      resume: jest.fn().mockResolvedValue(undefined),
+      close: jest.fn().mockResolvedValue(undefined),
+      createGain: jest.fn(makeGain),
+      createOscillator: jest.fn(() => { const oscillator = makeOscillator(); oscillators.push(oscillator); return oscillator; }),
+    };
+    class FakeAudioContext { constructor() { return audio as unknown as FakeAudioContext; } }
+    Object.defineProperty(window, 'AudioContext', { configurable: true, writable: true, value: FakeAudioContext });
+
+    render(<DemoPreviewPage />);
+    fireEvent.click(screen.getByRole('button', { name: 'Play classical background music' }));
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Pause music' })).toHaveAttribute('aria-pressed', 'true'));
+    expect(audio.resume).toHaveBeenCalled();
+    expect(oscillators.length).toBeGreaterThan(10);
+    expect(oscillators.some((oscillator) => oscillator.start.mock.calls.length > 0)).toBe(true);
+
+    if (original) Object.defineProperty(window, 'AudioContext', original);
+    else delete (window as Window & { AudioContext?: typeof AudioContext }).AudioContext;
   });
 });

@@ -27,6 +27,7 @@ const samples: Record<string, { names: [string, string]; date: string; city: str
 export default function DemoPreviewPage() {
   const [sample, setSample] = useState(samples.elephant);
   const [entered, setEntered] = useState(false);
+  const [opening, setOpening] = useState(false);
   const [musicOn, setMusicOn] = useState(false);
   const [photoIndex, setPhotoIndex] = useState(0);
   const [copied, setCopied] = useState(false);
@@ -38,42 +39,117 @@ export default function DemoPreviewPage() {
   ]);
   const [sent, setSent] = useState(false);
   const audioContext = useRef<AudioContext | null>(null);
-  const tones = useRef<OscillatorNode[]>([]);
+  const musicNodes = useRef<OscillatorNode[]>([]);
+  const musicTimer = useRef<number | null>(null);
+  const openingTimer = useRef<number | null>(null);
+  const [countdown, setCountdown] = useState([12, 7, 27, 30]);
 
   useEffect(() => {
     const theme = new URLSearchParams(window.location.search).get('theme');
     if (theme && samples[theme]) setSample(samples[theme]);
   }, []);
 
+  useEffect(() => {
+    const weddingDate = new Date(`${sample.date} 10:30:00`).getTime();
+    const updateCountdown = () => {
+      const remaining = Math.max(0, weddingDate - Date.now());
+      setCountdown([
+        Math.floor(remaining / 86_400_000),
+        Math.floor((remaining / 3_600_000) % 24),
+        Math.floor((remaining / 60_000) % 60),
+        Math.floor((remaining / 1000) % 60),
+      ]);
+    };
+    updateCountdown();
+    const timer = window.setInterval(updateCountdown, 1000);
+    return () => window.clearInterval(timer);
+  }, [sample.date]);
+
   useEffect(() => () => {
-    tones.current.forEach((tone) => { try { tone.stop(); } catch { /* already stopped */ } });
+    if (musicTimer.current) window.clearInterval(musicTimer.current);
+    if (openingTimer.current) window.clearTimeout(openingTimer.current);
+    musicNodes.current.forEach((node) => { try { node.stop(); } catch { /* already stopped */ } });
     void audioContext.current?.close();
   }, []);
 
-  async function toggleMusic() {
-    if (musicOn) {
-      tones.current.forEach((tone) => { try { tone.stop(); } catch { /* already stopped */ } });
-      tones.current = [];
-      setMusicOn(false);
-      return;
-    }
+  async function startMusic() {
     const AudioContextClass = window.AudioContext;
-    if (AudioContextClass) {
-      const context = audioContext.current ?? new AudioContextClass();
-      audioContext.current = context;
-      await context.resume();
-      tones.current = [196, 293.66, 392].map((frequency, index) => {
+    if (!AudioContextClass) { setMusicOn(true); return; }
+    const context = audioContext.current ?? new AudioContextClass();
+    audioContext.current = context;
+    await context.resume();
+    const master = context.createGain();
+    master.gain.value = 0.55;
+    master.connect(context.destination);
+
+    const notes = [587.33, 659.25, 783.99, 659.25, 587.33, 523.25, 587.33, 440, 523.25, 587.33, 659.25, 523.25, 440, 392, 440, 523.25];
+    const beat = 0.36;
+    const playPhrase = () => {
+      const phraseStart = context.currentTime + 0.06;
+      notes.forEach((frequency, index) => {
+        const startAt = phraseStart + index * beat;
         const oscillator = context.createOscillator();
-        const gain = context.createGain();
-        oscillator.type = index === 0 ? 'sine' : 'triangle';
-        oscillator.frequency.value = frequency;
-        gain.gain.value = index === 0 ? 0.012 : 0.004;
-        oscillator.connect(gain).connect(context.destination);
-        oscillator.start();
-        return oscillator;
+        const envelope = context.createGain();
+        const warmth = context.createOscillator();
+        const warmthGain = context.createGain();
+        oscillator.type = 'triangle';
+        oscillator.frequency.setValueAtTime(frequency, startAt);
+        warmth.type = 'sine';
+        warmth.frequency.setValueAtTime(frequency * 2, startAt);
+        envelope.gain.setValueAtTime(0.0001, startAt);
+        envelope.gain.exponentialRampToValueAtTime(0.24, startAt + 0.035);
+        envelope.gain.exponentialRampToValueAtTime(0.0001, startAt + beat * 0.92);
+        warmthGain.gain.setValueAtTime(0.0001, startAt);
+        warmthGain.gain.exponentialRampToValueAtTime(0.035, startAt + 0.025);
+        warmthGain.gain.exponentialRampToValueAtTime(0.0001, startAt + beat * 0.7);
+        oscillator.connect(envelope).connect(master);
+        warmth.connect(warmthGain).connect(master);
+        oscillator.start(startAt);
+        warmth.start(startAt);
+        oscillator.stop(startAt + beat);
+        warmth.stop(startAt + beat);
+        musicNodes.current.push(oscillator, warmth);
+        oscillator.onended = () => { musicNodes.current = musicNodes.current.filter((node) => node !== oscillator); oscillator.disconnect(); envelope.disconnect(); };
+        warmth.onended = () => { musicNodes.current = musicNodes.current.filter((node) => node !== warmth); warmth.disconnect(); warmthGain.disconnect(); };
       });
-    }
+    };
+
+    [146.83, 220].forEach((frequency) => {
+      const oscillator = context.createOscillator();
+      const gain = context.createGain();
+      oscillator.type = 'sine';
+      oscillator.frequency.value = frequency;
+      gain.gain.value = 0.028;
+      oscillator.connect(gain).connect(master);
+      oscillator.start();
+      musicNodes.current.push(oscillator);
+    });
+    playPhrase();
+    musicTimer.current = window.setInterval(playPhrase, notes.length * beat * 1000);
     setMusicOn(true);
+  }
+
+  function stopMusic() {
+    if (musicTimer.current) window.clearInterval(musicTimer.current);
+    musicTimer.current = null;
+    musicNodes.current.forEach((node) => { try { node.stop(); } catch { /* already stopped */ } });
+    musicNodes.current = [];
+    setMusicOn(false);
+  }
+
+  async function toggleMusic() {
+    if (musicOn) stopMusic();
+    else await startMusic();
+  }
+
+  async function openPalace() {
+    if (opening) return;
+    setOpening(true);
+    if (!musicOn) await startMusic();
+    openingTimer.current = window.setTimeout(() => {
+      setEntered(true);
+      setOpening(false);
+    }, 1150);
   }
 
   async function copyInvitation() {
@@ -100,17 +176,18 @@ export default function DemoPreviewPage() {
   const shareText = encodeURIComponent(`You are invited to celebrate ${bride} & ${groom}’s wedding!`);
 
   return (
-    <main className={`demo-page ${entered ? 'demo-entered' : ''}`}>
+    <main className={`demo-page ${entered ? 'demo-entered' : ''} ${opening ? 'demo-opening' : ''}`}>
       <div className="demo-preview-bar"><span>💡 &nbsp; LIVE PREVIEW MODE (SAVE 40% ACTIVE)</span><Link href="/" className="demo-close">✕ Close Preview</Link></div>
 
       {!entered ? <section className="demo-cover-wrap" aria-label="Wedding invitation cover preview">
         <div className="demo-cover-card">
           <div className="demo-cover-photo" style={{ backgroundImage: `linear-gradient(180deg,rgba(28,18,13,.05),rgba(20,12,10,.17) 48%,rgba(33,14,8,.16)),url(${sample.cover})` }} />
+          <div className="demo-palace-doors" aria-hidden="true"><span className="demo-palace-door left"/><span className="demo-palace-door right"/></div>
           <div className="demo-cover-glass">
             <div className="demo-cover-kicker">✦ YOU&apos;RE INVITED ✦</div>
             <h1>{bride}</h1><span className="demo-weds">WEDS</span><h1>{groom}</h1>
-            <div className="demo-countdown" aria-label="Wedding countdown"><span><b>012</b><small>DAYS</small></span><i>:</i><span><b>08</b><small>HRS</small></span><i>:</i><span><b>08</b><small>MIN</small></span><i>:</i><span><b>08</b><small>SEC</small></span></div>
-            <button className="demo-enter-button" onClick={() => setEntered(true)}>▣ &nbsp; ENTER CELEBRATION</button>
+            <div className="demo-countdown" aria-label="Wedding countdown">{countdown.map((value,index)=><span key={index}><b>{String(value).padStart(index===0?3:2,'0')}</b><small>{['DAYS','HRS','MIN','SEC'][index]}</small></span>).flatMap((item,index)=>index===countdown.length-1?[item]:[item,<i key={`sep-${index}`}>:</i>])}</div>
+            <button className="demo-enter-button" disabled={opening} onClick={() => void openPalace()}>{opening ? '✦ &nbsp; UNVEILING INVITATION...' : '🚪 &nbsp; OPEN PALACE DOORS'}</button>
           </div>
           <div className="demo-cover-bottom">📍 {sample.date} &nbsp; • &nbsp; {sample.city}</div>
         </div>
@@ -159,7 +236,7 @@ export default function DemoPreviewPage() {
         <footer className="demo-footer">ADITI &amp; KARAN &nbsp; WITH BEST WISHES 🙏<br/><span>Beautiful wedding websites crafted with ❤️ by <Link href="/">GetShaadilink.in</Link></span></footer>
       </div>}
 
-      <div className="demo-floating-controls"><button aria-label={musicOn ? 'Pause music' : 'Play classical background music'} aria-pressed={musicOn} onClick={() => void toggleMusic()}>{musicOn ? '♫' : '♪'}</button><a href={`https://wa.me/?text=${shareText}`} target="_blank" rel="noreferrer">WHATSAPP INVITE</a><button onClick={() => void copyInvitation()}>{copied ? 'LINK COPIED ✓' : 'COPY LINK'}</button></div>
+      <div className="demo-floating-controls"><button aria-label={musicOn ? 'Pause music' : 'Play classical background music'} aria-pressed={musicOn} title={musicOn?'Pause music':'Play classical background music'} onClick={() => void toggleMusic()}>{musicOn ? '♫' : '♪'}</button><a href={`https://wa.me/?text=${shareText}`} target="_blank" rel="noreferrer">WHATSAPP INVITE</a><button onClick={() => void copyInvitation()}>{copied ? 'LINK COPIED ✓' : 'COPY LINK'}</button></div>
       <div className="demo-music-bars" aria-hidden="true">{[0,1,2,3,4].map((bar)=><i key={bar} className={musicOn?'playing':''}/>)}</div>
     </main>
   );

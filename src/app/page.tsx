@@ -9,6 +9,80 @@ const languages = [
   ['🇬🇧 English', 'English'], ['ಕನ್ನಡ', 'Kannada'], ['हिंदी', 'Hindi'],
   ['தமிழ்', 'Tamil'], ['తెలుగు', 'Telugu'], ['മലയാളം', 'Malayalam'],
 ];
+const languageCopy: Record<string, { intro: [string, string]; how: string; steps: [string, string][] }> = {
+  English: {
+    intro: [
+      'Make a premium mobile-friendly wedding website to share with your guests. It comes with beautiful opening cover animations, traditional background music, Google Maps venue directions, RSVP forms, a live blessings wall, and direct UPI Shagun gift collections.',
+      'It is 100% free to build and preview. You only pay a one-time activation fee of ₹999 when you are ready to publish it. Includes lifetime hosting with unlimited edits so you can change dates or themes anytime for free!',
+    ],
+    how: 'How It Works — Get Your Live Card',
+    steps: [
+      ['Enter Wedding & Venue Details', 'Enter bride & groom names, date, venue details with full Google Maps address, select your cover animation theme, and upload couple photos.'],
+      ['Add Functions & Timeline', 'Add individual functions like Haldi Ceremony, Sangeet Night, or Reception with exact timings, descriptions, and custom symbols.'],
+      ['Write Love Story & Generate', 'Write down your raw love story, choose a regional language script, and let Gemini AI enhance it into a beautiful narrative. Hit generate to preview instantly!'],
+    ],
+  },
+  Kannada: {
+    intro: [
+      'ನಿಮ್ಮ ಅತಿಥಿಗಳೊಂದಿಗೆ ಹಂಚಿಕೊಳ್ಳಲು ಪ್ರೀಮಿಯಂ ಮೊಬೈಲ್-ಸ್ನೇಹಿ ವೆಡ್ಡಿಂಗ್ ವೆಬ್‌ಸೈಟ್ ರಚಿಸಿ. ಇದು ಸುಂದರವಾದ ಲಕೋಟೆ ತೆರೆಯುವ ಅನಿಮೇಷನ್‌ಗಳು, ಸಾಂಪ್ರದಾಯಿಕ ಹಿನ್ನೆಲೆ ಸಂಗೀತ, ಗೂಗಲ್ ಮ್ಯಾಪ್ಸ್ ಸ್ಥಳ ನಿರ್ದೇಶನಗಳು, ಆರ್ಎಸ್ವಿಪಿ ಫಾರ್ಮ್‌ಗಳು, ಲೈವ್ ಆಶೀರ್ವಾದಗಳ ಗೋಡೆ ಮತ್ತು ನೇರ ಯುಪಿಐ ಶಗುನ್ ಉಡುಗೊರೆ ಸಂಗ್ರಹಣೆಗಳನ್ನು ಒಳಗೊಂಡಿದೆ.',
+      'ಇದನ್ನು ರಚಿಸಲು ಮತ್ತು ಮುನ್ನೋಟ ವೀಕ್ಷಿಸಲು 100% ಉಚಿತವಾಗಿದೆ. ನೀವು ಪ್ರಕಟಿಸಲು ಸಿದ್ಧರಾದಾಗ ಒಮ್ಮೆ ಮಾತ್ರ ₹999 ಪಾವತಿಸಬೇಕಾಗುತ್ತದೆ. ಜೀವಿತಾವಧಿಯ ಹೋಸ್ಟಿಂಗ್ ಜೊತೆಗೆ ಅನಿಯಮಿತ ಸಂಪಾದನೆಗಳು ಉಚಿತ!',
+    ],
+    how: 'ಹೇಗೆ ಕೆಲಸ ಮಾಡುತ್ತದೆ — ನಿಮ್ಮ ಲೈವ್ ಕಾರ್ಡ್ ಪಡೆಯಿರಿ',
+    steps: [
+      ['ವಿವರಗಳನ್ನು ನಮೂದಿಸಿ', 'ವರ ಮತ್ತು ವಧುವಿನ ಹೆಸರುಗಳು, ಮದುವೆಯ ದಿನಾಂಕ, ಗೂಗಲ್ ಮ್ಯಾಪ್ಸ್ ವಿಳಾಸದೊಂದಿಗೆ ವೇದಿಕೆ ವಿವರಗಳನ್ನು ನಮೂದಿಸಿ, ಕವರ್ ಥೀಮ್ ಆರಿಸಿ ಮತ್ತು ಜೋಡಿಯ ಫೋಟೋಗಳನ್ನು ಅಪ್‌ಲೋಡ್ ಮಾಡಿ.'],
+      ['ಕಾರ್ಯಕ್ರಮಗಳನ್ನು ಸೇರಿಸಿ', 'ಹಳದಿ ಶಾಸ್ತ್ರ, ಸಂಗೀತ ಸಂಜೆ ಅಥವಾ ಸ್ವಾಗತ ಸಮಾರಂಭದಂತಹ ವಿಭಿನ್ನ ಕಾರ್ಯಕ್ರಮಗಳನ್ನು ನಿಖರವಾದ ಸಮಯ ಮತ್ತು ವಿವರಗಳೊಂದಿಗೆ ಸೇರಿಸಿ.'],
+      ['ಪ್ರೀತಿಯ ಕಥೆ ಮತ್ತು ಜನರೇಟ್', 'ನಿಮ್ಮ ಪ್ರೀತಿಯ ಕಥೆಯನ್ನು ಬರೆಯಿರಿ, ಪ್ರಾದೇಶಿಕ ಭಾಷೆಯನ್ನು ಆರಿಸಿ, ಮತ್ತು ಜೆಮಿನಿ ಎಐ ಅದನ್ನು ಸುಂದರವಾದ ನಿರೂಪಣೆಯಾಗಿ ಪರಿವರ್ತಿಸಲು ಬಿಡಿ. ತಕ್ಷಣವೇ ಮುನ್ನೋಟ ವೀಕ್ಷಿಸಲು ಜನರೇಟ್ ಮಾಡಿ!'],
+    ],
+  },
+  Hindi: {
+    intro: [
+      'अपने मेहमानों के साथ साझा करने के लिए एक प्रीमियम मोबाइल-फ्रेंडली वेडिंग वेबसाइट बनाएं। यह सुंदर लिफाफा खुलने वाले एनिमेशन, पारंपरिक पृष्ठभूमि संगीत, गूगल मैप्स स्थान निर्देश, आरएसवीपी फॉर्म, लाइव आशीर्वाद दीवार और सीधे यूपीआई शगुन उपहार संग्रह के साथ आता है।',
+      'इसे बनाना और पूर्वावलोकन करना 100% मुफ्त है। जब आप इसे लाइव करने के लिए तैयार हों, तो केवल ₹999 का एक बार भुगतान करें। आजीवन होस्टिंग और असीमित बदलाव मुफ्त!',
+    ],
+    how: 'यह कैसे काम करता है — अपना लाइव कार्ड प्राप्त करें',
+    steps: [
+      ['विवरण और वेन्यू दर्ज करें', 'दूल्हा और दुल्हन का नाम, शादी की तारीख, गूगल मैप्स पते के साथ वेन्यू का विवरण दर्ज करें, कवर थीम चुनें और कपल की तस्वीरें अपलोड करें।'],
+      ['कार्यक्रम और टाइमलाइन जोड़ें', 'सटीक समय और विवरण के साथ हल्दी रस्म, संगीत संध्या या प्रीतिभोज जैसे अलग-अलग कार्यक्रम जोड़ें।'],
+      ['प्रेम कहानी लिखें और जनरेट करें', 'अपनी प्रेम कहानी लिखें, एक क्षेत्रीय भाषा चुनें, और जेमिनी एआई को इसे एक सुंदर कहानी में बदलने दें। तुरंत पूर्वावलोकन देखने के लिए जनरेट करें।'],
+    ],
+  },
+  Tamil: {
+    intro: [
+      'உங்கள் விருந்தினர்களுடன் பகிர்ந்து கொள்ள பிரீமியம் மொபைல்-நண்பன் திருமண வலைத்தளத்தை உருவாக்குங்கள். இது அழகான உறை திறக்கும் அனிமேஷன்கள், பாரம்பரிய பின்னணி இசை, கூகுள் மேப்ஸ் இருப்பிட வழிகாட்டுதல்கள், ஆர்எஸ்விபி படிவங்கள், நேரடி வாழ்த்து சுவர் மற்றும் நேரடி யுபிஐ ஷகன் பரிசு சேகரிப்புகளுடன் வருகிறது.',
+      'இதை உருவாக்குவதும் முன்னோட்டம் பார்ப்பதும் 100% இலவசம். நீங்கள் வெளியிட தயாராக இருக்கும்போது ஒரு முறை மட்டும் ₹999 செலுத்தினால் போதும். வாழ்நாள் ஹோஸ்டிங் மற்றும் வரம்பற்ற திருத்தங்கள் இலவசம்!',
+    ],
+    how: 'எவ்வாறு செயல்படுகிறது — உங்கள் நேரடி கார்டைப் பெறுங்கள்',
+    steps: [
+      ['திருமண & மண்டப விவரங்கள்', 'மணமகன் & மணமகள் பெயர்கள், தேதி, கூகுள் மேப்ஸ் முகவரியுடன் திருமண மண்டப விவரங்களை உள்ளிட்டு, அனிமேஷன் கவரைத் தேர்ந்தெடுத்து புகைப்படங்களைப் பதிவேற்றவும்.'],
+      ['நிகழ்வுகள் & காலவரிசை', 'ஹல்தி விழா, சங்கீத் அல்லது வரவேற்பு போன்ற நிகழ்வுகளை துல்லியமான நேரம் மற்றும் விவரங்களுடன் சேர்க்கவும்.'],
+      ['காதல் கதை & உருவாக்குதல்', 'உங்கள் காதல் கதையை எழுதுங்கள், ஒரு மொழியைத் தேர்ந்தெடுக்கவும், ஜெமினி ஐ அதை ஒரு அழகான கதையாக மாற்ற அனுமதிக்கவும். உடனடியாக முன்னோட்டம் பார்க்க ஜனரேட் செய்யவும்!'],
+    ],
+  },
+  Telugu: {
+    intro: [
+      'మీ అతిథులతో పంచుకోవడానికి ప్రీమియం మొబైల్-ఫ్రెండ్లీ వెడ్డింగ్ వెబ్‌సైట్‌ను తయారు చేయండి. ఇది అందమైన కవరు తెరుచుకునే యానిమేషన్‌లు, సాంప్రదాయ నేపథ్య సంగీతం, గూగుల్ మ్యాప్స్ వేదిక దిశలు, RSVP ఫారమ్‌లు, లైవ్ ఆశీర్వాదాల గోడ మరియు నేరుగా UPI షగున్ బహుమతి సేకరణలతో వస్తుంది.',
+      'ఇది తయారు చేయడానికి మరియు ప్రివ్యూ చూడటానికి 100% ఉచితం. మీరు ప్రచురించడానికి సిద్ధంగా ఉన్నప్పుడు ఒకే ఒక్కసారి ₹999 చెల్లిస్తే సరిపోతుంది. అపరిమిత మార్పులతో లైఫ్‌టైమ్ హోస్టింగ్ ఉచితం!',
+    ],
+    how: 'ఎలా పనిచేస్తుంది — మీ లైవ్ కార్డ్ పొందండి',
+    steps: [
+      ['వివాహ & వేదిక వివరాలు', 'వధూవరుల పేర్లు, తేదీ, గూగుల్ మ్యాప్స్ వేదిక దిశలు మరియు చిరునామాను నమోదు చేయండి, కవర్ థీమ్ ఎంచుకోండి మరియు ఫోటోలను అప్‌లోడ్ చేయండి.'],
+      ['కార్యక్రమాలు & టైమ్‌లైన్', 'హల్దీ వేడుక, సంగీత్ సంధ్యా లేదా రిసెప్షన్ వంటి కార్యక్రమాలను ఖచ్చితమైన సమయాలు మరియు వివరాలతో జోడించండి.'],
+      ['ప్రేమ కథ రాయండి & జనరేట్', 'మీ ప్రేమ కథను రాయండి, ఒక భాషను ఎంచుకోండి మరియు జెమిని AI దానిని అందమైన కథగా మార్చడానికి అనుమతించండి. తక్షణమే ప్రివ్యూ చూడటానికి జనరేట్ చేయండి!'],
+    ],
+  },
+  Malayalam: {
+    intro: [
+      'നിങ്ങളുടെ അതിഥികളുമായി പങ്കിട്ടാൻ ഒരു പ്രീമിയം മൊബൈൽ ഫ്രണ്ട്‌ലി വെഡ്ഡിംഗ് വെബ്സൈറ്റ് നിർമ്മിക്കുക. ഇത് മനോഹരമായ കവർ ആനിമേഷനുകൾ, പരമ്പരാഗത പശ്ചാത്തല സംഗീതം, ഗൂഗിൾ മാപ്‌സ് ലൊക്കേഷൻ നിർദ്ദേശങ്ങൾ, RSVP ഫോമുകൾ, തത്സമയ അനുഗ്രഹ മതിൽ, നേരിട്ടുള്ള UPI ഷഗുൺ സമ്മാന ശേഖരണം എന്നിവയോടെയാണ് വരുന്നത്.',
+      'ഇത് നിർമ്മിക്കുന്നതും പ്രിവ്യൂ കാണുന്നതും 100% സൌജന്യമാണ്. പ്രസിദ്ധീകരിക്കാൻ തയ്യാറാകുമ്പോൾ ₹999 ഒരു തവണ മാത്രം നൽകുക. അൺലിമിറ്റഡ് എഡിറ്റുകളോടെ ലൈഫ് ടൈം ഹോസ്റ്റിംഗ് സൗജന്യമാണ്!',
+    ],
+    how: 'എങ്ങനെയാണ് പ്രവർത്തിക്കുന്നത് — നിങ്ങളുടെ ലൈവ് കാർഡ് സ്വന്തമാക്കൂ',
+    steps: [
+      ['വിവാഹ & വേദി വിവരങ്ങൾ', 'വധൂവരന്മാരുടെ പേരുകൾ, തീയതി, ഗൂഗിൾ മാപ്‌സ് വിലാസത്തോടൊപ്പം വേദി വിവരങ്ങൾ നൽകുക, കവർ തീം തിരഞ്ഞെടുത്ത് ഫോട്ടോകൾ അപ്‌ലോഡ് ചെയ്യുക.'],
+      ['ചടങ്ങുകൾ & സമയക്രമം', 'ഹൽദി ചടങ്ങ്, സംഗീത് സന്ധ്യ അല്ലെങ്കിൽ റിസപ്ഷൻ തുടങ്ങിയ ചടങ്ങുകൾ കൃത്യമായ സമയത്തോടും വിവരങ്ങളോടും കൂടി ചേർക്കുക.'],
+      ['പ്രണയകഥ & ജനറേറ്റ്', 'നിങ്ങളുടെ പ്രണയകഥ എഴുതുക, ഒരു ഭാഷ തിരഞ്ഞെടുക്കുക, ജെമിനി AI അതിനെ മനോഹരമായ ഒരു കഥയായി മാറ്റാൻ അനുവദിക്കുക. തൽക്ഷണം പ്രിവ്യൂ കാണാൻ ജനറേറ്റ് ചെയ്യുക!'],
+    ],
+  },
+};
 const themes = [
   { id:'jaipur', tag:'ROYAL', title:'Royal Palace', subtitle:'Soft pastels and palace architecture, made for royalty.', names:['Karan','Aditi'], place:'UDAIPUR, RAJASTHAN', date:'DECEMBER 8, 2026', story:'They met during a beautiful winter evening. What began as a simple friendship soon bloomed into a deep, everlasting love.', images:['/samples/couple1.jpg','/samples/couple2.jpg'], events:['Haldi Rasam','Sangeet Night','Shubh Vivah'], symbol:'🏵️' },
   { id:'diya', tag:'MIDNIGHT', title:'Midnight Diya', subtitle:'A grand night celebration with deep tones and regal lights.', names:['Kabir','Riya'], place:'TAJ PALACE, MUMBAI', date:'DECEMBER 12, 2026', story:'A beautiful journey that started with a simple, unexpected meeting. Years of shared dreams, laughter, and support later, they decided to start their forever.', images:['/samples/couple2.jpg','/samples/mandap.jpg'], events:['Haldi Ceremony','Sangeet Night','Wedding Ceremony'], symbol:'🪔' },
@@ -74,6 +148,7 @@ export default function Home() {
   const [coverPhoto, setCoverPhoto] = useState('');
   const theme = themes.find((item) => item.id === themeId) ?? themes[1];
   const heroTheme = themes.find((item) => item.id === heroThemeId) ?? themes[0];
+  const localized = languageCopy[language] ?? languageCopy.English;
   const formattedDate = weddingDate ? new Date(`${weddingDate}T12:00:00`).toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'}) : 'Wedding date';
 
   useEffect(() => {
@@ -101,10 +176,10 @@ export default function Home() {
             <div className="ref-badge"><span>✨</span> PREMIUM DIGITAL WEDDING INVITATIONS</div>
             <h1 className="ref-title"><span>Create a Beautiful</span><span className="ref-title-gold">Digital Wedding Card</span><span>in 2 Minutes for Free</span></h1>
             <div className="ref-intro-copy">
-              <p>Make a premium mobile-friendly wedding website to share with your guests. It comes with beautiful opening cover animations, traditional background music, Google Maps venue directions, RSVP forms, a live blessings wall, and direct UPI Shagun gift collections.</p>
-              <p>It is 100% free to build and preview. You only pay a one-time activation fee of ₹999 when you are ready to publish it. Includes lifetime hosting with unlimited edits so you can change dates or themes anytime for free!</p>
+              <p>{localized.intro[0]}</p>
+              <p>{localized.intro[1]}</p>
             </div>
-            <div className="ref-language-select"><span>READ INFO &amp; STEPS IN:</span><div>{languages.map(([label,name])=><button key={name} className={language===name?'selected':''} onClick={()=>setLanguage(name)}>{label}</button>)}</div></div>
+            <div className="ref-language-select"><span>READ INFO &amp; STEPS IN:</span><div>{languages.map(([label,name])=><button key={name} type="button" aria-label={name} className={language===name?'selected':''} onClick={()=>setLanguage(name)}>{label}</button>)}</div></div>
             <div className="ref-benefits">{['100% Free to Build & Preview','Music, RSVP, Venue Maps & UPI','No Ads or Company Branding','Pay ₹999 Once for Lifetime Access'].map((label)=><span key={label}><b>✓</b>{label}</span>)}</div>
             <div className="ref-hero-actions"><a className="ref-primary-button" href="#form-container">CREATE YOUR FREE CARD</a><Link className="ref-secondary-button" href="/demo-preview">WATCH INTERACTIVE DEMO</Link></div>
           </div>
@@ -129,12 +204,8 @@ export default function Home() {
         </section>
 
         <section id="how-it-works" className="ref-process reveal-on-scroll">
-          <div className="ref-section-label">EASY 3-STEP PROCESS</div><h2>How It Works — Get Your Live Card</h2>
-          <div className="ref-process-grid">{[
-            ['01','Enter Wedding & Venue Details','Enter bride & groom names, date, venue details with full Google Maps address, select your cover animation theme, and upload couple photos.'],
-            ['02','Add Functions & Timeline','Add individual functions like Haldi Ceremony, Sangeet Night, or Reception with exact timings, descriptions, and custom symbols.'],
-            ['03','Write Love Story & Generate','Write down your raw love story, choose a regional language script, and let Gemini AI enhance it into a beautiful narrative. Hit generate to preview instantly!'],
-          ].map(([number,title,copy])=><article className="ref-process-card" key={number}><span className="ref-step-number">{number}</span><h3>{title}</h3><p>{copy}</p><span className="ref-process-arrow" aria-hidden="true">→</span></article>)}</div>
+          <div className="ref-section-label">EASY 3-STEP PROCESS</div><h2>{localized.how}</h2>
+          <div className="ref-process-grid">{localized.steps.map(([title,copy],index)=><article className="ref-process-card" key={index}><span className="ref-step-number">0{index+1}</span><h3>{title}</h3><p>{copy}</p><span className="ref-process-arrow" aria-hidden="true">→</span></article>)}</div>
         </section>
 
         <section id="form-container" className="ref-creator reveal-on-scroll">
