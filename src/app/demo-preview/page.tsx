@@ -201,6 +201,9 @@ export default function DemoPreviewPage() {
         <div className="demo-watermark">▦ GETSHAADILINK.IN</div>
       </section>}
       {entered && <div className="demo-invitation">
+        <div className={`demo-petal-rain petals-${sample.id}`} aria-hidden="true">
+          {Array.from({ length: 22 }, (_, index) => <i key={index} style={{ '--petal-left': `${(index * 47 + 9) % 100}%`, '--petal-delay': `${-((index * 1.73) % 19)}s`, '--petal-duration': `${13 + ((index * 7) % 12)}s`, '--petal-drift': `${((index * 37) % 150) - 75}px`, '--petal-scale': `${0.62 + ((index * 13) % 60) / 100}` } as CSSProperties} />)}
+        </div>
         <section className="demo-welcome-card demo-reveal">
           <span className="demo-ornament">囍</span>
           <h1>{bride} <i>WEDS</i> {groom}</h1>

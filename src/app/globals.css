@@ -820,4 +820,41 @@ body { background:#0c0717; color:#f3efe0; font-family:Inter,Arial,sans-serif; }
 
 @keyframes demo-invitation-arrive { from { opacity:.55; filter:blur(5px); transform:translateY(32px) scale(.985); } to { opacity:1; filter:blur(0); transform:translateY(0) scale(1); } }
 @media (max-width:600px) { .demo-page.demo-entered.demo-opening .demo-cover-wrap { inset:50px 0 0; min-height:calc(100svh - 50px); }.demo-diya-motif { top:10%; }.demo-lotus-motif { top:8%; transform:translateX(-50%) scale(.82); }.demo-elephant-motif { top:6%; transform:translateX(-50%) scale(.82); } }
+
+/* Reference-inspired falling flower petals and a distinct invitation identity for every cover. */
+.demo-page.demo-entered .demo-invitation { isolation:isolate; }
+.demo-petal-rain { position:fixed; inset:53px 0 64px; z-index:-1; overflow:hidden; pointer-events:none; }
+.demo-petal-rain i { position:absolute; top:-8%; left:var(--petal-left); display:block; width:11px; height:19px; border-radius:95% 8% 95% 8%; background:linear-gradient(145deg,var(--petal-light,#ffe7c2),var(--petal-color,#e7a263) 58%,var(--petal-shadow,#c5664e)); box-shadow:0 1px 5px rgba(94,48,39,.16); opacity:0; transform:rotate(24deg) scale(var(--petal-scale,1)); animation:demo-falling-petal var(--petal-duration,18s) linear var(--petal-delay,0s) infinite; }
+@keyframes demo-falling-petal { 0% { opacity:0; transform:translate3d(0,-6vh,0) rotate(0) scale(var(--petal-scale,1)); } 9% { opacity:.72; } 82% { opacity:.6; } 100% { opacity:0; transform:translate3d(var(--petal-drift,40px),108vh,0) rotate(610deg) scale(calc(var(--petal-scale,1) * .76)); } }
+.demo-page[data-theme="jaipur"] { --demo-petal-color:#e9a489; --demo-petal-light:#fff0d9; --demo-petal-shadow:#ba5b4a; }
+.demo-page[data-theme="diya"] { --demo-petal-color:#e4ae4d; --demo-petal-light:#fff0b9; --demo-petal-shadow:#9c4b32; }
+.demo-page[data-theme="lotus"] { --demo-petal-color:#e6a9ae; --demo-petal-light:#fff0ef; --demo-petal-shadow:#b45c79; }
+.demo-page[data-theme="elephant"] { --demo-petal-color:#e8a65e; --demo-petal-light:#fff0cb; --demo-petal-shadow:#a94c2d; }
+.demo-page[data-theme="thread"] { --demo-petal-color:#d95b45; --demo-petal-light:#ffe4ad; --demo-petal-shadow:#a82832; }
+.demo-page[data-theme="garland"] { --demo-petal-color:#e1a52e; --demo-petal-light:#fff0a9; --demo-petal-shadow:#db692f; }
+
+.demo-page.demo-entered .demo-paper-card { position:relative; transition:background-color .9s,border-color .9s,border-radius .9s,box-shadow .9s,transform .8s; }
+.demo-page.demo-entered .demo-section-eyebrow { color:var(--demo-accent); letter-spacing:.2em; }
+.demo-page.demo-entered .demo-event h3,.demo-page.demo-entered .demo-welcome-card h1 { color:var(--demo-accent); }
+.demo-page[data-theme="jaipur"] .demo-paper-card { border-radius:5px 28px 5px 28px; background-image:radial-gradient(rgba(185,115,76,.10) .8px,transparent .9px); background-size:14px 14px; box-shadow:0 18px 46px rgba(131,67,43,.12),inset 0 0 0 5px rgba(255,252,246,.75); }
+.demo-page[data-theme="jaipur"] .demo-event { border-left:2px solid #c2865d; padding-left:16px; }
+.demo-page[data-theme="diya"] { background:#160f1e; }
+.demo-page[data-theme="diya"].demo-entered.demo-paper-stage::before { background-color:#17101f; background-image:radial-gradient(rgba(228,174,77,.15) 1px,transparent 1.6px),linear-gradient(135deg,rgba(99,61,111,.34),transparent 60%); }
+.demo-page[data-theme="diya"].demo-entered .demo-paper-card,.demo-page[data-theme="diya"].demo-entered .demo-welcome-card { border-color:rgba(225,180,91,.4); background:linear-gradient(145deg,rgba(54,39,64,.96),rgba(29,22,38,.97)); box-shadow:0 22px 58px rgba(0,0,0,.32),inset 0 0 34px rgba(227,177,83,.045); color:#f4e8d5; }
+.demo-page[data-theme="diya"].demo-entered .demo-paper-card p,.demo-page[data-theme="diya"].demo-entered .demo-welcome-card p,.demo-page[data-theme="diya"].demo-entered .demo-event p { color:#dacbb7; }
+.demo-page[data-theme="diya"].demo-entered .demo-event { border-bottom:1px solid rgba(228,174,77,.2); }
+.demo-page[data-theme="lotus"] .demo-invitation { width:min(490px,calc(100% - 32px)); }
+.demo-page[data-theme="lotus"] .demo-paper-card { border-color:transparent; border-radius:2px; background:rgba(255,255,255,.84); box-shadow:0 16px 40px rgba(86,73,61,.07); }
+.demo-page[data-theme="lotus"] .demo-section-eyebrow { font-size:8px; }
+.demo-page[data-theme="lotus"] .demo-welcome-card { border-radius:2px; box-shadow:none; }
+.demo-page[data-theme="elephant"] .demo-paper-card { border:1px solid #c8a477; border-radius:3px; background:linear-gradient(135deg,rgba(255,252,245,.97),rgba(243,232,211,.95)); box-shadow:0 16px 40px rgba(99,67,37,.14),inset 0 0 0 5px rgba(190,153,101,.1); }
+.demo-page[data-theme="elephant"] .demo-lagna,.demo-page[data-theme="elephant"] .demo-event-card { border-radius:110px 110px 4px 4px; }
+.demo-page[data-theme="elephant"] .demo-event-icon { border:1px solid #d1b281; border-radius:50%; background:#f7eddb; }
+.demo-page[data-theme="thread"] .demo-paper-card { border-color:#e8c9bb; border-radius:18px 18px 4px 4px; background:linear-gradient(180deg,#fffaf6,#fff1e9); box-shadow:0 14px 36px rgba(134,47,39,.1); }
+.demo-page[data-theme="thread"] .demo-section-eyebrow::before,.demo-page[data-theme="thread"] .demo-section-eyebrow::after { color:#c99137; content:'✦'; padding-inline:8px; }
+.demo-page[data-theme="thread"] .demo-event { border-bottom:1px dashed #d9a297; }
+.demo-page[data-theme="garland"] .demo-paper-card { border-color:#cbd7b8; border-radius:30px 8px 30px 8px; background:linear-gradient(145deg,rgba(250,255,245,.97),rgba(235,244,225,.97)); box-shadow:0 18px 42px rgba(54,91,54,.11); }
+.demo-page[data-theme="garland"] .demo-paper-card:nth-of-type(even) { border-radius:8px 30px 8px 30px; }
+.demo-page[data-theme="garland"] .demo-event { border-bottom:1px solid rgba(106,137,82,.24); }
+@media (prefers-reduced-motion:reduce) { .demo-petal-rain i { animation:none; opacity:.38; } }
 @media (prefers-reduced-motion:reduce) { .demo-page *,.demo-page *::before,.demo-page *::after { animation-duration:.01ms!important; transition-duration:.01ms!important; scroll-behavior:auto!important; } }

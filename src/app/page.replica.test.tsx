@@ -57,17 +57,20 @@ describe('GetShaadiLink homepage interactions', () => {
 });
 
 describe('interactive invitation preview', () => {
-  it.each(['jaipur', 'diya', 'lotus', 'elephant', 'thread', 'garland'] as const)('loads the %s cover and its own opening motif', (theme) => {
+  it.each(['jaipur', 'diya', 'lotus', 'elephant', 'thread', 'garland'] as const)('loads the %s cover and its own opening motif', async (theme) => {
     window.history.replaceState({}, '', `/demo-preview?theme=${theme}`);
     const { container, unmount } = render(<DemoPreviewPage />);
     const page = container.querySelector('.demo-page');
     expect(page).toHaveAttribute('data-theme', theme);
     expect(page?.querySelector(`.ceremony-${theme}`)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: /OPEN PALACE DOORS/ }));
+    await waitFor(() => expect(page?.querySelectorAll(`.petals-${theme} i`)).toHaveLength(22));
     unmount();
     window.history.replaceState({}, '', '/');
   });
 
   it('opens the invitation, advances the gallery, and adds a blessing locally', async () => {
+    window.history.replaceState({}, '', '/');
     render(<DemoPreviewPage />);
     fireEvent.click(screen.getByRole('button', { name: /OPEN PALACE DOORS/ }));
     await waitFor(() => expect(screen.getByRole('heading', { name: /Aditi WEDS Karan/ })).toBeInTheDocument(), { timeout: 3000 });
