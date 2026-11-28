@@ -57,23 +57,24 @@ describe('GetShaadiLink homepage interactions', () => {
 });
 
 describe('interactive invitation preview', () => {
-  it.each(['jaipur', 'diya', 'lotus', 'elephant', 'thread', 'garland'] as const)('loads the %s cover and its own opening motif', async (theme) => {
+  it.each(['jaipur', 'diya', 'lotus', 'elephant', 'thread', 'garland'] as const)('loads the %s cover, falling petals, and its own opening motif', (theme) => {
     window.history.replaceState({}, '', `/demo-preview?theme=${theme}`);
     const { container, unmount } = render(<DemoPreviewPage />);
     const page = container.querySelector('.demo-page');
     expect(page).toHaveAttribute('data-theme', theme);
     expect(page?.querySelector(`.ceremony-${theme}`)).toBeInTheDocument();
-    fireEvent.click(screen.getByRole('button', { name: /OPEN PALACE DOORS/ }));
-    await waitFor(() => expect(page?.querySelectorAll(`.petals-${theme} i`)).toHaveLength(22));
+    expect(page?.querySelectorAll(`.petals-${theme} i`)).toHaveLength(24);
     unmount();
     window.history.replaceState({}, '', '/');
   });
 
   it('opens the invitation, advances the gallery, and adds a blessing locally', async () => {
     window.history.replaceState({}, '', '/');
+    const play = jest.spyOn(HTMLMediaElement.prototype, 'play').mockResolvedValue(undefined);
     render(<DemoPreviewPage />);
     fireEvent.click(screen.getByRole('button', { name: /OPEN PALACE DOORS/ }));
     await waitFor(() => expect(screen.getByRole('heading', { name: /Aditi WEDS Karan/ })).toBeInTheDocument(), { timeout: 3000 });
+    expect(play).toHaveBeenCalled();
     expect(screen.getByRole('heading', { name: /Aditi WEDS Karan/ })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Mehendi Ceremony' })).toBeInTheDocument();
 
@@ -88,55 +89,23 @@ describe('interactive invitation preview', () => {
     fireEvent.click(screen.getByRole('button', { name: /SUBMIT BLESSING TO WALL/ }));
     expect(screen.getByText('Test Guest')).toBeInTheDocument();
     expect(screen.getByText('Wishing you a joyful life together.')).toBeInTheDocument();
+    jest.restoreAllMocks();
   });
 
-  it('exposes the original card chime and working share actions', () => {
+  it('plays the scraped original song and supports pausing and sharing', async () => {
+    const play = jest.spyOn(HTMLMediaElement.prototype, 'play').mockResolvedValue(undefined);
+    const pause = jest.spyOn(HTMLMediaElement.prototype, 'pause').mockImplementation(() => {});
     render(<DemoPreviewPage />);
-    fireEvent.click(screen.getByRole('button', { name: 'Play original card chime' }));
-    expect(screen.getByRole('button', { name: /original card chime|Card chime playing/ })).toBeEnabled();
+    const audio = document.querySelector('audio');
+    expect(audio?.src).toBe('https://getshaadilink.in/samples/pal_pal_dil_ke_paas.mp3');
+    fireEvent.click(screen.getByRole('button', { name: 'Play original wedding music' }));
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Pause original wedding music' })).toHaveAttribute('aria-pressed', 'true'));
+    expect(play).toHaveBeenCalled();
+    fireEvent.click(screen.getByRole('button', { name: 'Pause original wedding music' }));
+    expect(pause).toHaveBeenCalled();
     expect(screen.getByRole('link', { name: 'WHATSAPP INVITE' })).toHaveAttribute('href', expect.stringContaining('wa.me'));
     expect(screen.getByRole('button', { name: 'COPY LINK' })).toBeEnabled();
     expect(screen.getByRole('link', { name: /Close Preview/ })).toHaveAttribute('href', '/');
-  });
-
-  it('plays the reference card chime through the browser audio output', async () => {
-    const original = Object.getOwnPropertyDescriptor(window, 'AudioContext');
-    const destination = {};
-    const makeGain = () => ({
-      gain: { value: 1, setValueAtTime: jest.fn(), exponentialRampToValueAtTime: jest.fn() },
-      connect: jest.fn(() => destination),
-      disconnect: jest.fn(),
-    });
-    const makeOscillator = () => ({
-      type: 'sine',
-      frequency: { value: 0, setValueAtTime: jest.fn(), linearRampToValueAtTime: jest.fn() },
-      detune: { value: 0 },
-      connect: jest.fn((target: unknown) => target),
-      start: jest.fn(),
-      stop: jest.fn(),
-      disconnect: jest.fn(),
-      onended: null as (() => void) | null,
-    });
-    const oscillators: ReturnType<typeof makeOscillator>[] = [];
-    const audio = {
-      currentTime: 2,
-      destination,
-      resume: jest.fn().mockResolvedValue(undefined),
-      close: jest.fn().mockResolvedValue(undefined),
-      createGain: jest.fn(makeGain),
-      createOscillator: jest.fn(() => { const oscillator = makeOscillator(); oscillators.push(oscillator); return oscillator; }),
-    };
-    class FakeAudioContext { constructor() { return audio as unknown as FakeAudioContext; } }
-    Object.defineProperty(window, 'AudioContext', { configurable: true, writable: true, value: FakeAudioContext });
-
-    render(<DemoPreviewPage />);
-    fireEvent.click(screen.getByRole('button', { name: 'Play original card chime' }));
-    await waitFor(() => expect(screen.getByRole('button', { name: 'Card chime playing' })).toHaveAttribute('aria-pressed', 'true'));
-    expect(audio.resume).toHaveBeenCalled();
-    expect(oscillators).toHaveLength(2);
-    expect(oscillators.some((oscillator) => oscillator.start.mock.calls.length > 0)).toBe(true);
-
-    if (original) Object.defineProperty(window, 'AudioContext', original);
-    else delete (window as Window & { AudioContext?: typeof AudioContext }).AudioContext;
+    jest.restoreAllMocks();
   });
 });

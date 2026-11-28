@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { CSSProperties, FormEvent, useEffect, useRef, useState } from 'react';
 
 const base = 'https://getshaadilink.in';
+const referenceMusic = `${base}/samples/pal_pal_dil_ke_paas.mp3`;
 const photos = [
   `${base}/samples/couple_realistic.png`,
   `${base}/samples/couple1.jpg`,
@@ -42,9 +43,7 @@ export default function DemoPreviewPage() {
     { name: 'Rohit & Shruti (Friends)', message: 'Can’t wait to dance at the Sangeet! Super happy for you both, Karan and Aditi! 🕺💃' },
   ]);
   const [sent, setSent] = useState(false);
-  const audioContext = useRef<AudioContext | null>(null);
-  const musicNodes = useRef<OscillatorNode[]>([]);
-  const musicTimer = useRef<number | null>(null);
+  const musicAudio = useRef<HTMLAudioElement | null>(null);
   const openingTimer = useRef<number | null>(null);
   const [countdown, setCountdown] = useState([12, 7, 27, 30]);
   const themePhotos = [sample.cover, ...photos.filter((photo) => photo !== sample.cover)].slice(0, 4);
@@ -101,50 +100,35 @@ export default function DemoPreviewPage() {
   }, [sample.date]);
 
   useEffect(() => () => {
-    if (musicTimer.current) window.clearTimeout(musicTimer.current);
     if (openingTimer.current) window.clearTimeout(openingTimer.current);
-    musicNodes.current.forEach((node) => { try { node.stop(); } catch { /* already stopped */ } });
-    void audioContext.current?.close();
+    musicAudio.current?.pause();
   }, []);
 
-  async function playReferenceChime() {
-    const AudioContextClass = window.AudioContext;
-    if (!AudioContextClass) return;
-    const context = audioContext.current ?? new AudioContextClass();
-    audioContext.current = context;
-    await context.resume();
-    if (musicTimer.current) window.clearTimeout(musicTimer.current);
-    musicNodes.current.forEach((node) => { try { node.stop(); } catch { /* already stopped */ } });
-    musicNodes.current = [];
-    const notes = [
-      { frequency:1320, at:context.currentTime, duration:.25, level:.03 },
-      { frequency:1760, at:context.currentTime + .04, duration:.35, level:.02 },
-    ];
-    notes.forEach(({frequency,at,duration,level}) => {
-      const oscillator = context.createOscillator();
-      const gain = context.createGain();
-      oscillator.type = 'triangle';
-      oscillator.frequency.setValueAtTime(frequency,at);
-      gain.gain.setValueAtTime(level,at);
-      gain.gain.exponentialRampToValueAtTime(.0001,at + duration);
-      oscillator.connect(gain).connect(context.destination);
-      oscillator.start(at);
-      oscillator.stop(at + duration);
-      musicNodes.current.push(oscillator);
-      oscillator.onended = () => { musicNodes.current = musicNodes.current.filter((node) => node !== oscillator); oscillator.disconnect(); gain.disconnect(); };
-    });
-    setMusicOn(true);
-    musicTimer.current = window.setTimeout(() => { musicTimer.current = null; setMusicOn(false); }, 420);
+  async function playReferenceMusic() {
+    const audio = musicAudio.current;
+    if (!audio) return;
+    audio.volume = 0.72;
+    try {
+      await audio.play();
+      setMusicOn(true);
+    } catch {
+      setMusicOn(false);
+    }
   }
 
   async function toggleMusic() {
-    await playReferenceChime();
+    if (musicOn) {
+      musicAudio.current?.pause();
+      setMusicOn(false);
+      return;
+    }
+    await playReferenceMusic();
   }
 
   async function openPalace() {
     if (opening) return;
     setOpening(true);
-    await playReferenceChime();
+    void playReferenceMusic();
     setEntered(true);
     openingTimer.current = window.setTimeout(() => {
       setOpening(false);
@@ -178,6 +162,10 @@ export default function DemoPreviewPage() {
   return (
     <main className={`demo-page ${entered ? 'demo-entered' : ''} ${paperStage ? 'demo-paper-stage' : ''} ${opening ? 'demo-opening' : ''}`} data-theme={sample.id} style={{ '--demo-accent':sample.accent, '--demo-ink':sample.ink, '--demo-glass':sample.glass, '--demo-wash':sample.wash, '--demo-paper':sample.paper, '--demo-paper-line':sample.paperLine, '--demo-scene': `url("${sample.cover}")` } as CSSProperties}>
       <div className="demo-preview-bar"><span>💡 &nbsp; LIVE PREVIEW MODE (SAVE 40% ACTIVE)</span><Link href="/" className="demo-close">✕ Close Preview</Link></div>
+      <audio ref={musicAudio} src={referenceMusic} preload="none" loop />
+      <div className={`demo-petal-rain petals-${sample.id}`} aria-hidden="true">
+        {Array.from({ length: 24 }, (_, index) => <i key={index} style={{ '--petal-left': `${(index * 47 + 9) % 100}%`, '--petal-delay': `${-((index * 1.73) % 19)}s`, '--petal-duration': `${13 + ((index * 7) % 12)}s`, '--petal-drift': `${((index * 37) % 150) - 75}px`, '--petal-scale': `${0.62 + ((index * 13) % 60) / 100}` } as CSSProperties} />)}
+      </div>
 
       {coverVisible && <section className="demo-cover-wrap" aria-label="Wedding invitation cover preview">
         <div className="demo-cover-card">
@@ -201,9 +189,6 @@ export default function DemoPreviewPage() {
         <div className="demo-watermark">▦ GETSHAADILINK.IN</div>
       </section>}
       {entered && <div className="demo-invitation">
-        <div className={`demo-petal-rain petals-${sample.id}`} aria-hidden="true">
-          {Array.from({ length: 22 }, (_, index) => <i key={index} style={{ '--petal-left': `${(index * 47 + 9) % 100}%`, '--petal-delay': `${-((index * 1.73) % 19)}s`, '--petal-duration': `${13 + ((index * 7) % 12)}s`, '--petal-drift': `${((index * 37) % 150) - 75}px`, '--petal-scale': `${0.62 + ((index * 13) % 60) / 100}` } as CSSProperties} />)}
-        </div>
         <section className="demo-welcome-card demo-reveal">
           <span className="demo-ornament">囍</span>
           <h1>{bride} <i>WEDS</i> {groom}</h1>
@@ -247,7 +232,7 @@ export default function DemoPreviewPage() {
         <footer className="demo-footer demo-reveal">{bride.toUpperCase()} &amp; {groom.toUpperCase()} &nbsp; WITH BEST WISHES 🙏<br/><span>Beautiful wedding websites crafted with ❤️ by <Link href="/">GetShaadilink.in</Link></span></footer>
       </div>}
 
-      <div className="demo-floating-controls"><button aria-label={musicOn ? 'Card chime playing' : 'Play original card chime'} aria-pressed={musicOn} title={musicOn?'Card chime playing':'Play original card chime'} onClick={() => void toggleMusic()}>{musicOn ? '♫' : '♪'}</button><a href={`https://wa.me/?text=${shareText}`} target="_blank" rel="noreferrer">WHATSAPP INVITE</a><button onClick={() => void copyInvitation()}>{copied ? 'LINK COPIED ✓' : 'COPY LINK'}</button></div>
+      <div className="demo-floating-controls"><button aria-label={musicOn ? 'Pause original wedding music' : 'Play original wedding music'} aria-pressed={musicOn} title={musicOn?'Pause original wedding music':'Play original wedding music'} onClick={() => void toggleMusic()}>{musicOn ? '♫' : '♪'}</button><a href={`https://wa.me/?text=${shareText}`} target="_blank" rel="noreferrer">WHATSAPP INVITE</a><button onClick={() => void copyInvitation()}>{copied ? 'LINK COPIED ✓' : 'COPY LINK'}</button></div>
       <div className="demo-music-bars" aria-hidden="true">{[0,1,2,3,4].map((bar)=><i key={bar} className={musicOn?'playing':''}/>)}</div>
     </main>
   );
