@@ -4,7 +4,14 @@ import Link from 'next/link';
 import { CSSProperties, FormEvent, useEffect, useRef, useState } from 'react';
 
 const base = 'https://getshaadilink.in';
-const referenceMusic = `${base}/samples/pal_pal_dil_ke_paas.mp3`;
+const themeMusic: Record<ThemeId, string> = {
+  jaipur: '/audio/theme-music/main_shayar_to_nahin.mp3',
+  diya: '/audio/theme-music/janam_janam_ka_saath_hai.mp3',
+  lotus: '/audio/theme-music/gaata_rahe_mera_dil.mp3',
+  elephant: '/audio/theme-music/pal_pal_dil_ke_paas.mp3',
+  thread: '/audio/theme-music/ek_pyar_ka_nagma_hai.mp3',
+  garland: '/audio/theme-music/aaja_sanam_madhur_chandni.mp3',
+};
 const photos = [
   `${base}/samples/couple_realistic.png`,
   `${base}/samples/couple1.jpg`,
@@ -162,7 +169,7 @@ export default function DemoPreviewPage() {
   return (
     <main className={`demo-page ${entered ? 'demo-entered' : ''} ${paperStage ? 'demo-paper-stage' : ''} ${opening ? 'demo-opening' : ''}`} data-theme={sample.id} style={{ '--demo-accent':sample.accent, '--demo-ink':sample.ink, '--demo-glass':sample.glass, '--demo-wash':sample.wash, '--demo-paper':sample.paper, '--demo-paper-line':sample.paperLine, '--demo-scene': `url("${sample.cover}")` } as CSSProperties}>
       <div className="demo-preview-bar"><span>💡 &nbsp; LIVE PREVIEW MODE (SAVE 40% ACTIVE)</span><Link href="/" className="demo-close">✕ Close Preview</Link></div>
-      <audio ref={musicAudio} src={referenceMusic} preload="none" loop />
+      <audio ref={musicAudio} src={themeMusic[sample.id]} preload="none" loop />
       <div className={`demo-petal-rain petals-${sample.id}`} aria-hidden="true">
         {Array.from({ length: 24 }, (_, index) => <i key={index} style={{ '--petal-left': `${(index * 47 + 9) % 100}%`, '--petal-delay': `${-((index * 1.73) % 19)}s`, '--petal-duration': `${13 + ((index * 7) % 12)}s`, '--petal-drift': `${((index * 37) % 150) - 75}px`, '--petal-scale': `${0.62 + ((index * 13) % 60) / 100}` } as CSSProperties} />)}
       </div>
