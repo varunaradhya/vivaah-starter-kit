@@ -61,7 +61,6 @@ describe('interactive invitation preview', () => {
     render(<DemoPreviewPage />);
     fireEvent.click(screen.getByRole('button', { name: /OPEN PALACE DOORS/ }));
     await waitFor(() => expect(screen.getByRole('heading', { name: /Aditi WEDS Karan/ })).toBeInTheDocument(), { timeout: 3000 });
-    expect(screen.getByRole('button', { name: 'Pause music' })).toHaveAttribute('aria-pressed', 'true');
     expect(screen.getByRole('heading', { name: /Aditi WEDS Karan/ })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Mehendi Ceremony' })).toBeInTheDocument();
 
@@ -78,16 +77,16 @@ describe('interactive invitation preview', () => {
     expect(screen.getByText('Wishing you a joyful life together.')).toBeInTheDocument();
   });
 
-  it('toggles music state and exposes working share actions', () => {
+  it('exposes the original card chime and working share actions', () => {
     render(<DemoPreviewPage />);
-    fireEvent.click(screen.getByRole('button', { name: 'Play classical background music' }));
-    expect(screen.getByRole('button', { name: 'Pause music' })).toHaveAttribute('aria-pressed', 'true');
+    fireEvent.click(screen.getByRole('button', { name: 'Play original card chime' }));
+    expect(screen.getByRole('button', { name: /original card chime|Card chime playing/ })).toBeEnabled();
     expect(screen.getByRole('link', { name: 'WHATSAPP INVITE' })).toHaveAttribute('href', expect.stringContaining('wa.me'));
     expect(screen.getByRole('button', { name: 'COPY LINK' })).toBeEnabled();
     expect(screen.getByRole('link', { name: /Close Preview/ })).toHaveAttribute('href', '/');
   });
 
-  it('schedules audible notes through the browser audio output', async () => {
+  it('plays the reference card chime through the browser audio output', async () => {
     const original = Object.getOwnPropertyDescriptor(window, 'AudioContext');
     const destination = {};
     const makeGain = () => ({
@@ -112,17 +111,16 @@ describe('interactive invitation preview', () => {
       resume: jest.fn().mockResolvedValue(undefined),
       close: jest.fn().mockResolvedValue(undefined),
       createGain: jest.fn(makeGain),
-      createBiquadFilter: jest.fn(() => ({ type: 'lowpass', frequency: { value: 0 }, connect: jest.fn((target: unknown) => target), disconnect: jest.fn() })),
       createOscillator: jest.fn(() => { const oscillator = makeOscillator(); oscillators.push(oscillator); return oscillator; }),
     };
     class FakeAudioContext { constructor() { return audio as unknown as FakeAudioContext; } }
     Object.defineProperty(window, 'AudioContext', { configurable: true, writable: true, value: FakeAudioContext });
 
     render(<DemoPreviewPage />);
-    fireEvent.click(screen.getByRole('button', { name: 'Play wedding music' }));
-    await waitFor(() => expect(screen.getByRole('button', { name: 'Pause music' })).toHaveAttribute('aria-pressed', 'true'));
+    fireEvent.click(screen.getByRole('button', { name: 'Play original card chime' }));
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Card chime playing' })).toHaveAttribute('aria-pressed', 'true'));
     expect(audio.resume).toHaveBeenCalled();
-    expect(oscillators.length).toBeGreaterThan(10);
+    expect(oscillators).toHaveLength(2);
     expect(oscillators.some((oscillator) => oscillator.start.mock.calls.length > 0)).toBe(true);
 
     if (original) Object.defineProperty(window, 'AudioContext', original);

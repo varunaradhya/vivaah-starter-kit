@@ -749,3 +749,75 @@ body { background:#0c0717; color:#f3efe0; font-family:Inter,Arial,sans-serif; }
 @media (prefers-reduced-motion:reduce) { .demo-palace-door,.demo-cover-photo,.demo-enter-button,.ref-phone,.ref-phone-scroll { animation:none!important; transition-duration:.01ms!important; } }
 @media (max-width:1050px) { .ref-hero { grid-template-columns:minmax(0,1.1fr) minmax(300px,.9fr); gap:25px; } }
 @media (max-width:760px) { .ref-hero { display:flex; align-items:stretch; flex-direction:column; gap:24px; min-height:0; padding:37px 14px 48px; }.ref-intro-copy { font-size:12px; letter-spacing:.01em; line-height:1.72; } }
+
+/* Theme-aware invitation ritual: shared, soft reveal with a distinct cover animation per design. */
+.demo-page { background:var(--demo-paper,#faf7f0); transition:background-color 1.1s ease,color .8s ease; }
+.demo-page[data-theme="jaipur"] { --demo-paper:#fff6ee; --demo-paper-line:#efd3c4; }
+.demo-page[data-theme="diya"] { --demo-paper:#f7f1ff; --demo-paper-line:#d9cce8; }
+.demo-page[data-theme="lotus"] { --demo-paper:#faf8f5; --demo-paper-line:#e8e0d5; }
+.demo-page[data-theme="elephant"] { --demo-paper:#faf6f0; --demo-paper-line:#e5d6c4; }
+.demo-page[data-theme="thread"] { --demo-paper:#fff5f2; --demo-paper-line:#f0d5cd; }
+.demo-page[data-theme="garland"] { --demo-paper:#f4f9ef; --demo-paper-line:#d7e2ce; }
+.demo-cover-card { background:var(--demo-paper,#faf7f0); transition:transform 1.2s cubic-bezier(.22,.72,.16,1),box-shadow 1s ease,filter 1s ease; }
+.demo-cover-card::before { border-color:color-mix(in srgb,var(--demo-accent,#a85419) 35%,transparent); transition:border-color .9s ease; }
+.demo-cover-glass { border:1px solid rgba(255,255,255,.32); background:linear-gradient(180deg,var(--demo-glass,rgba(28,18,13,.26)),transparent 74%); backdrop-filter:blur(5px) saturate(1.12); -webkit-backdrop-filter:blur(5px) saturate(1.12); transition:background 1s ease,backdrop-filter .9s ease,color .9s ease; }
+.demo-page:not(.demo-entered) .demo-cover-glass { background:linear-gradient(180deg,var(--demo-glass,rgba(28,18,13,.26)),rgba(22,17,16,.08) 72%,transparent); backdrop-filter:blur(4px) saturate(1.1); -webkit-backdrop-filter:blur(4px) saturate(1.1); }
+.demo-cover-glass h1 { color:var(--demo-ink,#fff9ef); text-shadow:0 3px 20px rgba(20,10,8,.2); transition:color .8s ease,text-shadow .8s ease; }
+.demo-cover-kicker,.demo-countdown { color:color-mix(in srgb,var(--demo-ink,#fff9ef) 84%,var(--demo-accent,#a85419)); }
+.demo-enter-button { background:var(--demo-accent,#a85419); color:#fffaf0; transition:background-color .8s ease,transform .8s cubic-bezier(.22,.72,.16,1),box-shadow .8s ease; }
+.demo-cover-ceremony { position:absolute; inset:0; z-index:4; overflow:hidden; pointer-events:none; }
+.demo-page.demo-entered .demo-invitation { animation:demo-invitation-arrive 1.35s cubic-bezier(.2,.75,.15,1) both; }
+.demo-page.demo-entered .demo-reveal { opacity:0; transform:translate3d(0,38px,0) scale(.985); animation:none; transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1.15s cubic-bezier(.2,.8,.2,1); }
+.demo-page.demo-entered .demo-reveal.is-visible { opacity:1; transform:translate3d(0,0,0) scale(1); }
+.demo-page.demo-entered .demo-reveal:nth-child(even) { transition-delay:.06s; }
+.demo-page.demo-entered:not(.demo-paper-stage)::before { background-image:linear-gradient(180deg,rgba(37,24,18,.2),rgba(49,30,20,.34)),var(--demo-scene); }
+.demo-page.demo-entered .demo-welcome-card { border-color:rgba(255,255,255,.72); background:rgba(255,253,249,.88); color:var(--demo-accent,#68462e); backdrop-filter:blur(16px) saturate(1.12); -webkit-backdrop-filter:blur(16px) saturate(1.12); }
+.demo-page.demo-entered .demo-paper-card { border-color:color-mix(in srgb,var(--demo-accent,#986b41) 15%,transparent); background:color-mix(in srgb,var(--demo-paper,#faf6f0) 91%,white); }
+.demo-page.demo-entered .demo-section-eyebrow,.demo-page.demo-entered .demo-event h3,.demo-page.demo-entered .demo-venue-card h2,.demo-page.demo-entered .demo-blessings-card h2 { color:var(--demo-accent,#986b41); transition:color .7s ease; }
+.demo-page.demo-entered .demo-floating-controls a { background:var(--demo-accent,#0b8b64); border-color:var(--demo-accent,#0b8b64); transition:background-color .7s ease,border-color .7s ease; }
+.demo-page.demo-entered.demo-paper-stage::before { background-color:var(--demo-paper,#fbf8f1); background-image:radial-gradient(var(--demo-paper-line,#e9dfd0) 1.25px,transparent 1.7px),repeating-linear-gradient(155deg,transparent 0 67px,color-mix(in srgb,var(--demo-paper-line,#e9dfd0) 70%,transparent) 68px 69px,transparent 70px 136px); background-size:46px 46px,180px 136px; transition:background-color 1.1s ease,background-image 1s ease,opacity .9s ease; }
+.demo-page.demo-entered.demo-opening .demo-cover-wrap { position:fixed; inset:53px 0 0; z-index:31; display:flex; min-height:calc(100svh - 53px); background:transparent; opacity:0; transform:scale(1.035); transition:opacity 1.05s cubic-bezier(.4,0,.2,1),transform 1.25s cubic-bezier(.2,.7,.15,1); pointer-events:none; }
+.demo-page.demo-entered.demo-opening .demo-cover-card { display:block; transform:perspective(1600px) translateY(-12px) scale(1.025); filter:brightness(1.08); }
+.demo-page.demo-entered:not(.demo-opening) .demo-cover-wrap { display:none; }
+.demo-page.demo-entered .demo-cover-card { display:block; }
+
+/* Jaipur palace doors hinge open. */
+.ceremony-jaipur .demo-palace-doors { bottom:10%; height:25%; perspective:1250px; }
+.ceremony-jaipur .demo-palace-door { border-color:#d4a843; background:linear-gradient(135deg,#8a3a1a,#5d2414 56%,#a64e29); transform-style:preserve-3d; transition:transform 1.25s cubic-bezier(.18,.74,.2,1),opacity 1s ease; }
+.demo-opening .ceremony-jaipur .demo-palace-door.left { transform:rotateY(-105deg); opacity:.12; }
+.demo-opening .ceremony-jaipur .demo-palace-door.right { transform:rotateY(105deg); opacity:.12; }
+
+/* Diya glow rises and blooms instead of opening a second set of doors. */
+.demo-diya-motif { position:absolute; top:13%; left:50%; display:grid; width:80px; height:80px; place-items:center; transform:translateX(-50%); }
+.demo-diya-motif i { position:absolute; inset:-27px; border-radius:50%; background:radial-gradient(circle,rgba(255,185,58,.52),rgba(255,147,29,.12) 42%,transparent 72%); opacity:.55; filter:blur(9px); transition:transform 1.5s ease,opacity 1.5s ease; }
+.demo-diya-motif span { z-index:1; font-size:46px; filter:drop-shadow(0 0 9px rgba(255,171,51,.48)); transition:transform 1.25s cubic-bezier(.2,.8,.2,1); }
+.ceremony-diya .demo-cover-card { background:#10071e; }
+.demo-opening .demo-diya-motif i { opacity:1; transform:scale(2.5); }
+.demo-opening .demo-diya-motif span { transform:translateY(-11px) scale(1.12); }
+
+/* Lotus petals unfold outward in a radial sequence. */
+.demo-lotus-motif { position:absolute; top:10%; left:50%; width:130px; height:130px; transform:translateX(-50%); }
+.demo-lotus-motif i { position:absolute; left:calc(50% - 11px); bottom:50%; width:22px; height:58px; border:1px solid rgba(255,239,209,.84); border-radius:90% 90% 42% 42%; background:linear-gradient(180deg,rgba(255,226,192,.72),rgba(166,87,71,.42)); opacity:.7; transform-origin:50% 100%; transition:transform 1.25s cubic-bezier(.18,.78,.2,1),opacity .8s ease; }
+.demo-lotus-motif i:nth-child(1) { transform:rotate(0deg) scale(.35); }.demo-lotus-motif i:nth-child(2) { transform:rotate(45deg) scale(.35); }.demo-lotus-motif i:nth-child(3) { transform:rotate(90deg) scale(.35); }.demo-lotus-motif i:nth-child(4) { transform:rotate(135deg) scale(.35); }.demo-lotus-motif i:nth-child(5) { transform:rotate(180deg) scale(.35); }.demo-lotus-motif i:nth-child(6) { transform:rotate(225deg) scale(.35); }.demo-lotus-motif i:nth-child(7) { transform:rotate(270deg) scale(.35); }.demo-lotus-motif i:nth-child(8) { transform:rotate(315deg) scale(.35); }
+.demo-opening .demo-lotus-motif i:nth-child(1) { transform:rotate(0deg) scale(1); }.demo-opening .demo-lotus-motif i:nth-child(2) { transform:rotate(45deg) scale(1); }.demo-opening .demo-lotus-motif i:nth-child(3) { transform:rotate(90deg) scale(1); }.demo-opening .demo-lotus-motif i:nth-child(4) { transform:rotate(135deg) scale(1); }.demo-opening .demo-lotus-motif i:nth-child(5) { transform:rotate(180deg) scale(1); }.demo-opening .demo-lotus-motif i:nth-child(6) { transform:rotate(225deg) scale(1); }.demo-opening .demo-lotus-motif i:nth-child(7) { transform:rotate(270deg) scale(1); }.demo-opening .demo-lotus-motif i:nth-child(8) { transform:rotate(315deg) scale(1); }
+
+/* Sandstone arch and elephant emblem move forward with a slow 3D tilt. */
+.demo-elephant-motif { position:absolute; top:9%; left:50%; display:grid; width:122px; height:142px; place-items:center; border:2px solid rgba(255,224,173,.78); border-bottom:0; border-radius:100px 100px 0 0; transform:translateX(-50%) perspective(900px) rotateX(8deg) scale(.9); opacity:.8; transition:transform 1.4s cubic-bezier(.2,.76,.18,1),opacity .9s ease; }
+.demo-elephant-motif::after { position:absolute; inset:8px 8px 0; border:1px solid rgba(255,224,173,.5); border-bottom:0; border-radius:90px 90px 0 0; content:""; }
+.demo-elephant-motif span { margin-top:24px; font-size:40px; filter:drop-shadow(0 4px 10px rgba(26,14,7,.3)); }
+.demo-opening .demo-elephant-motif { transform:translateX(-50%) perspective(900px) rotateX(0) scale(1.3); opacity:0; }
+
+/* Sacred cotton cords untie; the two strands draw away from the centre. */
+.demo-thread-motif { position:absolute; top:0; left:50%; display:flex; width:160px; height:45%; justify-content:space-between; transform:translateX(-50%); }
+.demo-thread-motif i { width:2px; height:88%; background:linear-gradient(#d32f2f,#d32f2f 50%,#ffb300 50%,#ffb300); transform-origin:top; transition:transform 1.3s cubic-bezier(.2,.75,.16,1); }
+.demo-thread-motif span { position:absolute; top:62%; left:50%; color:#ffb300; font-family:Georgia,serif; font-size:53px; text-shadow:0 2px 10px rgba(65,15,14,.28); transform:translate(-50%,-50%); transition:transform 1.35s cubic-bezier(.2,.75,.16,1),opacity .85s ease; }
+.demo-opening .demo-thread-motif i:first-child { transform:rotate(-18deg) translateX(-42px); }.demo-opening .demo-thread-motif i:nth-child(2) { transform:rotate(18deg) translateX(42px); }.demo-opening .demo-thread-motif span { transform:translate(-50%,-50%) rotate(540deg) scale(1.5); opacity:0; }
+
+/* Marigold arch sways, then parts at its centre. */
+.demo-garland-motif { position:absolute; top:4%; right:0; left:0; display:flex; justify-content:center; height:110px; color:#ffc107; font-size:clamp(18px,5vw,34px); filter:drop-shadow(0 3px 8px rgba(62,37,10,.24)); transform-origin:top center; transition:transform 1.3s cubic-bezier(.2,.7,.18,1),opacity 1.1s ease; }
+.demo-garland-motif span { display:block; border-bottom:3px solid rgba(255,193,7,.8); border-radius:0 0 50% 50%; padding:0 20px 30px; }
+.demo-opening .demo-garland-motif { transform:translateY(-30px) scaleY(.65) rotateX(50deg); opacity:0; }
+
+@keyframes demo-invitation-arrive { from { opacity:.55; filter:blur(5px); transform:translateY(32px) scale(.985); } to { opacity:1; filter:blur(0); transform:translateY(0) scale(1); } }
+@media (max-width:600px) { .demo-page.demo-entered.demo-opening .demo-cover-wrap { inset:50px 0 0; min-height:calc(100svh - 50px); }.demo-diya-motif { top:10%; }.demo-lotus-motif { top:8%; transform:translateX(-50%) scale(.82); }.demo-elephant-motif { top:6%; transform:translateX(-50%) scale(.82); } }
+@media (prefers-reduced-motion:reduce) { .demo-page *,.demo-page *::before,.demo-page *::after { animation-duration:.01ms!important; transition-duration:.01ms!important; scroll-behavior:auto!important; } }
