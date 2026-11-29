@@ -6,7 +6,7 @@ import { Check, Copy, Eye, PencilLine } from 'lucide-react';
 
 export default function DashboardCardActions({ invitationId, slug, live }: { invitationId: string; slug: string | null; live: boolean }) {
   const [copied, setCopied] = useState(false);
-  const previewHref = slug ? `/invitation/${encodeURIComponent(slug)}` : null;
+  const previewHref = slug ? `/invitation/${encodeURIComponent(slug)}?from=dashboard` : null;
 
   async function copyLink() {
     if (!previewHref) return;

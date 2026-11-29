@@ -5,6 +5,7 @@ import { ArrowUpRight, CalendarDays, CheckCircle2, Clock3, Eye, FilePlus2, Flowe
 import { supabase } from '@/lib/supabase';
 import { supabaseAdmin } from '@/lib/supabaseAdmin';
 import DashboardCardActions from '@/components/DashboardCardActions';
+import GuestbookModeration from '@/components/GuestbookModeration';
 import DashboardSignOut from '@/components/DashboardSignOut';
 import Layout from '@/components/Layout';
 
@@ -128,6 +129,7 @@ export default async function DashboardPage() {
                           {invitation.music_url && <span><Music2 size={14} />Music added</span>}
                         </div>
                         <DashboardCardActions invitationId={invitation.id} slug={invitation.slug} live={live} />
+                        <GuestbookModeration invitationId={invitation.id} live={live} />
                       </div>
                     </article>
                   );

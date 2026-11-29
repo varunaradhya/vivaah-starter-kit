@@ -14,7 +14,7 @@ const languageCopy: Record<string, { intro: [string, string]; how: string; steps
   English: {
     intro: [
       'Make a premium mobile-friendly wedding website to share with your guests. It comes with beautiful opening cover animations, traditional background music, Google Maps venue directions, RSVP forms, a live blessings wall, and direct UPI Shagun gift collections.',
-      'It is 100% free to build and preview. You only pay a one-time activation fee of ₹999 when you are ready to publish it. Includes lifetime hosting with unlimited edits so you can change dates or themes anytime for free!',
+      'It is 100% free to build and preview. You only pay a one-time activation fee of ₹499 when you are ready to publish it. Includes lifetime hosting with unlimited edits so you can change dates or themes anytime for free!',
     ],
     how: 'How It Works — Get Your Live Card',
     steps: [
@@ -26,7 +26,7 @@ const languageCopy: Record<string, { intro: [string, string]; how: string; steps
   Kannada: {
     intro: [
       'ನಿಮ್ಮ ಅತಿಥಿಗಳೊಂದಿಗೆ ಹಂಚಿಕೊಳ್ಳಲು ಪ್ರೀಮಿಯಂ ಮೊಬೈಲ್-ಸ್ನೇಹಿ ವೆಡ್ಡಿಂಗ್ ವೆಬ್‌ಸೈಟ್ ರಚಿಸಿ. ಇದು ಸುಂದರವಾದ ಲಕೋಟೆ ತೆರೆಯುವ ಅನಿಮೇಷನ್‌ಗಳು, ಸಾಂಪ್ರದಾಯಿಕ ಹಿನ್ನೆಲೆ ಸಂಗೀತ, ಗೂಗಲ್ ಮ್ಯಾಪ್ಸ್ ಸ್ಥಳ ನಿರ್ದೇಶನಗಳು, ಆರ್ಎಸ್ವಿಪಿ ಫಾರ್ಮ್‌ಗಳು, ಲೈವ್ ಆಶೀರ್ವಾದಗಳ ಗೋಡೆ ಮತ್ತು ನೇರ ಯುಪಿಐ ಶಗುನ್ ಉಡುಗೊರೆ ಸಂಗ್ರಹಣೆಗಳನ್ನು ಒಳಗೊಂಡಿದೆ.',
-      'ಇದನ್ನು ರಚಿಸಲು ಮತ್ತು ಮುನ್ನೋಟ ವೀಕ್ಷಿಸಲು 100% ಉಚಿತವಾಗಿದೆ. ನೀವು ಪ್ರಕಟಿಸಲು ಸಿದ್ಧರಾದಾಗ ಒಮ್ಮೆ ಮಾತ್ರ ₹999 ಪಾವತಿಸಬೇಕಾಗುತ್ತದೆ. ಜೀವಿತಾವಧಿಯ ಹೋಸ್ಟಿಂಗ್ ಜೊತೆಗೆ ಅನಿಯಮಿತ ಸಂಪಾದನೆಗಳು ಉಚಿತ!',
+      'ಇದನ್ನು ರಚಿಸಲು ಮತ್ತು ಮುನ್ನೋಟ ವೀಕ್ಷಿಸಲು 100% ಉಚಿತವಾಗಿದೆ. ನೀವು ಪ್ರಕಟಿಸಲು ಸಿದ್ಧರಾದಾಗ ಒಮ್ಮೆ ಮಾತ್ರ ₹499 ಪಾವತಿಸಬೇಕಾಗುತ್ತದೆ. ಜೀವಿತಾವಧಿಯ ಹೋಸ್ಟಿಂಗ್ ಜೊತೆಗೆ ಅನಿಯಮಿತ ಸಂಪಾದನೆಗಳು ಉಚಿತ!',
     ],
     how: 'ಹೇಗೆ ಕೆಲಸ ಮಾಡುತ್ತದೆ — ನಿಮ್ಮ ಲೈವ್ ಕಾರ್ಡ್ ಪಡೆಯಿರಿ',
     steps: [
@@ -38,7 +38,7 @@ const languageCopy: Record<string, { intro: [string, string]; how: string; steps
   Hindi: {
     intro: [
       'अपने मेहमानों के साथ साझा करने के लिए एक प्रीमियम मोबाइल-फ्रेंडली वेडिंग वेबसाइट बनाएं। यह सुंदर लिफाफा खुलने वाले एनिमेशन, पारंपरिक पृष्ठभूमि संगीत, गूगल मैप्स स्थान निर्देश, आरएसवीपी फॉर्म, लाइव आशीर्वाद दीवार और सीधे यूपीआई शगुन उपहार संग्रह के साथ आता है।',
-      'इसे बनाना और पूर्वावलोकन करना 100% मुफ्त है। जब आप इसे लाइव करने के लिए तैयार हों, तो केवल ₹999 का एक बार भुगतान करें। आजीवन होस्टिंग और असीमित बदलाव मुफ्त!',
+      'इसे बनाना और पूर्वावलोकन करना 100% मुफ्त है। जब आप इसे लाइव करने के लिए तैयार हों, तो केवल ₹499 का एक बार भुगतान करें। आजीवन होस्टिंग और असीमित बदलाव मुफ्त!',
     ],
     how: 'यह कैसे काम करता है — अपना लाइव कार्ड प्राप्त करें',
     steps: [
@@ -50,7 +50,7 @@ const languageCopy: Record<string, { intro: [string, string]; how: string; steps
   Tamil: {
     intro: [
       'உங்கள் விருந்தினர்களுடன் பகிர்ந்து கொள்ள பிரீமியம் மொபைல்-நண்பன் திருமண வலைத்தளத்தை உருவாக்குங்கள். இது அழகான உறை திறக்கும் அனிமேஷன்கள், பாரம்பரிய பின்னணி இசை, கூகுள் மேப்ஸ் இருப்பிட வழிகாட்டுதல்கள், ஆர்எஸ்விபி படிவங்கள், நேரடி வாழ்த்து சுவர் மற்றும் நேரடி யுபிஐ ஷகன் பரிசு சேகரிப்புகளுடன் வருகிறது.',
-      'இதை உருவாக்குவதும் முன்னோட்டம் பார்ப்பதும் 100% இலவசம். நீங்கள் வெளியிட தயாராக இருக்கும்போது ஒரு முறை மட்டும் ₹999 செலுத்தினால் போதும். வாழ்நாள் ஹோஸ்டிங் மற்றும் வரம்பற்ற திருத்தங்கள் இலவசம்!',
+      'இதை உருவாக்குவதும் முன்னோட்டம் பார்ப்பதும் 100% இலவசம். நீங்கள் வெளியிட தயாராக இருக்கும்போது ஒரு முறை மட்டும் ₹499 செலுத்தினால் போதும். வாழ்நாள் ஹோஸ்டிங் மற்றும் வரம்பற்ற திருத்தங்கள் இலவசம்!',
     ],
     how: 'எவ்வாறு செயல்படுகிறது — உங்கள் நேரடி கார்டைப் பெறுங்கள்',
     steps: [
@@ -62,7 +62,7 @@ const languageCopy: Record<string, { intro: [string, string]; how: string; steps
   Telugu: {
     intro: [
       'మీ అతిథులతో పంచుకోవడానికి ప్రీమియం మొబైల్-ఫ్రెండ్లీ వెడ్డింగ్ వెబ్‌సైట్‌ను తయారు చేయండి. ఇది అందమైన కవరు తెరుచుకునే యానిమేషన్‌లు, సాంప్రదాయ నేపథ్య సంగీతం, గూగుల్ మ్యాప్స్ వేదిక దిశలు, RSVP ఫారమ్‌లు, లైవ్ ఆశీర్వాదాల గోడ మరియు నేరుగా UPI షగున్ బహుమతి సేకరణలతో వస్తుంది.',
-      'ఇది తయారు చేయడానికి మరియు ప్రివ్యూ చూడటానికి 100% ఉచితం. మీరు ప్రచురించడానికి సిద్ధంగా ఉన్నప్పుడు ఒకే ఒక్కసారి ₹999 చెల్లిస్తే సరిపోతుంది. అపరిమిత మార్పులతో లైఫ్‌టైమ్ హోస్టింగ్ ఉచితం!',
+      'ఇది తయారు చేయడానికి మరియు ప్రివ్యూ చూడటానికి 100% ఉచితం. మీరు ప్రచురించడానికి సిద్ధంగా ఉన్నప్పుడు ఒకే ఒక్కసారి ₹499 చెల్లిస్తే సరిపోతుంది. అపరిమిత మార్పులతో లైఫ్‌టైమ్ హోస్టింగ్ ఉచితం!',
     ],
     how: 'ఎలా పనిచేస్తుంది — మీ లైవ్ కార్డ్ పొందండి',
     steps: [
@@ -74,7 +74,7 @@ const languageCopy: Record<string, { intro: [string, string]; how: string; steps
   Malayalam: {
     intro: [
       'നിങ്ങളുടെ അതിഥികളുമായി പങ്കിട്ടാൻ ഒരു പ്രീമിയം മൊബൈൽ ഫ്രണ്ട്‌ലി വെഡ്ഡിംഗ് വെബ്സൈറ്റ് നിർമ്മിക്കുക. ഇത് മനോഹരമായ കവർ ആനിമേഷനുകൾ, പരമ്പരാഗത പശ്ചാത്തല സംഗീതം, ഗൂഗിൾ മാപ്‌സ് ലൊക്കേഷൻ നിർദ്ദേശങ്ങൾ, RSVP ഫോമുകൾ, തത്സമയ അനുഗ്രഹ മതിൽ, നേരിട്ടുള്ള UPI ഷഗുൺ സമ്മാന ശേഖരണം എന്നിവയോടെയാണ് വരുന്നത്.',
-      'ഇത് നിർമ്മിക്കുന്നതും പ്രിവ്യൂ കാണുന്നതും 100% സൌജന്യമാണ്. പ്രസിദ്ധീകരിക്കാൻ തയ്യാറാകുമ്പോൾ ₹999 ഒരു തവണ മാത്രം നൽകുക. അൺലിമിറ്റഡ് എഡിറ്റുകളോടെ ലൈഫ് ടൈം ഹോസ്റ്റിംഗ് സൗജന്യമാണ്!',
+      'ഇത് നിർമ്മിക്കുന്നതും പ്രിവ്യൂ കാണുന്നതും 100% സൌജന്യമാണ്. പ്രസിദ്ധീകരിക്കാൻ തയ്യാറാകുമ്പോൾ ₹499 ഒരു തവണ മാത്രം നൽകുക. അൺലിമിറ്റഡ് എഡിറ്റുകളോടെ ലൈഫ് ടൈം ഹോസ്റ്റിംഗ് സൗജന്യമാണ്!',
     ],
     how: 'എങ്ങനെയാണ് പ്രവർത്തിക്കുന്നത് — നിങ്ങളുടെ ലൈവ് കാർഡ് സ്വന്തമാക്കൂ',
     steps: [
@@ -113,8 +113,8 @@ const reviews = [
   ['Rohit & Neha','Patna','Best wedding invite tool. Saved so much time and effort.'],
 ];
 const faqs = [
-  ['Is it really free to build and preview my invitation?', 'Yes. Build your entire card, add your details, and preview it for free. The one-time ₹999 activation fee is only due when you are ready to publish your live link.'],
-  ['What does the ₹999 payment include?', 'Your payment activates a shareable wedding link with lifetime hosting, unlimited edits, your photo gallery, RSVP registry, music, venue maps, guestbook and UPI Shagun.'],
+  ['Is it really free to build and preview my invitation?', 'Yes. Build your entire card, add your details, and preview it for free. The one-time ₹499 activation fee is only due when you are ready to publish your live link.'],
+  ['What does the ₹499 payment include?', 'Your payment activates a shareable wedding link with lifetime hosting, unlimited edits, your photo gallery, RSVP registry, music, venue maps, guestbook and UPI Shagun.'],
   ['Can I edit my card after paying?', 'Yes. Update the wedding details, change themes, add gallery links and edit your timeline any time. There are no renewal fees.'],
   ['How do guests receive the invitation?', 'Share your personal invitation link through WhatsApp, Instagram, SMS or any messaging app. Guests open it in their browser without installing an app.'],
   ['What is the AI Love Story feature?', 'Write your story in simple words and the AI assistant can polish it into a cinematic narrative, with regional language support.'],
@@ -130,7 +130,7 @@ const features = [
   ['📜','Blessing Guestbook Wall','A live wedding guestbook wall where guests submit love notes that post dynamically.'],
   ['🔑','One-Time Pay, Lifetime Edits','Pay once. Update timings, parent details, change cover templates, or add drive links at any time for free.'],
 ];
-const ticker = ['★ 4.9 STAR RATING','💍 116+ INVITATIONS CREATED','🎵 BOLLYWOOD INSTRUMENTAL MUSIC','🆓 100% FREE TO BUILD & PREVIEW','📍 GOOGLE MAPS INTEGRATION','💸 ₹999 ONE-TIME — NO RENEWALS','✏️ UNLIMITED LIFETIME EDITS','📜 LIVE GUESTBOOK BLESSINGS WALL','🎁 UPI SHAGUN GIFT SYSTEM'];
+const ticker = ['★ 4.9 STAR RATING','💍 116+ INVITATIONS CREATED','🎵 BOLLYWOOD INSTRUMENTAL MUSIC','🆓 100% FREE TO BUILD & PREVIEW','📍 GOOGLE MAPS INTEGRATION','💸 ₹499 ONE-TIME — NO RENEWALS','✏️ UNLIMITED LIFETIME EDITS','📜 LIVE GUESTBOOK BLESSINGS WALL','🎁 UPI SHAGUN GIFT SYSTEM'];
 
 export default function Home() {
   const router = useRouter();
@@ -235,7 +235,7 @@ export default function Home() {
               <p>{localized.intro[1]}</p>
             </div>
             <div className="ref-language-select"><span>READ INFO &amp; STEPS IN:</span><div>{languages.map(([label,name])=><button key={name} type="button" aria-label={name} className={language===name?'selected':''} onClick={()=>setLanguage(name)}>{label}</button>)}</div></div>
-            <div className="ref-benefits">{['100% Free to Build & Preview','Music, RSVP, Venue Maps & UPI','No Ads or Company Branding','Pay ₹999 Once for Lifetime Access'].map((label)=><span key={label}><b>✓</b>{label}</span>)}</div>
+            <div className="ref-benefits">{['100% Free to Build & Preview','Music, RSVP, Venue Maps & UPI','No Ads or Company Branding','Pay ₹499 Once for Lifetime Access'].map((label)=><span key={label}><b>✓</b>{label}</span>)}</div>
             <div className="ref-hero-actions"><a className="ref-primary-button" href="#form-container">CREATE YOUR FREE CARD</a><Link className="ref-secondary-button" href="/demo-preview">WATCH INTERACTIVE DEMO</Link></div>
           </div>
 
@@ -302,11 +302,11 @@ export default function Home() {
 
         <div className="ref-ticker" aria-label="GetShaadiLink features"><div className="ref-ticker-track">{[...ticker,...ticker].map((item,index)=><span key={`${item}-${index}`}>{item} ✦</span>)}</div></div>
 
-        <section id="designs" className="ref-themes reveal-on-scroll"><div className="ref-section-label">EVERY DESIGN INCLUDES • INVITATION WEB PAGE • RSVP REGISTRY • PHOTO GALLERY • OWNER DASHBOARD</div><h2>Explore Digital Invitations</h2><p className="ref-section-intro">Choose a visual cover style to begin. Watch the live interactive animations in one click.</p><div className="ref-theme-grid">{themes.map((item,index)=><article className={`ref-theme-card theme-card-${item.id}`} key={item.id}><div className="ref-theme-preview" style={{backgroundImage:`linear-gradient(0deg,rgba(12,5,20,.88),rgba(12,5,20,.12)),url(${base}${item.images[0]})`}}><div className="ref-theme-badge">{item.symbol} {item.tag} <span>{item.names[0]} &amp; {item.names[1]}</span></div><span className="ref-open-invite">✉️ OPEN INVITATION</span><div className="ref-theme-invite-copy"><small>{item.symbol} · SHUBH VIVAH</small><strong>{item.names[0]}</strong><em>weds</em><strong>{item.names[1]}</strong><span>{item.date}<br/>{item.place}</span></div><div className="ref-theme-story"><b>OUR STORY</b><small>How it began...</small><p>{item.story}</p></div><div className="ref-theme-photo-row"><b>MOMENTS</b><img src={`${base}${item.images[0]}`} alt="Couple portrait"/><img src={`${base}${item.images[1]}`} alt="Wedding celebration"/></div><div className="ref-theme-events"><b>THE CELEBRATIONS</b>{item.events.map((event,i)=><span key={event}>{['💛','💃',item.symbol][i]} &nbsp;{event}<small>{['Dec 6 · 10:00 AM','Dec 7 · 7:00 PM','Dec 8 · 11:30 AM'][i]}</small></span>)}</div><div className="ref-theme-countdown"><b>185 DAYS</b><i>:</i><b>12 HOURS</b><i>:</i><b>40 MINS</b></div></div><h3>{item.title}</h3><p>{item.subtitle}</p><div className="ref-theme-price"><span>₹ 1,999</span><b>₹ 999</b><em>SAVE 50%</em></div><button className="ref-customize" onClick={()=>{setThemeId(item.id);document.getElementById('form-container')?.scrollIntoView({behavior:'smooth'});}}>CUSTOMIZE FREE ✦</button><Link className="ref-demo" href={`/demo-preview?theme=${item.id}`}>▶ Watch demo →</Link></article>)}</div></section>
+        <section id="designs" className="ref-themes reveal-on-scroll"><div className="ref-section-label">EVERY DESIGN INCLUDES • INVITATION WEB PAGE • RSVP REGISTRY • PHOTO GALLERY • OWNER DASHBOARD</div><h2>Explore Digital Invitations</h2><p className="ref-section-intro">Choose a visual cover style to begin. Watch the live interactive animations in one click.</p><div className="ref-theme-grid">{themes.map((item,index)=><article className={`ref-theme-card theme-card-${item.id}`} key={item.id}><div className="ref-theme-preview" style={{backgroundImage:`linear-gradient(0deg,rgba(12,5,20,.88),rgba(12,5,20,.12)),url(${base}${item.images[0]})`}}><div className="ref-theme-badge">{item.symbol} {item.tag} <span>{item.names[0]} &amp; {item.names[1]}</span></div><span className="ref-open-invite">✉️ OPEN INVITATION</span><div className="ref-theme-invite-copy"><small>{item.symbol} · SHUBH VIVAH</small><strong>{item.names[0]}</strong><em>weds</em><strong>{item.names[1]}</strong><span>{item.date}<br/>{item.place}</span></div><div className="ref-theme-story"><b>OUR STORY</b><small>How it began...</small><p>{item.story}</p></div><div className="ref-theme-photo-row"><b>MOMENTS</b><img src={`${base}${item.images[0]}`} alt="Couple portrait"/><img src={`${base}${item.images[1]}`} alt="Wedding celebration"/></div><div className="ref-theme-events"><b>THE CELEBRATIONS</b>{item.events.map((event,i)=><span key={event}>{['💛','💃',item.symbol][i]} &nbsp;{event}<small>{['Dec 6 · 10:00 AM','Dec 7 · 7:00 PM','Dec 8 · 11:30 AM'][i]}</small></span>)}</div><div className="ref-theme-countdown"><b>185 DAYS</b><i>:</i><b>12 HOURS</b><i>:</i><b>40 MINS</b></div></div><h3>{item.title}</h3><p>{item.subtitle}</p><div className="ref-theme-price"><span>₹ 999</span><b>₹ 499</b><em>SAVE 50%</em></div><button className="ref-customize" onClick={()=>{setThemeId(item.id);document.getElementById('form-container')?.scrollIntoView({behavior:'smooth'});}}>CUSTOMIZE FREE ✦</button><Link className="ref-demo" href={`/demo-preview?theme=${item.id}`}>▶ Watch demo →</Link></article>)}</div></section>
 
-        <section className="ref-features reveal-on-scroll"><div className="ref-section-label">🌸 EVERYTHING INCLUDED IN YOUR CARD</div><h2>Everything Included For ₹999</h2><p className="ref-section-intro">Unlock a premium interactive experience for your guests with a one-time payment. Edit details, change themes, or add Google Drive links anytime for free. ⭐ FAN FAVOURITE 🎵</p><div className="ref-feature-grid">{features.map(([icon,title,copy])=><article key={title} className="ref-feature-card"><span>{icon}</span><h3>{title}</h3><p>{copy}</p></article>)}</div></section>
+        <section className="ref-features reveal-on-scroll"><div className="ref-section-label">🌸 EVERYTHING INCLUDED IN YOUR CARD</div><h2>Everything Included For ₹499</h2><p className="ref-section-intro">Unlock a premium interactive experience for your guests with a one-time payment. Edit details, change themes, or add Google Drive links anytime for free. ⭐ FAN FAVOURITE 🎵</p><div className="ref-feature-grid">{features.map(([icon,title,copy])=><article key={title} className="ref-feature-card"><span>{icon}</span><h3>{title}</h3><p>{copy}</p></article>)}</div></section>
 
-        <section className="ref-compare reveal-on-scroll"><div className="ref-section-label">📊 SEE THE DIFFERENCE</div><h2>Why Choose ShaadiLink?</h2><p className="ref-section-intro">Compare us with traditional invitation methods. One link, every feature, at a fraction of the cost.</p><div className="ref-compare-wrap"><table><thead><tr><th>FEATURE</th><th>🖨️ PRINTED CARDS</th><th>📸 PHOTO INVITE</th><th>🎬 VIDEO INVITE</th><th>💎 SHAADILINK</th></tr></thead><tbody><tr className="cost-row"><th>Cost per invite vs one-time</th><td>₹50–200</td><td>₹500–2K</td><td>₹3K–10K</td><td>₹999</td></tr>{['AI Love Story','Live Countdown','Venue Map','Background Music','UPI Shagun Gifts','Blessing Guestbook','Interactive Covers','Easy to Share','Regional Languages','Eco-friendly','Lifetime Free Edits'].map((feature)=><tr key={feature}><th>{feature}</th><td>—</td><td>—</td><td>—</td><td className="compare-check">✓</td></tr>)}</tbody></table></div><a className="ref-primary-button" href="#form-container">START FREE →</a></section>
+        <section className="ref-compare reveal-on-scroll"><div className="ref-section-label">📊 SEE THE DIFFERENCE</div><h2>Why Choose ShaadiLink?</h2><p className="ref-section-intro">Compare us with traditional invitation methods. One link, every feature, at a fraction of the cost.</p><div className="ref-compare-wrap"><table><thead><tr><th>FEATURE</th><th>🖨️ PRINTED CARDS</th><th>📸 PHOTO INVITE</th><th>🎬 VIDEO INVITE</th><th>💎 SHAADILINK</th></tr></thead><tbody><tr className="cost-row"><th>Cost per invite vs one-time</th><td>₹50–200</td><td>₹500–2K</td><td>₹3K–10K</td><td>₹499</td></tr>{['AI Love Story','Live Countdown','Venue Map','Background Music','UPI Shagun Gifts','Blessing Guestbook','Interactive Covers','Easy to Share','Regional Languages','Eco-friendly','Lifetime Free Edits'].map((feature)=><tr key={feature}><th>{feature}</th><td>—</td><td>—</td><td>—</td><td className="compare-check">✓</td></tr>)}</tbody></table></div><a className="ref-primary-button" href="#form-container">START FREE →</a></section>
 
         <section className="ref-faq reveal-on-scroll"><div className="ref-section-label">❓ HAVE QUESTIONS?</div><h2>Frequently Asked Questions</h2><p className="ref-section-intro">Everything you need to know about creating your digital wedding invitation.</p><div className="ref-faq-list">{faqs.map(([question,answer])=><details key={question}><summary>{question}<span>＋</span></summary><p>{answer}</p></details>)}</div><p className="ref-more-help">Still have questions?</p><a href="mailto:hello@getshaadilink.in" className="ref-contact">📩 CONTACT US</a></section>
       </main>

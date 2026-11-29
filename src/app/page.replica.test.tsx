@@ -67,8 +67,8 @@ describe('GetShaadiLink homepage interactions', () => {
     render(<Home />);
     fireEvent.click(screen.getByRole('button', { name: 'Next review' }));
     expect(document.querySelector('.ref-review-track')).toHaveStyle({ transform: 'translateX(-292px)' });
-    const faq = screen.getByText('What does the ₹999 payment include?').closest('details');
-    fireEvent.click(screen.getByText('What does the ₹999 payment include?'));
+    const faq = screen.getByText('What does the ₹499 payment include?').closest('details');
+    fireEvent.click(screen.getByText('What does the ₹499 payment include?'));
     expect(faq).toHaveAttribute('open');
   });
 });
@@ -98,8 +98,10 @@ describe('interactive invitation preview', () => {
   it('opens the invitation, advances the gallery, and adds a blessing locally', async () => {
     window.history.replaceState({}, '', '/');
     const play = jest.spyOn(HTMLMediaElement.prototype, 'play').mockResolvedValue(undefined);
-    render(<DemoPreviewPage />);
+    const { container } = render(<DemoPreviewPage />);
     fireEvent.click(screen.getByRole('button', { name: /OPEN PALACE DOORS/ }));
+    expect(container.querySelector('.demo-page')).toHaveClass('demo-opening');
+    expect(container.querySelector('.demo-page')).not.toHaveClass('demo-entered');
     await waitFor(() => expect(screen.getByRole('heading', { name: /Aditi WEDS Karan/ })).toBeInTheDocument(), { timeout: 3000 });
     expect(play).toHaveBeenCalled();
     expect(screen.getByRole('heading', { name: /Aditi WEDS Karan/ })).toBeInTheDocument();
@@ -132,7 +134,7 @@ describe('interactive invitation preview', () => {
     await waitFor(() => expect(screen.getByRole('heading', { name: 'Nisha Rao' })).toBeInTheDocument());
     expect(screen.getByText(/आप आमंत्रित हैं/)).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: /निमंत्रण खोलें/ }));
-    await waitFor(() => expect(screen.getByText('Meera and Rajesh Rao')).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByText('Meera and Rajesh Rao')).toBeInTheDocument(), { timeout:3000 });
     expect(screen.getByText('Lata and Prakash Das')).toBeInTheDocument();
     expect(screen.getByText(/We met at university\./)).toBeInTheDocument();
     expect(screen.getByText('हमारे कार्यक्रम')).toBeInTheDocument();

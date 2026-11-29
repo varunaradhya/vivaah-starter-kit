@@ -18,7 +18,7 @@ create table public.invitations (
   theme_key text not null default 'royal-edit',
   language text not null default 'en',
   love_story text,
-  status text not null default 'draft' check (status in ('draft','published','archived')),
+  status text not null default 'draft' check (status in ('draft','published','paid','archived')),
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
 );
@@ -74,6 +74,31 @@ alter table public.payments enable row level security;
 -- only for published invitations and approved guestbook entries after app routes exist.
 create policy "owners manage invitations" on public.invitations
   for all using (auth.uid() = owner_id) with check (auth.uid() = owner_id);
+
+-- A user's own row must never be enough to activate a public share link.
+-- Only trusted server/webhook calls made with the Supabase service role may
+-- create a published row or transition a draft to a published/paid status.
+create or replace function public.guard_invitation_publication_status()
+returns trigger
+language plpgsql
+set search_path = ''
+as $$
+begin
+  if coalesce(auth.role(), '') <> 'service_role' then
+    if tg_op = 'INSERT' and new.status <> 'draft' then
+      raise exception 'Only verified server payments may publish an invitation';
+    end if;
+    if tg_op = 'UPDATE' and new.status is distinct from old.status then
+      raise exception 'Only verified server payments may change invitation status';
+    end if;
+  end if;
+  return new;
+end;
+$$;
+drop trigger if exists invitations_guard_publication_status on public.invitations;
+create trigger invitations_guard_publication_status
+  before insert or update on public.invitations
+  for each row execute function public.guard_invitation_publication_status();
 create policy "owners manage events" on public.events
   for all using (exists (select 1 from public.invitations i where i.id = invitation_id and i.owner_id = auth.uid()))
   with check (exists (select 1 from public.invitations i where i.id = invitation_id and i.owner_id = auth.uid()));
@@ -120,18 +145,18 @@ create policy "users update own profile" on public.profiles
 
 -- Public invitation data is visible only after verified publication.
 create policy "public read published invitations" on public.invitations
-  for select using (status = 'published');
+  for select using (status in ('published','paid'));
 create policy "public read events for published invitations" on public.events
-  for select using (exists (select 1 from public.invitations i where i.id = invitation_id and i.status = 'published'));
+  for select using (exists (select 1 from public.invitations i where i.id = invitation_id and i.status in ('published','paid')));
 create policy "public read approved guestbook entries" on public.guestbook_entries
-  for select using (is_approved and exists (select 1 from public.invitations i where i.id = invitation_id and i.status = 'published'));
+  for select using (is_approved and exists (select 1 from public.invitations i where i.id = invitation_id and i.status in ('published','paid')));
 create policy "public submit guestbook entries" on public.guestbook_entries
   for insert with check (
     is_approved = false and
-    exists (select 1 from public.invitations i where i.id = invitation_id and i.status = 'published')
+    exists (select 1 from public.invitations i where i.id = invitation_id and i.status in ('published','paid'))
   );
 create policy "public read gallery for published invitations" on public.gallery_items
-  for select using (exists (select 1 from public.invitations i where i.id = invitation_id and i.status = 'published'));
+  for select using (exists (select 1 from public.invitations i where i.id = invitation_id and i.status in ('published','paid')));
 
 -- Admin authorization must be assigned only by trusted server/service-role tooling.
 -- The app should set a verified app_metadata.role='admin' claim after an explicit admin grant.
