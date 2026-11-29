@@ -26,7 +26,7 @@ export default function TemplateCarousel() {
             </div>
             <h3 className="serif text-xl text-[#30231f] mb-2">{t.name}</h3>
             <p className="text-sm text-[#75645c]">Preview of the {t.name} invitation.</p>
-            <Link href={`/create?template=${t.slug}`} className="mt-4 inline-block rounded-full bg-[#30231f] px-4 py-2 text-white hover:bg-rose">
+            <Link href={`/?template=${t.slug}#form-container`} className="mt-4 inline-block rounded-full bg-[#30231f] px-4 py-2 text-white hover:bg-rose">
               Select <ArrowRight className="inline" size={14} />
             </Link>
           </div>

@@ -32,7 +32,23 @@ export default function ConfirmEmailPage() {
     })
       .then((response) => {
         if (!response.ok) throw new Error('Confirmation session could not be established.');
-        window.location.replace('/dashboard');
+        const draft = localStorage.getItem('vivaah-pending-invitation');
+        if (!draft) {
+          window.location.replace('/dashboard');
+          return;
+        }
+        return fetch('/api/invitations', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: draft,
+        }).then((saveResponse) => {
+          if (!saveResponse.ok) {
+            window.location.replace('/login?intent=save&save=failed');
+            return;
+          }
+          localStorage.removeItem('vivaah-pending-invitation');
+          window.location.replace('/dashboard');
+        });
       })
       .catch(() => {
         window.location.replace('/login?confirmation=failed');

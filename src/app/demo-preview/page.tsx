@@ -68,7 +68,7 @@ export default function DemoPreviewPage() {
     setSample(theme);
     if (params.get('custom') !== '1') return;
     try {
-      const saved = sessionStorage.getItem('vivaah-pending-invitation');
+      const saved = localStorage.getItem('vivaah-pending-invitation');
       if (!saved) return;
       const draft = JSON.parse(saved) as Record<string, unknown>;
       const names: [string, string] = [
@@ -96,7 +96,7 @@ export default function DemoPreviewPage() {
       if (typeof draft.greeting === 'string' && draft.greeting.trim()) setGreeting(draft.greeting.trim());
       if (Array.isArray(draft.timeline)) setCustomEvents(draft.timeline.filter((value): value is string => typeof value === 'string' && value.trim().length > 0));
     } catch {
-      sessionStorage.removeItem('vivaah-pending-invitation');
+      localStorage.removeItem('vivaah-pending-invitation');
     }
   }, []);
 
@@ -217,7 +217,7 @@ export default function DemoPreviewPage() {
 
   return (
     <main className={`demo-page ${entered ? 'demo-entered' : ''} ${paperStage ? 'demo-paper-stage' : ''} ${opening ? 'demo-opening' : ''}`} data-theme={sample.id} style={{ '--demo-accent':sample.accent, '--demo-ink':sample.ink, '--demo-glass':sample.glass, '--demo-wash':sample.wash, '--demo-paper':sample.paper, '--demo-paper-line':sample.paperLine, '--demo-scene': `url("${sample.cover}")` } as CSSProperties}>
-      <div className="demo-preview-bar"><span>💡 &nbsp; FREE LIVE PREVIEW — NO LOGIN REQUIRED</span><div className="demo-preview-actions"><Link href="/register?intent=save" className="demo-save-link" title="Phone OTP is required only to save your invitation">SAVE YOUR INVITATION · OTP TO SAVE</Link><Link href="/" className="demo-close">✕ Close Preview</Link></div></div>
+      <div className="demo-preview-bar"><span>💡 &nbsp; FREE LIVE PREVIEW — NO LOGIN REQUIRED</span><div className="demo-preview-actions"><Link href="/register?intent=save" className="demo-save-link" title="Sign in or create an account to save your invitation">SAVE YOUR INVITATION · SIGN IN TO SAVE</Link><Link href="/" className="demo-close">✕ Close Preview</Link></div></div>
       <audio ref={musicAudio} src={themeMusic[sample.id]} preload="none" loop />
       <div className={`demo-petal-rain petals-${sample.id}`} aria-hidden="true">
         {Array.from({ length: 24 }, (_, index) => <i key={index} style={{ '--petal-left': `${(index * 47 + 9) % 100}%`, '--petal-delay': `${-((index * 1.73) % 19)}s`, '--petal-duration': `${13 + ((index * 7) % 12)}s`, '--petal-drift': `${((index * 37) % 150) - 75}px`, '--petal-scale': `${0.62 + ((index * 13) % 60) / 100}` } as CSSProperties} />)}

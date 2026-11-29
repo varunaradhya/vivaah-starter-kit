@@ -158,6 +158,21 @@ export default function Home() {
   const formattedDate = weddingDate ? new Date(`${weddingDate}T12:00:00`).toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'}) : 'Wedding date';
 
   useEffect(() => {
+    const requestedTheme = new URLSearchParams(window.location.search).get('theme')
+      ?? new URLSearchParams(window.location.search).get('template');
+    const aliases: Record<string, string> = {
+      'royal-palace': 'jaipur',
+      'midnight-diya': 'diya',
+      'temple-lotus': 'lotus',
+      'royal-elephant': 'elephant',
+      'sacred-knot': 'thread',
+      'marigold-garland': 'garland',
+    };
+    const selectedTheme = aliases[requestedTheme ?? ''] ?? requestedTheme;
+    if (selectedTheme && themes.some((item) => item.id === selectedTheme)) setThemeId(selectedTheme);
+  }, []);
+
+  useEffect(() => {
     const nodes = document.querySelectorAll<HTMLElement>('.reveal-on-scroll');
     if (typeof IntersectionObserver === 'undefined') {
       nodes.forEach((node) => node.classList.add('is-visible'));
@@ -180,12 +195,31 @@ export default function Home() {
   };
 
   function openPersonalPreview() {
-    sessionStorage.setItem('vivaah-pending-invitation', JSON.stringify(invitationDraft));
+    localStorage.setItem('vivaah-pending-invitation', JSON.stringify(invitationDraft));
     router.push('/demo-preview?custom=1');
   }
 
-  function saveInvitation() {
-    sessionStorage.setItem('vivaah-pending-invitation', JSON.stringify(invitationDraft));
+  async function saveInvitation() {
+    localStorage.setItem('vivaah-pending-invitation', JSON.stringify(invitationDraft));
+    try {
+      const session = await fetch('/api/auth/me', { cache: 'no-store' });
+      if (session.ok) {
+        const response = await fetch('/api/invitations', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(invitationDraft),
+        });
+        if (response.ok) {
+          localStorage.removeItem('vivaah-pending-invitation');
+          router.push('/dashboard');
+          return;
+        }
+        router.push('/login?intent=save');
+        return;
+      }
+    } catch {
+      // If session detection is unavailable, let the email sign-in page resolve it.
+    }
     router.push('/register?intent=save');
   }
 
@@ -248,7 +282,7 @@ export default function Home() {
                 <div className="ref-form-grid"><Field label="BRIDE'S FIRST NAME *" value={bride} onChange={setBride} placeholder="Aditi Sharma"/><Field label="GROOM'S FIRST NAME *" value={groom} onChange={setGroom} placeholder="Karan Singh"/><Field label="WEDDING DATE *" type="date" value={weddingDate} onChange={setWeddingDate}/><Field label="WEDDING CITY *" value={city} onChange={setCity} placeholder="Bengaluru"/><div className="ref-field full"><label htmlFor="link-slug">CUSTOM WEBPATH LINK *</label><div className="ref-slug"><span>getshaadilink.in/</span><input id="link-slug" value={slug} onChange={(e)=>setSlug(e.target.value)} /></div><small>Guests will open your live invitation at this custom shareable URL.</small></div><Field label="HALL / VENUE NAME" value={venue} onChange={setVenue} placeholder="Wedding venue"/><Field label="GOOGLE MAPS FULL ADDRESS" value={mapAddress} onChange={setMapAddress} placeholder="Search or paste a Google Maps address"/></div>
                 <details className="ref-accordion" open><summary>📸 &nbsp; COUPLE PHOTOS &amp; MEMORIES <em>Recommended</em><small>Cover portrait photo &amp; gallery slideshow</small></summary><div className="ref-photo-copy">✨ &nbsp; Make your card unforgettable: Upload your favorite portrait photo for the cover! Guests love seeing the couple&apos;s picture when opening the card on WhatsApp.</div><label className="ref-upload-label">1. MAIN COVER PICTURE (PORTRAIT PHOTO)<input type="file" accept="image/*" onChange={(e)=>setCoverPhoto(e.target.files?.[0]?.name??'')}/><span>▧<strong>{coverPhoto||'TAP TO SELECT COVER PHOTO FROM GALLERY'}</strong><small>Best with portrait (vertical) photo · Auto-compressed</small></span></label><label className="ref-upload-label">2. COUPLE PHOTO GALLERY (0/8 PHOTOS)<input type="file" accept="image/*" multiple/><span>▧<strong>TAP TO SELECT PHOTOS FROM PHONE GALLERY</strong><small>Select multiple photos at once · Auto-compressed for fast WhatsApp loading</small></span></label></details>
                 <details className="ref-accordion"><summary>👨‍👩‍👧 &nbsp; FAMILY DETAILS &amp; LANGUAGE SCRIPT<small>Parents&apos; names, greetings, religion style &amp; script</small></summary><div className="ref-form-grid"><Field label="BRIDE'S PARENTS" value={brideParents} onChange={setBrideParents} placeholder="e.g. Smt. Meera &amp; Sri. Rajesh Sharma"/><Field label="GROOM'S PARENTS" value={groomParents} onChange={setGroomParents} placeholder="e.g. Smt. Sunita &amp; Sri. Arvind Singh"/><Field label="INVITATION GREETING" value={greeting} onChange={setGreeting} placeholder="Together with our families"/><div className="ref-field"><label htmlFor="invitation-language">LANGUAGE SCRIPT</label><select id="invitation-language" value={language} onChange={(e)=>setLanguage(e.target.value)}>{languages.map(([,name])=><option key={name}>{name}</option>)}</select></div></div></details>
-                <details className="ref-accordion"><summary>🔒 &nbsp; ACCOUNT ACCESS &amp; OTP <b>*REQUIRED TO SAVE</b><small>Save securely with your mobile number and a one-time verification code</small></summary><p className="ref-photo-copy">You can preview your invitation for free without signing in. When you save it, we&apos;ll verify your mobile number with a one-time code.</p></details>
+                <details className="ref-accordion"><summary>🔒 &nbsp; SAVE &amp; MANAGE YOUR INVITATION <b>*OPTIONAL ACCOUNT</b><small>Preview for free; sign in only when you save or manage your card</small></summary><p className="ref-photo-copy">Build and preview your complete invitation for free. Create an account with your email when you are ready to save it.</p></details>
                 <div className="ref-field"><label htmlFor="drive-link">WEDDING PHOTO ALBUM LINK (OPTIONAL)</label><input id="drive-link" placeholder="https://drive.google.com/..."/></div>
                 <details className="ref-accordion"><summary>🎨 &nbsp; INTERACTIVE COVER CEREMONY STYLE<small>Choose animated opening template for your guests</small><span className="ref-current-theme">{theme.title.toUpperCase()}</span></summary><div className="ref-theme-picker">{themes.map((item)=><button key={item.id} className={themeId===item.id?'active':''} onClick={()=>setThemeId(item.id)}>{item.symbol} {item.title}</button>)}</div></details>
                 <details className="ref-accordion"><summary>🎁 &nbsp; DIGITAL SHAGUN UPI GIFT SYSTEM<small>Allow guests to send monetary blessings directly via UPI QR</small></summary><div className="ref-form-grid"><Field label="YOUR UPI ID" placeholder="name@upi"/><Field label="GIFT MESSAGE" placeholder="Your blessings mean the world to us"/></div></details>

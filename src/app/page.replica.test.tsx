@@ -60,7 +60,7 @@ describe('GetShaadiLink homepage interactions', () => {
     fireEvent.change(screen.getByLabelText('TELL US HOW YOUR STORY BEGAN'), { target: { value: 'We met at university.' } });
     fireEvent.click(screen.getByRole('button', { name: 'PREVIEW YOUR INVITATION' }));
     expect(mockPush).toHaveBeenCalledWith('/demo-preview?custom=1');
-    expect(JSON.parse(sessionStorage.getItem('vivaah-pending-invitation') || '{}')).toMatchObject({ bride: 'Nisha Rao', groom: 'Arjun Das', language: 'Hindi', brideParents: 'Meera and Rajesh Rao', story: 'We met at university.' });
+    expect(JSON.parse(localStorage.getItem('vivaah-pending-invitation') || '{}')).toMatchObject({ bride: 'Nisha Rao', groom: 'Arjun Das', language: 'Hindi', brideParents: 'Meera and Rajesh Rao', story: 'We met at university.' });
   });
 
   it('advances the reviews and expands FAQ answers', () => {
@@ -121,7 +121,7 @@ describe('interactive invitation preview', () => {
 
   it('uses the saved couple, family, story, and language in the custom preview', async () => {
     jest.spyOn(HTMLMediaElement.prototype, 'play').mockResolvedValue(undefined);
-    sessionStorage.setItem('vivaah-pending-invitation', JSON.stringify({
+    localStorage.setItem('vivaah-pending-invitation', JSON.stringify({
       bride: 'Nisha Rao', groom: 'Arjun Das', date: '2027-02-12', city: 'Mysuru', venue: 'Heritage Hall',
       language: 'Hindi', brideParents: 'Meera and Rajesh Rao', groomParents: 'Lata and Prakash Das',
       greeting: 'Together with our families', story: 'We met at university.', timeline: ['Haldi', 'Wedding Ceremony'], theme: 'elephant',
@@ -136,7 +136,7 @@ describe('interactive invitation preview', () => {
     expect(screen.getByText(/We met at university\./)).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Haldi' })).toBeInTheDocument();
     expect(screen.getByText(/Heritage Hall/)).toBeInTheDocument();
-    sessionStorage.removeItem('vivaah-pending-invitation');
+    localStorage.removeItem('vivaah-pending-invitation');
     window.history.replaceState({}, '', '/');
     jest.restoreAllMocks();
   });

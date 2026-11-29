@@ -10,11 +10,11 @@ function response(body: unknown, status = 200) {
   return { ok: status >= 200 && status < 300, status, json: async () => body } as Response;
 }
 
-describe('registration through phone OTP', () => {
+describe('email and password registration', () => {
   const originalFetch = global.fetch;
   beforeEach(() => {
     jest.clearAllMocks();
-    sessionStorage.clear();
+    localStorage.clear();
     window.history.replaceState({}, '', '/register?intent=save');
   });
 
@@ -24,29 +24,41 @@ describe('registration through phone OTP', () => {
     window.history.replaceState({}, '', '/');
   });
 
-  it('sends a code, verifies it, saves the pending invitation, and opens the dashboard', async () => {
-    sessionStorage.setItem('vivaah-pending-invitation', JSON.stringify({
+  it('creates an account, saves the local draft, and opens the dashboard', async () => {
+    localStorage.setItem('vivaah-pending-invitation', JSON.stringify({
       bride: 'Nisha Rao', groom: 'Arjun Das', date: '2027-02-12', city: 'Mysuru', theme: 'elephant', language: 'Hindi',
     }));
     const fetchMock = jest.fn()
-      .mockResolvedValueOnce(response({ message: 'SMS sent' }))
-      .mockResolvedValueOnce(response({ message: 'OK' }))
+      .mockResolvedValueOnce(response({ hasSession: true }))
       .mockResolvedValueOnce(response({ invitation: { id: 'invite-1' } }, 201));
     global.fetch = fetchMock;
     render(<RegisterPage />);
 
-    fireEvent.change(screen.getByLabelText('Mobile number'), { target: { value: '+919876543210' } });
-    fireEvent.click(screen.getByRole('button', { name: 'Send verification code' }));
-    await screen.findByText(/Enter the 6-digit code sent to/);
-    fireEvent.change(screen.getByLabelText('Verification code'), { target: { value: '123456' } });
-    fireEvent.click(screen.getByRole('button', { name: 'Verify code & create account' }));
+    expect(screen.queryByLabelText(/mobile number|verification code/i)).not.toBeInTheDocument();
+    fireEvent.change(screen.getByLabelText('Email'), { target: { value: 'nisha@example.com' } });
+    fireEvent.change(screen.getByLabelText('Password'), { target: { value: 'wedding-pass-123' } });
+    fireEvent.change(screen.getByLabelText('Confirm password'), { target: { value: 'wedding-pass-123' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Create account' }));
 
     await waitFor(() => expect(mockReplace).toHaveBeenCalledWith('/dashboard'));
-    expect(mockRefresh).toHaveBeenCalled();
-    expect(fetchMock).toHaveBeenNthCalledWith(3, '/api/invitations', expect.objectContaining({
-      method: 'POST',
-      body: expect.stringContaining('Nisha Rao'),
+    expect(fetchMock).toHaveBeenNthCalledWith(1, '/api/auth/signup', expect.objectContaining({
+      method: 'POST', body: JSON.stringify({ email: 'nisha@example.com', password: 'wedding-pass-123' }),
     }));
-    expect(sessionStorage.getItem('vivaah-pending-invitation')).toBeNull();
+    expect(fetchMock).toHaveBeenNthCalledWith(2, '/api/invitations', expect.objectContaining({ method: 'POST', body: expect.stringContaining('Nisha Rao') }));
+    expect(localStorage.getItem('vivaah-pending-invitation')).toBeNull();
+    expect(mockRefresh).toHaveBeenCalled();
+  });
+
+  it('keeps the draft and tells a new user to confirm their email', async () => {
+    localStorage.setItem('vivaah-pending-invitation', JSON.stringify({ bride: 'Nisha Rao' }));
+    global.fetch = jest.fn().mockResolvedValue(response({ hasSession: false, message: 'Check your email to confirm your account.' }));
+    render(<RegisterPage />);
+    fireEvent.change(screen.getByLabelText('Email'), { target: { value: 'nisha@example.com' } });
+    fireEvent.change(screen.getByLabelText('Password'), { target: { value: 'wedding-pass-123' } });
+    fireEvent.change(screen.getByLabelText('Confirm password'), { target: { value: 'wedding-pass-123' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Create account' }));
+    expect(await screen.findByRole('status')).toHaveTextContent(/confirm your account/i);
+    expect(localStorage.getItem('vivaah-pending-invitation')).toContain('Nisha Rao');
+    expect(mockReplace).not.toHaveBeenCalled();
   });
 });
