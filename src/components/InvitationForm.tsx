@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react';
-import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import PhotoUpload from '@/components/PhotoUpload';
 import TimelineEditor from '@/components/TimelineEditor';
@@ -9,6 +8,21 @@ import MusicPicker from '@/components/MusicPicker';
 import UPISettings from '@/components/UPISettings';
 import { useUser } from '@/hooks/useUser';
 
+interface SavedInvitation {
+  id: string;
+  template?: string | null;
+  bride_name?: string | null;
+  groom_name?: string | null;
+  event_date?: string | null;
+  location?: string | null;
+  parents_info?: string | null;
+  timeline?: unknown[] | null;
+  gallery?: string[] | null;
+  music_url?: string | null;
+  upi_id?: string | null;
+  cover_photo_url?: string | null;
+}
+
 export default function InvitationForm({ initialTemplate, initialInvitationId }: { initialTemplate?: string; initialInvitationId?: string }) {
   const { user, loading: userLoading } = useUser();
   const [template, setTemplate] = useState(initialTemplate || '');
@@ -16,6 +30,7 @@ export default function InvitationForm({ initialTemplate, initialInvitationId }:
   const [groom, setGroom] = useState('');
   const [date, setDate] = useState('');
   const [city, setCity] = useState('');
+  const [savedInvitation, setSavedInvitation] = useState<SavedInvitation | null>(null);
 
   const [saving, setSaving] = useState(false);
   const [inviteId, setInviteId] = useState<string | null>(initialInvitationId ?? null);
@@ -33,6 +48,7 @@ export default function InvitationForm({ initialTemplate, initialInvitationId }:
         const invitation = data.invitations?.find((item: any) => item.id === initialInvitationId);
         if (!invitation) throw new Error('This invitation was not found in your account.');
         if (cancelled) return;
+        setSavedInvitation(invitation);
         setTemplate(invitation.template ?? '');
         setBride(invitation.bride_name ?? '');
         setGroom(invitation.groom_name ?? '');
@@ -204,12 +220,12 @@ export default function InvitationForm({ initialTemplate, initialInvitationId }:
             <p className="mt-2 text-green-700">
               Draft saved! Invitation ID: {inviteId}. Continue editing in the builder.
             </p>
-            <PhotoUpload invitationId={inviteId} />
-            <TimelineEditor invitationId={inviteId} />
-            <GalleryUploader invitationId={inviteId} />
-            <ParentsInfo invitationId={inviteId} />
-            <MusicPicker invitationId={inviteId} />
-            <UPISettings invitationId={inviteId} />
+            <PhotoUpload invitationId={inviteId} initialUrl={savedInvitation?.cover_photo_url ?? ''} />
+            <TimelineEditor invitationId={inviteId} initialEvents={savedInvitation?.timeline ?? []} />
+            <GalleryUploader invitationId={inviteId} initialGallery={savedInvitation?.gallery ?? []} />
+            <ParentsInfo invitationId={inviteId} initialInfo={savedInvitation?.parents_info ?? ''} />
+            <MusicPicker invitationId={inviteId} initialUrl={savedInvitation?.music_url ?? ''} />
+            <UPISettings invitationId={inviteId} initialUpiId={savedInvitation?.upi_id ?? ''} />
             <button
               type="button"
               onClick={handlePublish}
