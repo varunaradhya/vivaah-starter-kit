@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import Layout from '@/components/Layout';
 
 const base = 'https://getshaadilink.in';
@@ -132,6 +133,7 @@ const features = [
 const ticker = ['★ 4.9 STAR RATING','💍 116+ INVITATIONS CREATED','🎵 BOLLYWOOD INSTRUMENTAL MUSIC','🆓 100% FREE TO BUILD & PREVIEW','📍 GOOGLE MAPS INTEGRATION','💸 ₹999 ONE-TIME — NO RENEWALS','✏️ UNLIMITED LIFETIME EDITS','📜 LIVE GUESTBOOK BLESSINGS WALL','🎁 UPI SHAGUN GIFT SYSTEM'];
 
 export default function Home() {
+  const router = useRouter();
   const [language, setLanguage] = useState('English');
   const [heroThemeId, setHeroThemeId] = useState('jaipur');
   const [themeId, setThemeId] = useState('elephant');
@@ -143,6 +145,10 @@ export default function Home() {
   const [city, setCity] = useState('Bengaluru');
   const [slug, setSlug] = useState('aditi-karan-wedding');
   const [venue, setVenue] = useState('');
+  const [mapAddress, setMapAddress] = useState('');
+  const [brideParents, setBrideParents] = useState('');
+  const [groomParents, setGroomParents] = useState('');
+  const [greeting, setGreeting] = useState('Together with our families');
   const [story, setStory] = useState('');
   const [events, setEvents] = useState(['Haldi Ceremony','Sangeet Night','Wedding Ceremony']);
   const [coverPhoto, setCoverPhoto] = useState('');
@@ -166,6 +172,21 @@ export default function Home() {
 
   function updateEvent(index: number, value: string) {
     setEvents((current) => current.map((event,indexInList) => index === indexInList ? value : event));
+  }
+
+  const invitationDraft = {
+    bride, groom, date: weddingDate, city, venue, mapAddress, slug,
+    theme: themeId, language, story, brideParents, groomParents, greeting, timeline: events,
+  };
+
+  function openPersonalPreview() {
+    sessionStorage.setItem('vivaah-pending-invitation', JSON.stringify(invitationDraft));
+    router.push('/demo-preview?custom=1');
+  }
+
+  function saveInvitation() {
+    sessionStorage.setItem('vivaah-pending-invitation', JSON.stringify(invitationDraft));
+    router.push('/register?intent=save');
   }
 
   return (
@@ -224,10 +245,10 @@ export default function Home() {
 
               {step===0&&<div className="ref-form-pane">
                 <div className="ref-accordion-title">💍 &nbsp; COUPLE &amp; VENUE DETAILS <b>*REQUIRED</b><small>Names, wedding date, city, webpath &amp; venue location</small></div>
-                <div className="ref-form-grid"><Field label="BRIDE'S FIRST NAME *" value={bride} onChange={setBride} placeholder="Aditi Sharma"/><Field label="GROOM'S FIRST NAME *" value={groom} onChange={setGroom} placeholder="Karan Singh"/><Field label="WEDDING DATE *" type="date" value={weddingDate} onChange={setWeddingDate}/><Field label="WEDDING CITY *" value={city} onChange={setCity} placeholder="Bengaluru"/><div className="ref-field full"><label htmlFor="link-slug">CUSTOM WEBPATH LINK *</label><div className="ref-slug"><span>getshaadilink.in/</span><input id="link-slug" value={slug} onChange={(e)=>setSlug(e.target.value)} /></div><small>Guests will open your live invitation at this custom shareable URL.</small></div><Field label="HALL / VENUE NAME" value={venue} onChange={setVenue} placeholder="Wedding venue"/><Field label="GOOGLE MAPS FULL ADDRESS" placeholder="Search or paste a Google Maps address"/></div>
+                <div className="ref-form-grid"><Field label="BRIDE'S FIRST NAME *" value={bride} onChange={setBride} placeholder="Aditi Sharma"/><Field label="GROOM'S FIRST NAME *" value={groom} onChange={setGroom} placeholder="Karan Singh"/><Field label="WEDDING DATE *" type="date" value={weddingDate} onChange={setWeddingDate}/><Field label="WEDDING CITY *" value={city} onChange={setCity} placeholder="Bengaluru"/><div className="ref-field full"><label htmlFor="link-slug">CUSTOM WEBPATH LINK *</label><div className="ref-slug"><span>getshaadilink.in/</span><input id="link-slug" value={slug} onChange={(e)=>setSlug(e.target.value)} /></div><small>Guests will open your live invitation at this custom shareable URL.</small></div><Field label="HALL / VENUE NAME" value={venue} onChange={setVenue} placeholder="Wedding venue"/><Field label="GOOGLE MAPS FULL ADDRESS" value={mapAddress} onChange={setMapAddress} placeholder="Search or paste a Google Maps address"/></div>
                 <details className="ref-accordion" open><summary>📸 &nbsp; COUPLE PHOTOS &amp; MEMORIES <em>Recommended</em><small>Cover portrait photo &amp; gallery slideshow</small></summary><div className="ref-photo-copy">✨ &nbsp; Make your card unforgettable: Upload your favorite portrait photo for the cover! Guests love seeing the couple&apos;s picture when opening the card on WhatsApp.</div><label className="ref-upload-label">1. MAIN COVER PICTURE (PORTRAIT PHOTO)<input type="file" accept="image/*" onChange={(e)=>setCoverPhoto(e.target.files?.[0]?.name??'')}/><span>▧<strong>{coverPhoto||'TAP TO SELECT COVER PHOTO FROM GALLERY'}</strong><small>Best with portrait (vertical) photo · Auto-compressed</small></span></label><label className="ref-upload-label">2. COUPLE PHOTO GALLERY (0/8 PHOTOS)<input type="file" accept="image/*" multiple/><span>▧<strong>TAP TO SELECT PHOTOS FROM PHONE GALLERY</strong><small>Select multiple photos at once · Auto-compressed for fast WhatsApp loading</small></span></label></details>
-                <details className="ref-accordion"><summary>👨‍👩‍👧 &nbsp; FAMILY DETAILS &amp; LANGUAGE SCRIPT<small>Parents&apos; names, greetings, religion style &amp; script</small></summary><div className="ref-form-grid"><Field label="BRIDE'S PARENTS" placeholder="Parent names"/><Field label="GROOM'S PARENTS" placeholder="Parent names"/><Field label="INVITATION GREETING" placeholder="Together with our families"/><div className="ref-field"><label>LANGUAGE SCRIPT</label><select value={language} onChange={(e)=>setLanguage(e.target.value)}>{languages.map(([,name])=><option key={name}>{name}</option>)}</select></div></div></details>
-                <details className="ref-accordion"><summary>🔒 &nbsp; ACCOUNT ACCESS &amp; PASSCODE <b>*REQUIRED</b><small>Email &amp; edit passcode to unlock &amp; edit later</small></summary><div className="ref-form-grid"><Field label="OWNER EMAIL ADDRESS *" type="email" placeholder="you@example.com"/><Field label="SECRET EDIT PASSCODE *" type="password" placeholder="Choose a passcode"/></div></details>
+                <details className="ref-accordion"><summary>👨‍👩‍👧 &nbsp; FAMILY DETAILS &amp; LANGUAGE SCRIPT<small>Parents&apos; names, greetings, religion style &amp; script</small></summary><div className="ref-form-grid"><Field label="BRIDE'S PARENTS" value={brideParents} onChange={setBrideParents} placeholder="e.g. Smt. Meera &amp; Sri. Rajesh Sharma"/><Field label="GROOM'S PARENTS" value={groomParents} onChange={setGroomParents} placeholder="e.g. Smt. Sunita &amp; Sri. Arvind Singh"/><Field label="INVITATION GREETING" value={greeting} onChange={setGreeting} placeholder="Together with our families"/><div className="ref-field"><label htmlFor="invitation-language">LANGUAGE SCRIPT</label><select id="invitation-language" value={language} onChange={(e)=>setLanguage(e.target.value)}>{languages.map(([,name])=><option key={name}>{name}</option>)}</select></div></div></details>
+                <details className="ref-accordion"><summary>🔒 &nbsp; ACCOUNT ACCESS &amp; OTP <b>*REQUIRED TO SAVE</b><small>Save securely with your mobile number and a one-time verification code</small></summary><p className="ref-photo-copy">You can preview your invitation for free without signing in. When you save it, we&apos;ll verify your mobile number with a one-time code.</p></details>
                 <div className="ref-field"><label htmlFor="drive-link">WEDDING PHOTO ALBUM LINK (OPTIONAL)</label><input id="drive-link" placeholder="https://drive.google.com/..."/></div>
                 <details className="ref-accordion"><summary>🎨 &nbsp; INTERACTIVE COVER CEREMONY STYLE<small>Choose animated opening template for your guests</small><span className="ref-current-theme">{theme.title.toUpperCase()}</span></summary><div className="ref-theme-picker">{themes.map((item)=><button key={item.id} className={themeId===item.id?'active':''} onClick={()=>setThemeId(item.id)}>{item.symbol} {item.title}</button>)}</div></details>
                 <details className="ref-accordion"><summary>🎁 &nbsp; DIGITAL SHAGUN UPI GIFT SYSTEM<small>Allow guests to send monetary blessings directly via UPI QR</small></summary><div className="ref-form-grid"><Field label="YOUR UPI ID" placeholder="name@upi"/><Field label="GIFT MESSAGE" placeholder="Your blessings mean the world to us"/></div></details>
@@ -236,7 +257,7 @@ export default function Home() {
 
               {step===1&&<div className="ref-form-pane"><div className="ref-accordion-title">🎉 &nbsp; CELEBRATION TIMELINE <small>Add each function, its timing, location, and a little description.</small></div>{events.map((event,index)=><div className="ref-event-row" key={index}><div className="ref-form-grid"><Field label={`FUNCTION ${index+1}`} value={event} onChange={(value)=>updateEvent(index,value)} placeholder="Haldi Ceremony"/><Field label="DATE & TIME" type="datetime-local"/><Field label="VENUE" placeholder="Function venue"/><Field label="DESCRIPTION" placeholder="A little note for your guests"/></div><button className="ref-remove-event" onClick={()=>setEvents((items)=>items.filter((_,i)=>i!==index))}>Remove function</button></div>)}<button className="ref-add-event" onClick={()=>setEvents((items)=>[...items,'New Celebration'])}>＋ ADD ANOTHER FUNCTION</button><div className="ref-form-actions"><button className="ref-back" onClick={()=>setStep(0)}>← BACK TO DETAILS</button><button className="ref-continue" onClick={()=>setStep(2)}>CONTINUE: LOVE STORY</button></div></div>}
 
-              {step===2&&<div className="ref-form-pane"><div className="ref-accordion-title">💌 &nbsp; YOUR LOVE STORY <small>Write your story in your own words. Select a language and preview it live.</small></div><div className="ref-field"><label htmlFor="love-story">TELL US HOW YOUR STORY BEGAN</label><textarea id="love-story" rows={7} value={story} onChange={(e)=>setStory(e.target.value)} placeholder="We met, we laughed, and somewhere along the way we knew..."/></div><div className="ref-language-picker">{languages.map(([label,name])=><button key={name} className={language===name?'active':''} onClick={()=>setLanguage(name)}>{label}</button>)}</div><div className="ref-ai-note">✨ Gemini AI can turn your memories into a heartfelt story for your invitation.</div><div className="ref-form-actions"><button className="ref-back" onClick={()=>setStep(1)}>← BACK TO TIMELINE</button><Link className="ref-continue" href="/register">SAVE YOUR FREE CARD</Link></div></div>}
+              {step===2&&<div className="ref-form-pane"><div className="ref-accordion-title">💌 &nbsp; YOUR LOVE STORY <small>Write your story in your own words. Select a language and preview it live.</small></div><div className="ref-field"><label htmlFor="love-story">TELL US HOW YOUR STORY BEGAN</label><textarea id="love-story" rows={7} value={story} onChange={(e)=>setStory(e.target.value)} placeholder="We met, we laughed, and somewhere along the way we knew..."/></div><div className="ref-language-picker">{languages.map(([label,name])=><button key={name} type="button" className={language===name?'active':''} onClick={()=>setLanguage(name)}>{label}</button>)}</div><div className="ref-ai-note">✨ Gemini AI can turn your memories into a heartfelt story for your invitation.</div><div className="ref-form-actions" style={{gridTemplateColumns:'1fr 1fr 1.5fr'}}><button type="button" className="ref-back" onClick={()=>setStep(1)}>← BACK TO TIMELINE</button><button type="button" className="ref-back" onClick={openPersonalPreview}>PREVIEW YOUR INVITATION</button><button type="button" className="ref-continue" onClick={saveInvitation}>SAVE YOUR FREE CARD</button></div></div>}
             </div>
 
             <aside className="ref-live-preview-sticky"><div className="ref-live-label">⚡ LIVE PREVIEW SIMULATOR</div><div className={`ref-live-card theme-${theme.id}`}><div className="ref-live-image" style={{backgroundImage:`linear-gradient(0deg,rgba(11,5,18,.88),rgba(11,5,18,.05)),url(${coverPhoto?undefined:base+theme.images[0]})`}}>{coverPhoto&&<div className="ref-cover-placeholder">🌸</div>}<div className="ref-live-card-copy"><span>{theme.symbol} {theme.title.toUpperCase()}</span><strong>{bride||'Bride'}</strong><em>&amp;</em><strong>{groom||'Groom'}</strong><small>{formattedDate}</small><small>{city.toUpperCase()}</small></div></div><div className="ref-live-card-details"><b>THE CELEBRATIONS</b><div>{events.slice(0,3).map((event,index)=><span key={`${event}-${index}`}>{['💛','💃','🌸'][index%3]} {event||'Celebration'}</span>)}</div></div><div className="ref-countdown"><b>185 DAYS</b><i>:</i><b>12 HOURS</b><i>:</i><b>40 MINS</b></div><button className="ref-guestbook">💌 SEND YOUR BLESSINGS</button></div><p>Changes appear in your preview as you create. Your guests will see the finished invitation after you publish.</p></aside>

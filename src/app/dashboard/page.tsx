@@ -14,21 +14,21 @@ async function getDrafts() {
   const { data: auth, error: authError } = await supabase.auth.getUser(accessToken);
   if (authError || !auth.user) redirect('/login');
   const { data, error } = await supabaseAdmin.from('invitations').select('*').eq('user_id', auth.user.id).order('created_at', { ascending: false });
-  if (error) throw new Error(`Could not load invitations: ${error.message}`);
-  return data.map((inv) => ({
-    names: `${inv.bride_name} & ${inv.groom_name}`,
+  if (error) return { drafts: [], error: 'We could not load your invitations. Check that the Supabase server key and invitation table are configured.' };
+  return { drafts: data.map((inv) => ({
+    names: `${inv.bride_name || 'Bride'} & ${inv.groom_name || 'Groom'}`,
     date: inv.event_date ?? 'Date to be announced',
     status: inv.status === 'paid' ? 'Paid' : inv.status === 'published' ? 'Published' : 'Draft',
     theme: inv.template ?? 'Vivaah',
     slug: inv.slug,
-  }));
+  })), error: '' };
 }
 
 
 import Layout from '@/components/Layout';
 
 export default async function DashboardPage() {
-  const draftList = await getDrafts();
+  const { drafts: draftList, error: draftError } = await getDrafts();
   return (
     <Layout title="Dashboard – Vivaah">
       <main className="min-h-screen bg-[#fbf7f1]">
@@ -47,6 +47,7 @@ export default async function DashboardPage() {
 
         {/* Main content */}
         <div className="mx-auto max-w-7xl px-6 py-12">
+          {draftError && <p role="alert" className="mb-6 rounded-2xl border border-amber-300 bg-amber-50 px-5 py-4 text-sm text-amber-950">{draftError}</p>}
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div>
               <p className="text-xs tracking-[.22em] text-rose">YOUR WEDDING STUDIO</p>

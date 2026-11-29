@@ -3,6 +3,9 @@ import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import Home from './page';
 import DemoPreviewPage from './demo-preview/page';
 
+const mockPush = jest.fn();
+jest.mock('next/navigation', () => ({ useRouter: () => ({ push: mockPush, replace: jest.fn(), refresh: jest.fn() }) }));
+
 describe('GetShaadiLink homepage interactions', () => {
   it('updates the language, hero theme, and live creator preview', () => {
     render(<Home />);
@@ -44,6 +47,20 @@ describe('GetShaadiLink homepage interactions', () => {
     fireEvent.click(screen.getByRole('button', { name: /3 LOVE STORY/ }));
     fireEvent.change(screen.getByLabelText('TELL US HOW YOUR STORY BEGAN'), { target: { value: 'We met at college.' } });
     expect(screen.getByLabelText('TELL US HOW YOUR STORY BEGAN')).toHaveValue('We met at college.');
+  });
+
+  it('opens a personalized preview without asking the visitor to sign in', () => {
+    render(<Home />);
+    fireEvent.change(screen.getByLabelText("BRIDE'S FIRST NAME *"), { target: { value: 'Nisha Rao' } });
+    fireEvent.change(screen.getByLabelText("GROOM'S FIRST NAME *"), { target: { value: 'Arjun Das' } });
+    fireEvent.click(screen.getByText(/FAMILY DETAILS & LANGUAGE SCRIPT/));
+    fireEvent.change(screen.getByLabelText("BRIDE'S PARENTS"), { target: { value: 'Meera and Rajesh Rao' } });
+    fireEvent.change(screen.getByLabelText('LANGUAGE SCRIPT'), { target: { value: 'Hindi' } });
+    fireEvent.click(screen.getByRole('button', { name: /3 LOVE STORY/ }));
+    fireEvent.change(screen.getByLabelText('TELL US HOW YOUR STORY BEGAN'), { target: { value: 'We met at university.' } });
+    fireEvent.click(screen.getByRole('button', { name: 'PREVIEW YOUR INVITATION' }));
+    expect(mockPush).toHaveBeenCalledWith('/demo-preview?custom=1');
+    expect(JSON.parse(sessionStorage.getItem('vivaah-pending-invitation') || '{}')).toMatchObject({ bride: 'Nisha Rao', groom: 'Arjun Das', language: 'Hindi', brideParents: 'Meera and Rajesh Rao', story: 'We met at university.' });
   });
 
   it('advances the reviews and expands FAQ answers', () => {
@@ -99,6 +116,28 @@ describe('interactive invitation preview', () => {
     fireEvent.click(screen.getByRole('button', { name: /SUBMIT BLESSING TO WALL/ }));
     expect(screen.getByText('Test Guest')).toBeInTheDocument();
     expect(screen.getByText('Wishing you a joyful life together.')).toBeInTheDocument();
+    jest.restoreAllMocks();
+  });
+
+  it('uses the saved couple, family, story, and language in the custom preview', async () => {
+    jest.spyOn(HTMLMediaElement.prototype, 'play').mockResolvedValue(undefined);
+    sessionStorage.setItem('vivaah-pending-invitation', JSON.stringify({
+      bride: 'Nisha Rao', groom: 'Arjun Das', date: '2027-02-12', city: 'Mysuru', venue: 'Heritage Hall',
+      language: 'Hindi', brideParents: 'Meera and Rajesh Rao', groomParents: 'Lata and Prakash Das',
+      greeting: 'Together with our families', story: 'We met at university.', timeline: ['Haldi', 'Wedding Ceremony'], theme: 'elephant',
+    }));
+    window.history.replaceState({}, '', '/demo-preview?custom=1');
+    render(<DemoPreviewPage />);
+    await waitFor(() => expect(screen.getByRole('heading', { name: 'Nisha Rao' })).toBeInTheDocument());
+    expect(screen.getByText(/आप आमंत्रित हैं/)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: /OPEN PALACE DOORS/ }));
+    await waitFor(() => expect(screen.getByText('Meera and Rajesh Rao')).toBeInTheDocument());
+    expect(screen.getByText('Lata and Prakash Das')).toBeInTheDocument();
+    expect(screen.getByText(/We met at university\./)).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Haldi' })).toBeInTheDocument();
+    expect(screen.getByText(/Heritage Hall/)).toBeInTheDocument();
+    sessionStorage.removeItem('vivaah-pending-invitation');
+    window.history.replaceState({}, '', '/');
     jest.restoreAllMocks();
   });
 

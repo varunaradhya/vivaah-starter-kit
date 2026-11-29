@@ -10,29 +10,66 @@ export default function RegisterPage() {
   const [phone, setPhone] = useState('');
   const [otp, setOtp] = useState('');
   const [otpSent, setOtpSent] = useState(false);
+  const [phoneVerified, setPhoneVerified] = useState(false);
   const [error, setError] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setError('');
+    if (new URLSearchParams(window.location.search).get('intent') === 'save' && !sessionStorage.getItem('vivaah-pending-invitation')) {
+      setError('Your invitation details are missing. Return to the creator and choose Preview or Save again.');
+      return;
+    }
     setIsSubmitting(true);
 
     try {
-      const response = await fetch(otpSent ? '/api/auth/otp/verify' : '/api/auth/otp/send', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(otpSent ? { phone, token: otp } : { phone, mode: 'signup' }),
-      });
-      const data = await response.json();
-      if (!response.ok) {
-        setError(data.message || 'We could not verify your phone number. Please try again.');
+      if (!otpSent) {
+        const response = await fetch('/api/auth/otp/send', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ phone, mode: 'signup' }),
+        });
+        const data = await response.json();
+        if (!response.ok) {
+          setError(data.message || 'We could not send a code. Please try again.');
+          return;
+        }
+        setOtpSent(true);
         return;
       }
-      if (otpSent) {
-        router.push('/dashboard');
-      } else {
-        setOtpSent(true);
+
+      if (!phoneVerified) {
+        const response = await fetch('/api/auth/otp/verify', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ phone, token: otp }),
+        });
+        const data = await response.json();
+        if (!response.ok) {
+          setError(data.message || 'We could not verify your phone number. Please try again.');
+          return;
+        }
+        setPhoneVerified(true);
+      }
+
+      {
+        if (new URLSearchParams(window.location.search).get('intent') === 'save') {
+          const draft = sessionStorage.getItem('vivaah-pending-invitation');
+          if (draft) {
+            const saveResponse = await fetch('/api/invitations', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(JSON.parse(draft)),
+            });
+            const saved = await saveResponse.json();
+            if (!saveResponse.ok) {
+              setError(saved.error || 'Your account is verified, but we could not save the invitation. Please try again.');
+              return;
+            }
+            sessionStorage.removeItem('vivaah-pending-invitation');
+          }
+        }
+        router.replace('/dashboard');
+        router.refresh();
       }
     } catch {
       setError('Network error. Please try again.');
@@ -73,7 +110,7 @@ export default function RegisterPage() {
             <button type="submit" disabled={isSubmitting} className="button-gold">
               {isSubmitting ? 'Please wait…' : otpSent ? 'Verify code & create account' : 'Send verification code'}
             </button>
-            {otpSent && <button type="button" className="button-gold" onClick={() => { setOtpSent(false); setOtp(''); setError(''); }}>Change mobile number</button>}
+            {otpSent && !phoneVerified && <button type="button" className="button-gold" onClick={() => { setOtpSent(false); setOtp(''); setError(''); }}>Change mobile number</button>}
           </form>
           <p style={{ marginTop: 20 }}>Already have an account? <Link href="/login">Sign in</Link></p>
         </section>

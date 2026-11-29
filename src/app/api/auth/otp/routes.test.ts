@@ -34,6 +34,18 @@ describe('phone OTP routes', () => {
     expect(mockSignInWithOtp).toHaveBeenCalledWith({ phone: '+919876543210', options: { shouldCreateUser: true } });
   });
 
+  it('explains when Supabase phone OTP is disabled', async () => {
+    mockSignInWithOtp.mockResolvedValue({ error: { code: 'otp_disabled', message: 'OTP disabled' } });
+    const response = await sendOtp(new Request('http://localhost/api/auth/otp/send', {
+      method: 'POST', headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ phone: '+919876543210', mode: 'login' }),
+    }));
+    expect(response.status).toBe(400);
+    await expect(response.json()).resolves.toEqual({
+      message: 'Phone OTP is disabled in Supabase. Enable the Phone provider and configure SMS under Authentication → Sign In / Providers.',
+    });
+  });
+
   it('sets the app session cookies after the SMS code is verified', async () => {
     mockVerifyOtp.mockResolvedValue({
       data: { session: { access_token: 'access-token', refresh_token: 'refresh-token', expires_in: 1800 } },

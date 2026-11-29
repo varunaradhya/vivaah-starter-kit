@@ -33,7 +33,7 @@ describe('invitation API', () => {
     }));
     expect(response.status).toBe(201);
     expect(await response.json()).toEqual({ invitation: { id: 'invite-1', status: 'draft' } });
-    expect(insert).toHaveBeenCalledWith(expect.objectContaining({ user_id: 'user-1', bride_name: 'Aarav', groom_name: 'Meera', status: 'draft' }));
+    expect(insert).toHaveBeenCalledWith(expect.objectContaining({ user_id: 'user-1', owner_id: 'user-1', bride_name: 'Aarav', groom_name: 'Meera', status: 'draft' }));
   });
 
   it('does not allow browser updates to mark an invitation paid', async () => {

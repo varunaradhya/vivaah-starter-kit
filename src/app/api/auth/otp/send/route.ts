@@ -35,8 +35,9 @@ export async function POST(request: Request) {
   });
 
   if (error) {
-    const message = /sms|phone|provider|disabled|not configured/i.test(error.message)
-      ? 'Phone OTP is not ready yet. Enable Phone sign-in and configure an SMS provider in Supabase Auth settings.'
+    const errorCode = 'code' in error && typeof error.code === 'string' ? error.code : '';
+    const message = errorCode === 'otp_disabled' || /sms|phone|provider|disabled|not configured/i.test(error.message)
+      ? 'Phone OTP is disabled in Supabase. Enable the Phone provider and configure SMS under Authentication → Sign In / Providers.'
       : 'We could not send a code. Check the number or wait before requesting another OTP.';
     return NextResponse.json({ message }, { status: 400 });
   }

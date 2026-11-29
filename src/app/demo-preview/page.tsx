@@ -36,6 +36,12 @@ const samples: Record<ThemeId, DemoSample> = {
 
 export default function DemoPreviewPage() {
   const [sample, setSample] = useState(samples.elephant);
+  const [language, setLanguage] = useState('English');
+  const [customStory, setCustomStory] = useState('');
+  const [brideParents, setBrideParents] = useState('');
+  const [groomParents, setGroomParents] = useState('');
+  const [greeting, setGreeting] = useState('With the blessings of the divine and the love of our families');
+  const [customEvents, setCustomEvents] = useState<string[]>([]);
   const [entered, setEntered] = useState(false);
   const [coverVisible, setCoverVisible] = useState(true);
   const [paperStage, setPaperStage] = useState(false);
@@ -56,8 +62,42 @@ export default function DemoPreviewPage() {
   const themePhotos = [sample.cover, ...photos.filter((photo) => photo !== sample.cover)].slice(0, 4);
 
   useEffect(() => {
-    const theme = new URLSearchParams(window.location.search).get('theme');
-    if (theme && theme in samples) setSample(samples[theme as ThemeId]);
+    const params = new URLSearchParams(window.location.search);
+    const selectedTheme = params.get('theme');
+    const theme = selectedTheme && selectedTheme in samples ? samples[selectedTheme as ThemeId] : samples.elephant;
+    setSample(theme);
+    if (params.get('custom') !== '1') return;
+    try {
+      const saved = sessionStorage.getItem('vivaah-pending-invitation');
+      if (!saved) return;
+      const draft = JSON.parse(saved) as Record<string, unknown>;
+      const names: [string, string] = [
+        typeof draft.bride === 'string' && draft.bride.trim() ? draft.bride.trim() : theme.names[0],
+        typeof draft.groom === 'string' && draft.groom.trim() ? draft.groom.trim() : theme.names[1],
+      ];
+      const rawDate = typeof draft.date === 'string' ? draft.date : '';
+      const parsedDate = rawDate ? new Date(`${rawDate}T12:00:00`) : null;
+      const date = parsedDate && !Number.isNaN(parsedDate.getTime())
+        ? parsedDate.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }).toUpperCase()
+        : theme.date;
+      const themeId = typeof draft.theme === 'string' && draft.theme in samples ? draft.theme as ThemeId : theme.id;
+      const selected = samples[themeId];
+      setSample({
+        ...selected,
+        names,
+        date,
+        city: typeof draft.city === 'string' && draft.city.trim() ? draft.city.trim().toUpperCase() : selected.city,
+        venue: typeof draft.venue === 'string' && draft.venue.trim() ? draft.venue.trim() : selected.venue,
+      });
+      if (typeof draft.language === 'string') setLanguage(draft.language);
+      if (typeof draft.story === 'string') setCustomStory(draft.story);
+      if (typeof draft.brideParents === 'string') setBrideParents(draft.brideParents);
+      if (typeof draft.groomParents === 'string') setGroomParents(draft.groomParents);
+      if (typeof draft.greeting === 'string' && draft.greeting.trim()) setGreeting(draft.greeting.trim());
+      if (Array.isArray(draft.timeline)) setCustomEvents(draft.timeline.filter((value): value is string => typeof value === 'string' && value.trim().length > 0));
+    } catch {
+      sessionStorage.removeItem('vivaah-pending-invitation');
+    }
   }, []);
 
   useEffect(() => {
@@ -165,10 +205,19 @@ export default function DemoPreviewPage() {
 
   const [bride, groom] = sample.names;
   const shareText = encodeURIComponent(`You are invited to celebrate ${bride} & ${groom}’s wedding!`);
+  const translated: Record<string, { invited: string; weds: string; days: string; hours: string; minutes: string; seconds: string; story: string; events: string; brideParents: string; groomParents: string; greeting: string }> = {
+    English: { invited:"YOU'RE INVITED", weds:'WEDS', days:'DAYS', hours:'HRS', minutes:'MIN', seconds:'SEC', story:'OUR STORY', events:'OUR EVENTS', brideParents:"BRIDE'S PARENTS", groomParents:"GROOM'S PARENTS", greeting:'GREETINGS & BLESSINGS' },
+    Hindi: { invited:'आप आमंत्रित हैं', weds:'विवाह', days:'दिन', hours:'घंटे', minutes:'मिनट', seconds:'सेकंड', story:'हमारी कहानी', events:'हमारे कार्यक्रम', brideParents:'वधू के माता-पिता', groomParents:'वर के माता-पिता', greeting:'शुभकामनाएँ और आशीर्वाद' },
+    Kannada: { invited:'ನಿಮಗೆ ಆಹ್ವಾನ', weds:'ವಿವಾಹ', days:'ದಿನಗಳು', hours:'ಗಂಟೆ', minutes:'ನಿಮಿಷ', seconds:'ಸೆಕೆಂಡ್', story:'ನಮ್ಮ ಕಥೆ', events:'ನಮ್ಮ ಕಾರ್ಯಕ್ರಮಗಳು', brideParents:'ವಧುವಿನ ಪೋಷಕರು', groomParents:'ವರನ ಪೋಷಕರು', greeting:'ಶುಭಾಶಯಗಳು ಮತ್ತು ಆಶೀರ್ವಾದ' },
+    Tamil: { invited:'உங்களுக்கு அழைப்பு', weds:'திருமணம்', days:'நாட்கள்', hours:'மணி', minutes:'நிமிடம்', seconds:'விநாடி', story:'எங்கள் கதை', events:'எங்கள் நிகழ்வுகள்', brideParents:'மணமகளின் பெற்றோர்', groomParents:'மணமகனின் பெற்றோர்', greeting:'வாழ்த்துகளும் ஆசீர்வாதங்களும்' },
+    Telugu: { invited:'మీకు ఆహ్వానం', weds:'వివాహం', days:'రోజులు', hours:'గంటలు', minutes:'నిమిషాలు', seconds:'సెకన్లు', story:'మా కథ', events:'మా వేడుకలు', brideParents:'వధువు తల్లిదండ్రులు', groomParents:'వరుడి తల్లిదండ్రులు', greeting:'శుభాకాంక్షలు మరియు ఆశీర్వాదాలు' },
+    Malayalam: { invited:'നിങ്ങൾക്ക് ക്ഷണം', weds:'വിവാഹം', days:'ദിവസങ്ങൾ', hours:'മണിക്കൂർ', minutes:'മിനിറ്റ്', seconds:'സെക്കൻഡ്', story:'ഞങ്ങളുടെ കഥ', events:'ഞങ്ങളുടെ ആഘോഷങ്ങൾ', brideParents:'വധുവിന്റെ മാതാപിതാക്കൾ', groomParents:'വരന്റെ മാതാപിതാക്കൾ', greeting:'ആശംസകളും അനുഗ്രഹങ്ങളും' },
+  };
+  const copy = translated[language] ?? translated.English;
 
   return (
     <main className={`demo-page ${entered ? 'demo-entered' : ''} ${paperStage ? 'demo-paper-stage' : ''} ${opening ? 'demo-opening' : ''}`} data-theme={sample.id} style={{ '--demo-accent':sample.accent, '--demo-ink':sample.ink, '--demo-glass':sample.glass, '--demo-wash':sample.wash, '--demo-paper':sample.paper, '--demo-paper-line':sample.paperLine, '--demo-scene': `url("${sample.cover}")` } as CSSProperties}>
-      <div className="demo-preview-bar"><span>💡 &nbsp; LIVE PREVIEW MODE (SAVE 40% ACTIVE)</span><Link href="/" className="demo-close">✕ Close Preview</Link></div>
+      <div className="demo-preview-bar"><span>💡 &nbsp; FREE LIVE PREVIEW — NO LOGIN REQUIRED</span><div className="demo-preview-actions"><Link href="/register?intent=save" className="demo-save-link" title="Phone OTP is required only to save your invitation">SAVE YOUR INVITATION · OTP TO SAVE</Link><Link href="/" className="demo-close">✕ Close Preview</Link></div></div>
       <audio ref={musicAudio} src={themeMusic[sample.id]} preload="none" loop />
       <div className={`demo-petal-rain petals-${sample.id}`} aria-hidden="true">
         {Array.from({ length: 24 }, (_, index) => <i key={index} style={{ '--petal-left': `${(index * 47 + 9) % 100}%`, '--petal-delay': `${-((index * 1.73) % 19)}s`, '--petal-duration': `${13 + ((index * 7) % 12)}s`, '--petal-drift': `${((index * 37) % 150) - 75}px`, '--petal-scale': `${0.62 + ((index * 13) % 60) / 100}` } as CSSProperties} />)}
@@ -186,9 +235,9 @@ export default function DemoPreviewPage() {
             {sample.id === 'garland' && <div className="demo-garland-motif"><span>🌼 🌿 🌼 🌿 🌼</span></div>}
           </div>
           <div className="demo-cover-glass">
-            <div className="demo-cover-kicker">✦ YOU&apos;RE INVITED ✦</div>
-            <h1>{bride}</h1><span className="demo-weds">WEDS</span><h1>{groom}</h1>
-            <div className="demo-countdown" aria-label="Wedding countdown">{countdown.map((value,index)=><span key={index}><b>{String(value).padStart(index===0?3:2,'0')}</b><small>{['DAYS','HRS','MIN','SEC'][index]}</small></span>).flatMap((item,index)=>index===countdown.length-1?[item]:[item,<i key={`sep-${index}`}>:</i>])}</div>
+            <div className="demo-cover-kicker">✦ {copy.invited} ✦</div>
+            <h1>{bride}</h1><span className="demo-weds">{copy.weds}</span><h1>{groom}</h1>
+            <div className="demo-countdown" aria-label="Wedding countdown">{countdown.map((value,index)=><span key={index}><b>{String(value).padStart(index===0?3:2,'0')}</b><small>{[copy.days,copy.hours,copy.minutes,copy.seconds][index]}</small></span>).flatMap((item,index)=>index===countdown.length-1?[item]:[item,<i key={`sep-${index}`}>:</i>])}</div>
             <button className="demo-enter-button" disabled={opening} onClick={() => void openPalace()}>{opening ? '✦ UNVEILING INVITATION...' : '🚪 OPEN PALACE DOORS'}</button>
           </div>
           <div className="demo-cover-bottom">📍 {sample.date} &nbsp; • &nbsp; {sample.city}</div>
@@ -204,17 +253,16 @@ export default function DemoPreviewPage() {
         </section>
 
         <section className="demo-paper-card demo-lagna demo-reveal">
-          <span className="demo-section-eyebrow">LAGNA PATRIKA</span>
-          <h2>With the blessings of the divine<br/>and the love of our families</h2>
+          <span className="demo-section-eyebrow">{greeting === 'With the blessings of the divine and the love of our families' ? 'LAGNA PATRIKA' : greeting.toUpperCase()}</span>
+          <h2>{greeting}</h2>
           <div className="demo-divider">✦ &nbsp; ॐ &nbsp; ✦</div>
-          <p><b>BRIDE&apos;S PARENTS:</b><br/>Smt. Shaila &amp; Sri. Shivakumar Sharma</p>
-          <p><b>GROOM&apos;S PARENTS:</b><br/>Smt. Pushpa &amp; Sri. Rajashekar Kapoor</p>
-          <p><b>GREETINGS &amp; BLESSINGS:</b><br/>With the blessings of the divine and the love of our families</p>
+          {(brideParents || groomParents) && <><p><b>{copy.brideParents}:</b><br/>{brideParents}</p><p><b>{copy.groomParents}:</b><br/>{groomParents}</p></>}
+          <p><b>{copy.greeting}:</b><br/>{greeting}</p>
         </section>
 
         <section id="demo-events" className="demo-paper-card demo-event-card demo-reveal">
-          <span className="demo-section-eyebrow">OUR EVENTS</span>
-          {events.map(([icon, title, time, description]) => <article className="demo-event" key={title}>
+          <span className="demo-section-eyebrow">{copy.events}</span>
+          {(customEvents.length ? customEvents.map((title, index) => [events[index % events.length][0], title, '', ''] as string[]) : events).map(([icon, title, time, description]) => <article className="demo-event" key={title}>
             <span className="demo-event-icon">{icon}</span>
             <div><h3>{title}</h3><b>{time}</b><p>{description}</p>
               <a href={`https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(`${title} — Aditi & Karan`)}&details=${encodeURIComponent(`Join us in celebrating our wedding event ${title} at Royal Palace Resort, Udaipur.`)}&location=${encodeURIComponent('Royal Palace Resort, Lake Palace Road, Udaipur, Rajasthan 313001')}`} target="_blank" rel="noreferrer">🗓️ ADD TO CALENDAR</a>
@@ -222,7 +270,7 @@ export default function DemoPreviewPage() {
           </article>)}
         </section>
 
-        <section className="demo-paper-card demo-story-card demo-reveal"><span className="demo-section-eyebrow">OUR STORY</span><p>“ We first met on a beautiful afternoon, sharing a quiet moment and a smile. What began as an accidental meeting soon blossomed into a wonderful journey of shared dreams, laughter, and support. Today, we are taking our most beautiful step forward, together. ”</p></section>
+        <section className="demo-paper-card demo-story-card demo-reveal"><span className="demo-section-eyebrow">{copy.story}</span><p>“ {customStory || 'We first met on a beautiful afternoon, sharing a quiet moment and a smile. What began as an accidental meeting soon blossomed into a wonderful journey of shared dreams, laughter, and support. Today, we are taking our most beautiful step forward, together.'} ”</p></section>
 
         <section className="demo-paper-card demo-couple-card demo-reveal"><span className="demo-section-eyebrow">MEET THE COUPLE</span><div className="demo-flower-row" aria-hidden="true">🧡 💛 🧡 💛 🧡 💛 🧡 💛 🧡</div><div className="demo-couple-photos"><figure><img src={themePhotos[1]} alt={bride}/><figcaption>{bride}</figcaption></figure><figure><img src={themePhotos[2]} alt={groom}/><figcaption>{groom}</figcaption></figure></div><b className="demo-together">💖 ROYAL UNION</b><p className="demo-romance">SCROLL TO WALK UNDER CANOPY<br/>HOPELESS ROMANTICS · SOUL MATES · BEST FRIENDS · FOREVER &amp; ALWAYS</p></section>
 
