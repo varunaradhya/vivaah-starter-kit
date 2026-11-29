@@ -105,10 +105,10 @@ describe('interactive invitation preview', () => {
     expect(screen.getByRole('heading', { name: /Aditi WEDS Karan/ })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Mehendi Ceremony' })).toBeInTheDocument();
 
-    const firstSlide = screen.getByAltText('Couple Moment 1');
-    fireEvent.click(screen.getByRole('button', { name: 'Next slide' }));
-    expect(screen.queryByAltText('Couple Moment 1')).not.toBeInTheDocument();
-    expect(screen.getByAltText('Couple Moment 2')).toBeInTheDocument();
+    const firstSlide = screen.getByAltText('OUR GALLERY 1');
+    fireEvent.click(screen.getByRole('button', { name: 'Next photo' }));
+    expect(screen.queryByAltText('OUR GALLERY 1')).not.toBeInTheDocument();
+    expect(screen.getByAltText('OUR GALLERY 2')).toBeInTheDocument();
     expect(firstSlide).toBeInTheDocument();
 
     fireEvent.change(screen.getByLabelText('YOUR NAME'), { target: { value: 'Test Guest' } });
@@ -128,15 +128,16 @@ describe('interactive invitation preview', () => {
     }));
     window.history.replaceState({}, '', '/demo-preview?custom=1');
     render(<DemoPreviewPage />);
-    expect(screen.getByText(/FREE LIVE PREVIEW — NO LOGIN REQUIRED/)).toBeInTheDocument();
+    expect(await screen.findByText(/मुफ़्त लाइव प्रीव्यू — लॉगिन ज़रूरी नहीं/)).toBeInTheDocument();
     await waitFor(() => expect(screen.getByRole('heading', { name: 'Nisha Rao' })).toBeInTheDocument());
     expect(screen.getByText(/आप आमंत्रित हैं/)).toBeInTheDocument();
-    fireEvent.click(screen.getByRole('button', { name: /OPEN PALACE DOORS/ }));
+    fireEvent.click(screen.getByRole('button', { name: /निमंत्रण खोलें/ }));
     await waitFor(() => expect(screen.getByText('Meera and Rajesh Rao')).toBeInTheDocument());
     expect(screen.getByText('Lata and Prakash Das')).toBeInTheDocument();
     expect(screen.getByText(/We met at university\./)).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: 'Haldi' })).toBeInTheDocument();
-    expect(screen.getByText(/Heritage Hall/)).toBeInTheDocument();
+    expect(screen.getByText('हमारे कार्यक्रम')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'हल्दी' })).toBeInTheDocument();
+    expect(screen.getAllByText(/Heritage Hall/).length).toBeGreaterThan(0);
     localStorage.removeItem('vivaah-pending-invitation');
     window.history.replaceState({}, '', '/');
     jest.restoreAllMocks();
@@ -148,10 +149,10 @@ describe('interactive invitation preview', () => {
     render(<DemoPreviewPage />);
     const audio = document.querySelector('audio');
     expect(audio?.getAttribute('src')).toBe(themeTracks.elephant);
-    fireEvent.click(screen.getByRole('button', { name: 'Play original wedding music' }));
-    await waitFor(() => expect(screen.getByRole('button', { name: 'Pause original wedding music' })).toHaveAttribute('aria-pressed', 'true'));
+    fireEvent.click(screen.getByRole('button', { name: 'Play wedding music' }));
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Pause wedding music' })).toHaveAttribute('aria-pressed', 'true'));
     expect(play).toHaveBeenCalled();
-    fireEvent.click(screen.getByRole('button', { name: 'Pause original wedding music' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Pause wedding music' }));
     expect(pause).toHaveBeenCalled();
     expect(screen.getByRole('link', { name: 'WHATSAPP INVITE' })).toHaveAttribute('href', expect.stringContaining('wa.me'));
     expect(screen.getByRole('button', { name: 'COPY LINK' })).toBeEnabled();

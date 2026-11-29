@@ -44,7 +44,7 @@ export async function POST(request: Request) {
       hasSession,
       message: hasSession
         ? 'Account created.'
-        : 'Account created. Check your email for a confirmation link before signing in.',
+        : 'If this is a new email, check your inbox and spam folder for a confirmation link. If you already registered, sign in or reset your password; registering again will not send a new link.',
     });
 
     if (data.session) {

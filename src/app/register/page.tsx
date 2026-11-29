@@ -86,6 +86,7 @@ export default function RegisterPage() {
           <p>Create an account with your email to save and manage your wedding invitation.</p>
           {error && <p role="alert" className="auth-message" style={{ color: '#ff9292' }}>{error}</p>}
           {success && <p role="status" className="auth-message" style={{ color: '#74dfab' }}>{success}</p>}
+          {success && <p className="auth-message"><Link href="/login">Sign in</Link> · <Link href="/forgot-password">Reset password</Link></p>}
           <form onSubmit={handleSubmit}>
             <label htmlFor="email">Email</label>
             <input id="email" name="email" type="email" autoComplete="email" required value={email} onChange={(event) => setEmail(event.target.value)} />
