@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import PhotoUpload from '@/components/PhotoUpload';
@@ -9,7 +9,7 @@ import MusicPicker from '@/components/MusicPicker';
 import UPISettings from '@/components/UPISettings';
 import { useUser } from '@/hooks/useUser';
 
-export default function InvitationForm({ initialTemplate }: { initialTemplate?: string }) {
+export default function InvitationForm({ initialTemplate, initialInvitationId }: { initialTemplate?: string; initialInvitationId?: string }) {
   const { user, loading: userLoading } = useUser();
   const [template, setTemplate] = useState(initialTemplate || '');
   const [bride, setBride] = useState('');
@@ -18,8 +18,35 @@ export default function InvitationForm({ initialTemplate }: { initialTemplate?: 
   const [city, setCity] = useState('');
 
   const [saving, setSaving] = useState(false);
-  const [inviteId, setInviteId] = useState<string | null>(null);
+  const [inviteId, setInviteId] = useState<string | null>(initialInvitationId ?? null);
+  const [loadingInvitation, setLoadingInvitation] = useState(Boolean(initialInvitationId));
   const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!initialInvitationId || userLoading || !user) return;
+    let cancelled = false;
+    async function loadInvitation() {
+      try {
+        const response = await fetch('/api/invitations', { cache: 'no-store' });
+        if (!response.ok) throw new Error('Could not load this saved invitation.');
+        const data = await response.json();
+        const invitation = data.invitations?.find((item: any) => item.id === initialInvitationId);
+        if (!invitation) throw new Error('This invitation was not found in your account.');
+        if (cancelled) return;
+        setTemplate(invitation.template ?? '');
+        setBride(invitation.bride_name ?? '');
+        setGroom(invitation.groom_name ?? '');
+        setDate(invitation.event_date ?? '');
+        setCity(invitation.location ?? '');
+      } catch (loadError) {
+        if (!cancelled) setError(loadError instanceof Error ? loadError.message : 'Could not load this saved invitation.');
+      } finally {
+        if (!cancelled) setLoadingInvitation(false);
+      }
+    }
+    void loadInvitation();
+    return () => { cancelled = true; };
+  }, [initialInvitationId, user, userLoading]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -31,21 +58,21 @@ export default function InvitationForm({ initialTemplate }: { initialTemplate?: 
     setSaving(true);
     setError(null);
     try {
+      const isEditing = Boolean(inviteId);
       const res = await fetch('/api/invitations', {
-        method: 'POST',
+        method: isEditing ? 'PUT' : 'POST',
         headers: {
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify({
-          userId: user.id,
-          template,
-          bride,
-          groom,
-          date,
-          city,
-        }),
+        body: JSON.stringify(isEditing ? {
+          id: inviteId,
+          updates: { template, bride_name: bride, groom_name: groom, event_date: date || null, location: city || null },
+        } : { template, bride, groom, date, city }),
       });
-      if (!res.ok) throw new Error('Failed to save invitation');
+      if (!res.ok) {
+        const result = await res.json().catch(() => ({}));
+        throw new Error(result.error || 'Failed to save invitation');
+      }
       const data = await res.json();
       setInviteId(data.invitation?.id || data.id);
     } catch (e: any) {
@@ -106,7 +133,8 @@ export default function InvitationForm({ initialTemplate }: { initialTemplate?: 
 
   return (
     <section className="mx-auto max-w-3xl px-6 py-12" id="invitation-form">
-      <h2 className="serif text-3xl md:text-4xl mb-6">Create your invitation</h2>
+      <h2 className="serif text-3xl md:text-4xl mb-6">{initialInvitationId ? 'Edit your invitation' : 'Create your invitation'}</h2>
+      {loadingInvitation && <p role="status" className="mb-5 text-sm text-[#75645c]">Loading your saved invitation…</p>}
       <form onSubmit={handleSubmit} className="space-y-5">
         <div>
           <label className="block text-sm font-medium mb-1" htmlFor="template">
@@ -164,10 +192,10 @@ export default function InvitationForm({ initialTemplate }: { initialTemplate?: 
         </div>
         <button
           type="submit"
-          disabled={saving}
+          disabled={saving || loadingInvitation}
           className="inline-flex items-center rounded-full bg-[#30231f] px-6 py-3 text-white hover:bg-rose disabled:opacity-50"
         >
-          {saving ? 'Saving…' : inviteId ? 'Saved ✓' : 'Save draft'}
+          {saving ? 'Saving…' : inviteId ? 'Save changes' : 'Save draft'}
           <ArrowRight className="ml-2" size={16} />
         </button>
         {error && <p className="text-red-600 mt-2">{error}</p>}

@@ -3,6 +3,7 @@ import Link from 'next/link';
 import type { ReactNode } from 'react';
 
 export default function Layout({ children, title }: { children: ReactNode; title?: string }) {
+  const onDashboard = title?.toLowerCase().startsWith('dashboard');
   return (
     <div className="app-shell" data-page-title={title}>
       <header className="site-header">
@@ -11,7 +12,7 @@ export default function Layout({ children, title }: { children: ReactNode; title
             <Image src="https://getshaadilink.in/logo_transparent.png" alt="" width={28} height={28} unoptimized />
             <span>GET <span className="brand-gold">SHAADI</span> LINK</span>
           </Link>
-          <Link className="manage-card-link" href="/login"><span aria-hidden="true">🔑</span> Manage Card</Link>
+          <Link className="manage-card-link" href={onDashboard ? '/dashboard' : '/login'}><span aria-hidden="true">{onDashboard ? '✦' : '🔑'}</span> {onDashboard ? 'My Studio' : 'Manage Card'}</Link>
         </div>
       </header>
       {children}
