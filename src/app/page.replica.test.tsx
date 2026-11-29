@@ -128,6 +128,7 @@ describe('interactive invitation preview', () => {
     }));
     window.history.replaceState({}, '', '/demo-preview?custom=1');
     render(<DemoPreviewPage />);
+    expect(screen.getByText(/FREE LIVE PREVIEW — NO LOGIN REQUIRED/)).toBeInTheDocument();
     await waitFor(() => expect(screen.getByRole('heading', { name: 'Nisha Rao' })).toBeInTheDocument());
     expect(screen.getByText(/आप आमंत्रित हैं/)).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: /OPEN PALACE DOORS/ }));
