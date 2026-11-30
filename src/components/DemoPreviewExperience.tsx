@@ -1,7 +1,9 @@
 'use client';
 
 import Link from 'next/link';
-import { CSSProperties, FormEvent, useEffect, useRef, useState } from 'react';
+import { CSSProperties, FormEvent, PointerEvent as ReactPointerEvent, useEffect, useRef, useState } from 'react';
+import InvitationThemeScene from '@/components/InvitationThemeScene';
+import { getThemeExperienceCopy } from '@/lib/invitationThemeExperience';
 
 const base = 'https://getshaadilink.in';
 const themeMusic: Record<ThemeId, string> = {
@@ -87,6 +89,7 @@ export default function DemoPreviewExperience({ initialInvitation, closeHref = '
   const [coverVisible, setCoverVisible] = useState(true);
   const [paperStage, setPaperStage] = useState(false);
   const [opening, setOpening] = useState(false);
+  const [bellPull, setBellPull] = useState(0);
   const [musicOn, setMusicOn] = useState(false);
   const [photoIndex, setPhotoIndex] = useState(0);
   const [copied, setCopied] = useState(false);
@@ -103,6 +106,8 @@ export default function DemoPreviewExperience({ initialInvitation, closeHref = '
   const [sent, setSent] = useState(false);
   const musicAudio = useRef<HTMLAudioElement | null>(null);
   const openingTimer = useRef<number | null>(null);
+  const openingLock = useRef(false);
+  const bellDrag = useRef<{ pointerId: number; startY: number } | null>(null);
   const [countdown, setCountdown] = useState([12, 7, 27, 30]);
   const themePhotos = (invitationPhotos.length ? invitationPhotos : [sample.cover, ...photos.filter((photo) => photo !== sample.cover)]).slice(0, 8);
 
@@ -267,17 +272,44 @@ export default function DemoPreviewExperience({ initialInvitation, closeHref = '
     await playReferenceMusic();
   }
 
-  async function openPalace() {
-    if (opening) return;
+  function handleBellPointerDown(event: ReactPointerEvent<HTMLButtonElement>) {
+    if (sample.id !== 'thread' || openingLock.current) return;
+    event.preventDefault();
+    event.currentTarget.setPointerCapture(event.pointerId);
+    bellDrag.current = { pointerId: event.pointerId, startY: event.clientY };
+  }
+
+  function handleBellPointerMove(event: ReactPointerEvent<HTMLButtonElement>) {
+    const drag = bellDrag.current;
+    if (!drag || drag.pointerId !== event.pointerId) return;
+    const pull = Math.max(0, Math.min(76, event.clientY - drag.startY));
+    setBellPull(pull);
+    if (pull >= 58) void openInvitation();
+  }
+
+  function finishBellPointer(event: ReactPointerEvent<HTMLButtonElement>) {
+    const drag = bellDrag.current;
+    if (!drag || drag.pointerId !== event.pointerId) return;
+    const pull = Math.max(0, event.clientY - drag.startY);
+    bellDrag.current = null;
+    if (pull >= 42) void openInvitation();
+    else setBellPull(0);
+  }
+
+  async function openInvitation() {
+    if (openingLock.current) return;
+    openingLock.current = true;
     setOpening(true);
     void playReferenceMusic();
     const reducedMotion = typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    // Let the theme-specific cover ritual complete before revealing the invitation.
+    // Let each cover's theme-specific ritual read before the invitation arrives.
     openingTimer.current = window.setTimeout(() => {
       setEntered(true);
       openingTimer.current = window.setTimeout(() => {
         setOpening(false);
         setCoverVisible(false);
+        setBellPull(0);
+        openingLock.current = false;
       }, reducedMotion ? 40 : 1050);
     }, reducedMotion ? 40 : 1250);
   }
@@ -326,6 +358,7 @@ export default function DemoPreviewExperience({ initialInvitation, closeHref = '
     Malayalam: { invited:'നിങ്ങൾക്ക് ക്ഷണം', weds:'വിവാഹം', days:'ദിവസങ്ങൾ', hours:'മണിക്കൂർ', minutes:'മിനിറ്റ്', seconds:'സെക്കൻഡ്', story:'ഞങ്ങളുടെ കഥ', events:'ഞങ്ങളുടെ ആഘോഷങ്ങൾ', brideParents:'വധുവിന്റെ മാതാപിതാക്കൾ', groomParents:'വരന്റെ മാതാപിതാക്കൾ', greeting:'ആശംസകളും അനുഗ്രഹങ്ങളും', defaultGreeting:'ഞങ്ങളുടെ കുടുംബങ്ങളുടെ അനുഗ്രഹത്തോടെ', defaultStory:'മനോഹരമായ ഒരു ഉച്ചതിരിഞ്ഞാണ് ഞങ്ങൾ ആദ്യം കണ്ടുമുട്ടിയത്. ഒരു പുഞ്ചിരിയോടെ തുടങ്ങിയ ആ പരിചയം പങ്കിട്ട സ്വപ്നങ്ങളും ചിരിയും പിന്തുണയും നിറഞ്ഞ മനോഹരമായ യാത്രയായി. ഇന്ന് ജീവിതത്തിലെ ഏറ്റവും മനോഹരമായ ചുവട് ഞങ്ങൾ ഒരുമിച്ച് വെക്കുന്നു.', previewBadge:'സൗജന്യ തത്സമയ പ്രിവ്യൂ — ലോഗിൻ ആവശ്യമില്ല', saveInvitation:'ക്ഷണം സേവ് ചെയ്യുക · സേവ് ചെയ്യാൻ സൈൻ ഇൻ ചെയ്യുക', closePreview:'പ്രിവ്യൂ അടയ്ക്കുക', coverOpen:'🚪 ക്ഷണം തുറക്കുക', coverOpening:'✦ ക്ഷണം തുറക്കുന്നു...', scrollExplore:'കൂടുതൽ കാണാൻ താഴേക്ക് സ്ക്രോൾ ചെയ്യുക ↓', addCalendar:'🗓️ കലണ്ടറിൽ ചേർക്കുക', meetCouple:'വധൂവരന്മാരെ പരിചയപ്പെടുക', royalUnion:'💖 മംഗളസംഗമം', canopy:'മണ്ഡപം കാണാൻ താഴേക്ക് സ്ക്രോൾ ചെയ്യുക', romance:'യഥാർത്ഥ പ്രണയം · ജീവിതപങ്കാളികൾ · ഉറ്റ സുഹൃത്തുകൾ · എന്നും ഒരുമിച്ച്', sacredMoment:'ഞങ്ങളുടെ പുണ്യനിമിഷം', madeForEachOther:'പരസ്പരം ചേർന്നവർ', popPhoto:'ചിത്രം കാണാൻ താഴേക്ക് സ്ക്രോൾ ചെയ്യുക', gallery:'ഞങ്ങളുടെ ചിത്രങ്ങൾ', venue:'വിവാഹ വേദി', map:'📍 ഗൂഗിൾ മാപ്പിൽ തുറക്കുക', blessingsTitle:'ആശംസകളും ശഗുനും', leaveBlessing:'ഹൃദയം നിറഞ്ഞ ആശംസ എഴുതുക', blessingIntro:'ഞങ്ങളുടെ പുതിയ യാത്രയ്ക്ക് സ്നേഹപൂർവ്വമായ ആശംസകൾ എഴുതൂ. നിങ്ങളുടെ സന്ദേശം താഴെ കാണാം!', yourName:'നിങ്ങളുടെ പേര്', yourMessage:'നിങ്ങളുടെ ആശംസാ സന്ദേശം', publicNote:'നിങ്ങളുടെ പേരും ആശംസയും ഈ ക്ഷണത്തിൽ എല്ലാവർക്കും കാണാം.', shagun:'🎁 ഐച്ഛിക ശഗുൻ സമ്മാനം ചേർക്കുക', submitBlessing:'✨ ആശംസ അയയ്ക്കുക', blessingAdded:'നിങ്ങളുടെ ആശംസ പ്രിവ്യൂവിൽ ചേർത്തു.', ledger:'📜 ആശംസകളുടെ കുറിപ്പുപുസ്തകം', copyLink:'ലിങ്ക് പകർത്തുക', linkCopied:'ലിങ്ക് പകർത്തി ✓', whatsapp:'വാട്സ്ആപ്പ് ക്ഷണം', bestWishes:'ആശംസകളോടെ 🙏', footer:'❤️ സ്നേഹത്തോടെ ഒരുക്കിയ മനോഹര വിവാഹ ക്ഷണങ്ങൾ', eventSamples:[['🌿','മൈലാഞ്ചി ചടങ്ങ്','ഡിസംബർ 11 · ഉച്ചകഴിഞ്ഞ് 02:00','മൈലാഞ്ചിയുടെ മണവും പൂക്കളും സന്തോഷം നിറഞ്ഞ ഉച്ചയും.'],['🌼','മഞ്ഞൾ ചടങ്ങ്','ഡിസംബർ 11 · രാവിലെ 10:00','മഞ്ഞളിന്റെ നിറവും കുങ്കുമപ്പൂവിന്റെ മണവും കുടുംബത്തിന്റെ ചിരിയും.'],['🔔','വിവാഹ ചടങ്ങ്','ഡിസംബർ 12 · വൈകിട്ട് 06:30','നാദസ്വരത്തിന്റെയും കുടുംബാനുഗ്രഹങ്ങളുടെയും നടുവിൽ പവിത്രമായ വാഗ്ദാനങ്ങൾ.']] },
   };
   const copy = translated[language] ?? translated.English;
+  const themeExperience = getThemeExperienceCopy(sample.id, language);
   const musicLabels = ({ English:['Play wedding music','Pause wedding music'], Hindi:['शादी का संगीत चलाएँ','संगीत रोकें'], Kannada:['ಮದುವೆ ಸಂಗೀತ ಪ್ಲೇ ಮಾಡಿ','ಸಂಗೀತ ವಿರಾಮಗೊಳಿಸಿ'], Tamil:['திருமண இசையை இயக்கவும்','இசையை நிறுத்தவும்'], Telugu:['వివాహ సంగీతాన్ని ప్లే చేయండి','సంగీతాన్ని ఆపండి'], Malayalam:['വിവാഹ സംഗീതം പ്ലേ ചെയ്യുക','സംഗീതം നിർത്തുക'] } as Record<string,[string,string]>)[language] ?? ['Play wedding music','Pause wedding music'];
   const galleryLabels = ({ English:['Previous photo','Next photo'], Hindi:['पिछली तस्वीर','अगली तस्वीर'], Kannada:['ಹಿಂದಿನ ಚಿತ್ರ','ಮುಂದಿನ ಚಿತ್ರ'], Tamil:['முந்தைய படம்','அடுத்த படம்'], Telugu:['మునుపటి చిత్రం','తదుపరి చిత్రం'], Malayalam:['മുമ്പത്തെ ചിത്രം','അടുത്ത ചിത്രം'] } as Record<string,[string,string]>)[language] ?? ['Previous photo','Next photo'];
   const localizedEvents = customEvents.length
@@ -367,7 +400,20 @@ export default function DemoPreviewExperience({ initialInvitation, closeHref = '
             <div className="demo-cover-kicker">✦ {copy.invited} ✦</div>
             <h1>{bride}</h1><span className="demo-weds">{copy.weds}</span><h1>{groom}</h1>
             <div className="demo-countdown" aria-label="Wedding countdown">{countdown.map((value,index)=><span key={index}><b>{String(value).padStart(index===0?3:2,'0')}</b><small>{[copy.days,copy.hours,copy.minutes,copy.seconds][index]}</small></span>).flatMap((item,index)=>index===countdown.length-1?[item]:[item,<i key={`sep-${index}`}>:</i>])}</div>
-            <button className="demo-enter-button" disabled={opening} onClick={() => void openPalace()}>{opening ? copy.coverOpening : copy.coverOpen}</button>
+            <button
+              className={`demo-enter-button ${sample.id === 'thread' ? 'demo-enter-button--thread' : ''}`}
+              disabled={opening}
+              aria-label={sample.id === 'thread' ? themeExperience.bellHelp : themeExperience.action}
+              style={{ '--bell-pull': `${bellPull}px` } as CSSProperties}
+              onPointerDown={sample.id === 'thread' ? handleBellPointerDown : undefined}
+              onPointerMove={sample.id === 'thread' ? handleBellPointerMove : undefined}
+              onPointerUp={sample.id === 'thread' ? finishBellPointer : undefined}
+              onPointerCancel={sample.id === 'thread' ? finishBellPointer : undefined}
+              onClick={() => void openInvitation()}
+            >
+              <span className="demo-enter-icon" aria-hidden="true">{sample.id === 'thread' ? '🔔' : sample.id === 'diya' ? '✦' : sample.id === 'lotus' ? '❀' : sample.id === 'garland' ? '✿' : sample.id === 'elephant' ? '♜' : '⌑'}</span>
+              <span>{opening ? themeExperience.opening : themeExperience.action}</span>
+            </button>
           </div>
           <div className="demo-cover-bottom">📍 {displayDate} &nbsp; • &nbsp; {sample.city}</div>
         </div>
@@ -401,7 +447,13 @@ export default function DemoPreviewExperience({ initialInvitation, closeHref = '
 
         <section className="demo-paper-card demo-story-card demo-reveal"><span className="demo-section-eyebrow">{copy.story}</span><p>“ {displayStory} ”</p></section>
 
-        <section className="demo-paper-card demo-couple-card demo-reveal"><span className="demo-section-eyebrow">{copy.meetCouple}</span><div className="demo-flower-row" aria-hidden="true">🧡 💛 🧡 💛 🧡 💛 🧡 💛 🧡</div><div className="demo-couple-photos"><figure><img src={themePhotos[1]} alt={bride}/><figcaption>{bride}</figcaption></figure><figure><img src={themePhotos[2]} alt={groom}/><figcaption>{groom}</figcaption></figure></div><b className="demo-together">{copy.royalUnion}</b><p className="demo-romance">{copy.canopy}<br/>{copy.romance}</p></section>
+        <section className={`demo-paper-card demo-couple-card demo-reveal demo-couple-card--${sample.id}`}>
+          <span className="demo-section-eyebrow">{copy.meetCouple}</span>
+          <div className={`demo-theme-scene demo-theme-scene--${sample.id}`} aria-hidden="true"><InvitationThemeScene themeId={sample.id} stage="scene"/></div>
+          <div className="demo-couple-photos"><figure><img src={themePhotos[1]} alt={bride}/><figcaption>{bride}</figcaption></figure><figure><img src={themePhotos[2]} alt={groom}/><figcaption>{groom}</figcaption></figure></div>
+          <b className="demo-together">{themeExperience.union}</b>
+          <p className="demo-romance">{themeExperience.scrollCue}<br/>{copy.romance}</p>
+        </section>
 
         <section className="demo-paper-card demo-sacred-card demo-reveal"><span className="demo-section-eyebrow">{copy.sacredMoment}</span><div className="demo-sacred-image"><img src={themePhotos[0]} alt={copy.sacredMoment}/><span>{copy.madeForEachOther}</span></div><p>{copy.popPhoto}</p></section>
 

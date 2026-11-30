@@ -6,6 +6,12 @@ import DemoPreviewPage from './demo-preview/page';
 const mockPush = jest.fn();
 jest.mock('next/navigation', () => ({ useRouter: () => ({ push: mockPush, replace: jest.fn(), refresh: jest.fn() }) }));
 
+afterEach(() => {
+  localStorage.clear();
+  window.history.replaceState({}, '', '/');
+  jest.restoreAllMocks();
+});
+
 describe('GetShaadiLink homepage interactions', () => {
   it('updates the language, hero theme, and live creator preview', () => {
     render(<Home />);
@@ -99,7 +105,7 @@ describe('interactive invitation preview', () => {
     window.history.replaceState({}, '', '/');
     const play = jest.spyOn(HTMLMediaElement.prototype, 'play').mockResolvedValue(undefined);
     const { container } = render(<DemoPreviewPage />);
-    fireEvent.click(screen.getByRole('button', { name: /OPEN PALACE DOORS/ }));
+    fireEvent.click(screen.getByRole('button', { name: /ENTER THE CELEBRATION/ }));
     expect(container.querySelector('.demo-page')).toHaveClass('demo-opening');
     expect(container.querySelector('.demo-page')).not.toHaveClass('demo-entered');
     await waitFor(() => expect(screen.getByRole('heading', { name: /Aditi WEDS Karan/ })).toBeInTheDocument(), { timeout: 3000 });
@@ -133,7 +139,7 @@ describe('interactive invitation preview', () => {
     expect(await screen.findByText(/मुफ़्त लाइव प्रीव्यू — लॉगिन ज़रूरी नहीं/)).toBeInTheDocument();
     await waitFor(() => expect(screen.getByRole('heading', { name: 'Nisha Rao' })).toBeInTheDocument());
     expect(screen.getByText(/आप आमंत्रित हैं/)).toBeInTheDocument();
-    fireEvent.click(screen.getByRole('button', { name: /निमंत्रण खोलें/ }));
+    fireEvent.click(screen.getByRole('button', { name: /उत्सव में प्रवेश करें/ }));
     await waitFor(() => expect(screen.getByText('Meera and Rajesh Rao')).toBeInTheDocument(), { timeout:3000 });
     expect(screen.getByText('Lata and Prakash Das')).toBeInTheDocument();
     expect(screen.getByText(/We met at university\./)).toBeInTheDocument();
