@@ -1,12 +1,11 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
-interface GalleryUploaderProps {
-  invitationId: string;
-}
+interface GalleryUploaderProps { invitationId: string; initialGallery: string[] }
 
-export default function GalleryUploader({ invitationId }: GalleryUploaderProps) {
-  const [gallery, setGallery] = useState<string[]>([]);
+export default function GalleryUploader({ invitationId, initialGallery }: GalleryUploaderProps) {
+  const [gallery, setGallery] = useState<string[]>(initialGallery);
   const [error, setError] = useState<string | null>(null);
+  useEffect(() => setGallery(initialGallery), [initialGallery]);
 
   const handleChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const files = e.target.files;

@@ -10,16 +10,26 @@ export async function POST(request: Request) {
   const bride = typeof body.bride === 'string' ? body.bride.trim() : '';
   const groom = typeof body.groom === 'string' ? body.groom.trim() : '';
   if (!bride || !groom) return NextResponse.json({ error: 'Bride and groom names are required' }, { status: 400 });
-  const slug = `${`${bride}-${groom}`.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 48) || 'invitation'}-${crypto.randomUUID().slice(0, 8)}`;
+  const requestedSlug = typeof body.slug === 'string' ? body.slug.trim().toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/-+/g, '-').replace(/^-|-$/g, '').slice(0, 48) : '';
+  const slug = requestedSlug || `${`${bride}-${groom}`.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) || 'invitation'}-${crypto.randomUUID().slice(0, 8)}`;
   const { data, error } = await supabaseAdmin.from('invitations').insert({
     user_id: user.id,
+    owner_id: user.id,
     template: typeof body.template === 'string' ? body.template : null,
     bride_name: bride,
     groom_name: groom,
     event_date: typeof body.date === 'string' && body.date ? body.date : null,
-    location: typeof body.city === 'string' ? body.city : null,
+    location: [body.venue, body.mapAddress, body.city].filter((value): value is string => typeof value === 'string' && value.trim().length > 0).join(', ') || null,
     slug,
     status: 'draft',
+    parents_info: JSON.stringify({
+      brideParents: typeof body.brideParents === 'string' ? body.brideParents : '',
+      groomParents: typeof body.groomParents === 'string' ? body.groomParents : '',
+      greeting: typeof body.greeting === 'string' ? body.greeting : '',
+      language: typeof body.language === 'string' ? body.language : 'English',
+      story: typeof body.story === 'string' ? body.story : '',
+    }),
+    timeline: Array.isArray(body.timeline) ? body.timeline.filter((event): event is string => typeof event === 'string').slice(0, 20) : [],
   }).select('*').single();
   if (error) return NextResponse.json({ error: error.message }, { status: 500 });
   return NextResponse.json({ invitation: data }, { status: 201 });

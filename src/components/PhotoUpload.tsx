@@ -1,14 +1,12 @@
-import { useState } from 'react';
-import { ArrowUp } from 'lucide-react';
+import { useEffect, useState } from 'react';
 
-interface PhotoUploadProps {
-  invitationId: string;
-}
+interface PhotoUploadProps { invitationId: string; initialUrl: string }
 
-export default function PhotoUpload({ invitationId }: PhotoUploadProps) {
-  const [preview, setPreview] = useState<string | null>(null);
+export default function PhotoUpload({ invitationId, initialUrl }: PhotoUploadProps) {
+  const [preview, setPreview] = useState<string | null>(initialUrl || null);
   const [error, setError] = useState<string | null>(null);
   const [uploading, setUploading] = useState(false);
+  useEffect(() => setPreview(initialUrl || null), [initialUrl]);
 
   const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];

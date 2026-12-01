@@ -9,6 +9,12 @@ export async function POST(request: Request) {
   const keyId = process.env.RAZORPAY_KEY_ID;
   const keySecret = process.env.RAZORPAY_KEY_SECRET;
   if (!keyId || !keySecret) return NextResponse.json({ error: 'Payment service is not configured' }, { status: 503 });
+  if (process.env.VERCEL_ENV === 'preview' && !keyId.startsWith('rzp_test_')) {
+    return NextResponse.json({ error: 'Preview checkout is safely blocked because the configured key is not a Razorpay test key. Add a matching rzp_test_ Key ID and Key Secret to Vercel’s Preview environment, then redeploy.' }, { status: 503 });
+  }
+  if (process.env.VERCEL_ENV === 'production' && !keyId.startsWith('rzp_live_')) {
+    return NextResponse.json({ error: 'Production checkout requires a Razorpay live-mode Key ID and matching Key Secret. Configure them in Vercel Production, then redeploy.' }, { status: 503 });
+  }
 
   let body: { invitationId?: unknown };
   try { body = await request.json(); } catch { return NextResponse.json({ error: 'Invalid JSON' }, { status: 400 }); }

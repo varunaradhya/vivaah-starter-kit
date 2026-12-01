@@ -1,33 +1,6 @@
+import Link from 'next/link';
 import Layout from '@/components/Layout';
 
 export default function PricingPage() {
-  return (
-    <Layout title="Pricing – Vivaah">
-      <section className="mx-auto max-w-md rounded-3xl border border-[#d9c6ad] bg-white/70 p-9 text-center">
-        <h1 className="serif text-6xl text-rose">₹499</h1>
-        <p className="mt-2 text-sm text-[#8b776c]">
-          One‑time invitation publishing fee (configurable via admin later)
-        </p>
-        <ul className="mt-7 space-y-3 text-left text-sm">
-          {[
-            'Create & preview before publishing',
-            'Personalised wedding page',
-            'Shareable custom link',
-            'Edit after publishing',
-            'Guest‑friendly mobile experience',
-          ].map((item) => (
-            <li key={item} className="flex items-center gap-2">
-              <svg className="h-4 w-4 text-rose" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                <path d="M20 6L9 17l-5-5" />
-              </svg>
-              {item}
-            </li>
-          ))}
-        </ul>
-        <a href="/create" className="mt-8 inline-block rounded-full bg-primary px-6 py-4 text-white hover:bg-rose">
-          Start creating
-        </a>
-      </section>
-    </Layout>
-  );
+  return <Layout title="Pricing – GetShaadiLink"><main className="shaadi-page section-space"><section className="content-width" style={{maxWidth:760,textAlign:'center'}}><span className="section-kicker">SIMPLE, ONE-TIME PRICING</span><h1 className="section-heading">One beautiful invitation. <span className="gold-text">Everything included.</span></h1><p className="section-copy">Create and preview your invitation for free. Publish when you&apos;re ready to share it with everyone you love.</p><article className="builder-panel" style={{maxWidth:470,margin:'42px auto 0',padding:34,textAlign:'left'}}><div className="section-kicker">THE WEDDING INVITATION</div><div style={{display:'flex',alignItems:'baseline',gap:12,marginTop:14}}><strong style={{fontSize:52,color:'#191329'}}>₹499</strong><del style={{color:'#948b97'}}>₹999</del><span className="save-tag">50% OFF</span></div><p style={{color:'#77717e',fontSize:12}}>One-time publishing fee · no monthly subscription</p><ul style={{padding:0,listStyle:'none',color:'#383342',fontSize:13,lineHeight:2.3}}>{['A beautiful, shareable wedding page','Your functions, dates and venue directions','Photo gallery, music and your love story','A custom invitation link for your guests','Easy edits from your account'].map(x=><li key={x}>✓ &nbsp;{x}</li>)}</ul><Link className="button-gold" style={{width:'100%'}} href="/register">Create your free card →</Link></article></section></main></Layout>;
 }

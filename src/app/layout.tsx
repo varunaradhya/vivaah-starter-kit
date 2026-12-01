@@ -2,21 +2,14 @@ import type { Metadata } from 'next';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'Vivaah — Wedding invitations, beautifully yours',
-  description: 'Create a beautiful, interactive digital wedding invitation for your special day.',
+  title: 'GetShaadiLink — Digital Wedding Invitations',
+  description: 'Create a beautiful digital wedding card in minutes. Share your wedding story, celebrations and invitation with one simple link.',
+  robots: process.env.VERCEL_ENV === 'preview' ? { index: false, follow: false } : { index: true, follow: true },
 };
-
-import Head from 'next/head';
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className="font-sans">
-      <Head>
-        <link
-          href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap"
-          rel="stylesheet"
-        />
-      </Head>
+    <html lang="en">
       <body>{children}</body>
     </html>
   );

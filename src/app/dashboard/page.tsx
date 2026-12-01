@@ -1,131 +1,154 @@
 import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';
 import Link from 'next/link';
-import { ArrowUpRight, Eye, FilePlus2, MoreHorizontal, Sparkles } from 'lucide-react';
+import { ArrowUpRight, CalendarDays, CheckCircle2, Clock3, Eye, FilePlus2, Flower2, MapPin, Music2, Sparkles } from 'lucide-react';
 import { supabase } from '@/lib/supabase';
 import { supabaseAdmin } from '@/lib/supabaseAdmin';
+import DashboardCardActions from '@/components/DashboardCardActions';
+import GuestbookModeration from '@/components/GuestbookModeration';
+import DashboardSignOut from '@/components/DashboardSignOut';
+import Layout from '@/components/Layout';
 
-export const revalidate = 0; // Disable static caching
+export const revalidate = 0;
 
-async function getDrafts() {
+type InvitationRow = {
+  id: string;
+  bride_name: string | null;
+  groom_name: string | null;
+  event_date: string | null;
+  location: string | null;
+  status: string | null;
+  template: string | null;
+  slug: string | null;
+  cover_photo_url: string | null;
+  music_url: string | null;
+  created_at: string | null;
+};
+
+async function getDashboardData() {
   const cookieStore = await cookies();
   const accessToken = cookieStore.get('sb-access-token')?.value;
   if (!accessToken) redirect('/login');
   const { data: auth, error: authError } = await supabase.auth.getUser(accessToken);
   if (authError || !auth.user) redirect('/login');
-  const { data, error } = await supabaseAdmin.from('invitations').select('*').eq('user_id', auth.user.id).order('created_at', { ascending: false });
-  if (error) throw new Error(`Could not load invitations: ${error.message}`);
-  return data.map((inv) => ({
-    names: `${inv.bride_name} & ${inv.groom_name}`,
-    date: inv.event_date ?? 'Date to be announced',
-    status: inv.status === 'paid' ? 'Paid' : inv.status === 'published' ? 'Published' : 'Draft',
-    theme: inv.template ?? 'Vivaah',
-    slug: inv.slug,
-  }));
+
+  const { data, error } = await supabaseAdmin
+    .from('invitations')
+    .select('id,bride_name,groom_name,event_date,location,status,template,slug,cover_photo_url,music_url,created_at')
+    .eq('user_id', auth.user.id)
+    .order('created_at', { ascending: false });
+
+  return {
+    email: auth.user.email ?? '',
+    invitations: (error ? [] : (data as InvitationRow[] | null) ?? []),
+    hasError: Boolean(error),
+  };
 }
 
+function readableDate(value: string | null) {
+  if (!value) return 'Date to be announced';
+  const date = new Date(`${value.slice(0, 10)}T12:00:00`);
+  return Number.isNaN(date.getTime()) ? value : new Intl.DateTimeFormat('en-IN', { day: 'numeric', month: 'long', year: 'numeric' }).format(date);
+}
 
-import Layout from '@/components/Layout';
+function themeLabel(value: string | null) {
+  if (!value) return 'Royal invitation';
+  return value.replace(/[-_]/g, ' ').replace(/\b\w/g, (letter) => letter.toUpperCase());
+}
 
 export default async function DashboardPage() {
-  const draftList = await getDrafts();
+  const { invitations, email, hasError } = await getDashboardData();
+  const drafts = invitations.filter((invitation) => invitation.status === 'draft').length;
+  const published = invitations.filter((invitation) => invitation.status === 'paid' || invitation.status === 'published').length;
+
   return (
-    <Layout title="Dashboard – Vivaah">
-      <main className="min-h-screen bg-[#fbf7f1]">
-        {/* Header */}
-        <header className="border-b border-[#e8ddd1] bg-white/70">
-          <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5">
-            <Link href="/" className="serif text-3xl">
-              vivaah<span className="text-rose">.</span>
-            </Link>
-            <div className="flex items-center gap-4 text-sm">
-              <span className="hidden text-[#8b776c] sm:inline">Welcome to your space</span>
-              <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[#ead8c5] serif">V</div>
+    <Layout title="Dashboard – GetShaadiLink">
+      <main className="dashboard-page min-h-[calc(100vh-74px)]">
+        <div className="dashboard-orb dashboard-orb-one" aria-hidden="true" />
+        <div className="dashboard-orb dashboard-orb-two" aria-hidden="true" />
+        <div className="dashboard-content">
+          <div className="dashboard-topline">
+            <div className="dashboard-account">
+              <span className="dashboard-avatar" aria-hidden="true">{email.slice(0, 1).toUpperCase() || 'V'}</span>
+              <span><small>YOUR PRIVATE STUDIO</small><strong>{email || 'Your account'}</strong></span>
             </div>
+            <DashboardSignOut />
           </div>
-        </header>
 
-        {/* Main content */}
-        <div className="mx-auto max-w-7xl px-6 py-12">
-          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+          <section className="dashboard-welcome">
             <div>
-              <p className="text-xs tracking-[.22em] text-rose">YOUR WEDDING STUDIO</p>
-              <h1 className="serif mt-3 text-4xl">Your celebrations, all in one place.</h1>
-              <p className="mt-3 text-[#75645c]">Create, personalize and share your wedding invitation.</p>
+              <p className="dashboard-kicker"><Sparkles size={14} /> WELCOME TO YOUR WEDDING STUDIO</p>
+              <h1>Your celebrations,<br /><em>beautifully in hand.</em></h1>
+              <p className="dashboard-intro">Keep every detail together, preview your invitation, and return to your story whenever you need.</p>
             </div>
-            <Link href="/create" className="rounded-full bg-[#30231f] px-6 py-3 text-sm text-white hover:bg-rose">
-              <FilePlus2 className="mr-2 inline" size={16} /> Create invitation
-            </Link>
-          </div>
+            <Link href="/create" className="dashboard-create"><FilePlus2 size={17} /> Create invitation <ArrowUpRight size={16} /></Link>
+          </section>
 
-          {/* Drafts / Invitations grid */}
-          <div className="mt-10 grid gap-4 sm:grid-cols-3">
-            {draftList.map((d, i) => (
-              <article key={d.slug} className="overflow-hidden rounded-3xl border border-[#e5d8cb] bg-white/75">
-                <div className={`flex h-40 items-center justify-center ${i === 0 ? 'bg-gradient-to-br from-[#ead8bd] to-[#b88d65]' : 'bg-gradient-to-br from-[#e8d8d2] to-[#b98783]'}`}>
-                  <div className="text-center text-[#4b352c]">
-                    <p className="text-xs tracking-[.25em]">TOGETHER WITH OUR FAMILIES</p>
-                    <p className="serif mt-3 text-3xl">{d.names}</p>
-                    <p className="mt-2 text-[10px] tracking-[.2em]">{d.date}</p>
-                  </div>
-                </div>
-                <div className="p-6">
-                  <div className="flex items-start justify-between">
-                    <div>
-                      <h3 className="serif text-2xl">{d.names}</h3>
-                      <p className="mt-1 text-sm text-[#8b776c]">{d.date} · {d.theme}</p>
-                    </div>
-                    <span className={`rounded-full px-3 py-1 text-xs ${d.status === 'Published' ? 'bg-[#e7f0e6] text-[#476b49]' : 'bg-[#f4eadb] text-[#8b6848]'}`}>
-                      {d.status}
-                    </span>
-                  </div>
-                  <div className="mt-6 flex flex-wrap gap-3">
-                    <Link href="/create" className="rounded-full bg-[#30231f] px-4 py-2.5 text-xs text-white">
-                      Edit invitation
-                    </Link>
-                    <Link href={`/invitation/${d.slug}`} className="rounded-full border border-[#d9c6ad] px-4 py-2.5 text-xs">
-                      Preview <Eye className="ml-1 inline" size={13} />
-                    </Link>
-                    <button className="rounded-full border border-[#d9c6ad] px-3 py-2.5 text-xs" aria-label="More invitation actions">
-                      <MoreHorizontal size={15} />
-                    </button>
-                  </div>
-                </div>
-              </article>
-            ))}
-            {draftList.length === 0 && <p className="text-sm text-[#75645c]">You have no invitations yet. Create your first draft to get started.</p>}
-          </div>
+          <section className="dashboard-stats" aria-label="Invitation overview">
+            <div><span className="dashboard-stat-icon"><Flower2 size={17} /></span><span><small>ALL INVITATIONS</small><strong>{invitations.length}</strong></span></div>
+            <div><span className="dashboard-stat-icon"><Clock3 size={17} /></span><span><small>IN PROGRESS</small><strong>{drafts}</strong></span></div>
+            <div><span className="dashboard-stat-icon"><CheckCircle2 size={17} /></span><span><small>LIVE CARDS</small><strong>{published}</strong></span></div>
+          </section>
 
-          {/* AI assistance placeholder */}
-          <div className="mt-10 rounded-3xl bg-[#f1e7dc] p-7 md:flex md:items-center md:justify-between">
-            <div>
-              <div className="flex items-center gap-2 text-rose">
-                <Sparkles size={17} />
-                <span className="text-xs tracking-[.2em]">A LITTLE HELP FROM AI</span>
+          <section className="dashboard-invitations">
+            <div className="dashboard-section-heading">
+              <div><p className="dashboard-kicker">YOUR COLLECTION</p><h2>Wedding invitations <span>({invitations.length})</span></h2></div>
+              <p>Saved with care, ready when you are.</p>
+            </div>
+
+            {hasError && <p role="alert" className="dashboard-error">We could not load your invitations. Please refresh the page or check your account setup.</p>}
+
+            {invitations.length > 0 ? (
+              <div className="dashboard-card-grid">
+                {invitations.map((invitation, index) => {
+                  const names = `${invitation.bride_name || 'Bride'} & ${invitation.groom_name || 'Groom'}`;
+                  const date = readableDate(invitation.event_date);
+                  const live = invitation.status === 'paid' || invitation.status === 'published';
+                  const cover = invitation.cover_photo_url;
+                  const coverBackground = cover
+                    ? `linear-gradient(180deg,rgba(11,7,20,.04) 10%,rgba(11,7,20,.82) 100%),url("${cover.replaceAll('"', '%22')}")`
+                    : 'radial-gradient(ellipse at 50% 0%,rgba(244,190,90,.42),transparent 42%),radial-gradient(ellipse at 12% 88%,rgba(116,42,44,.5),transparent 52%),linear-gradient(145deg,#58372f,#231b2b 58%,#111020)';
+                  return (
+                    <article className="dashboard-card" key={invitation.id}>
+                      <div className={`dashboard-card-cover dashboard-cover-${index % 3}`} style={{ backgroundImage: coverBackground }}>
+                        <span className={`dashboard-status ${live ? 'is-live' : 'is-draft'}`}>{live ? '● LIVE INVITATION' : '● SAVED DRAFT'}</span>
+                        <div className="dashboard-cover-copy">
+                          <span>TOGETHER WITH OUR FAMILIES</span>
+                          <h3>{names}</h3>
+                          <small>{date}</small>
+                        </div>
+                      </div>
+                      <div className="dashboard-card-body">
+                        <div className="dashboard-card-title">
+                          <div><h3>{names}</h3><p>{themeLabel(invitation.template)}</p></div>
+                          <span className="dashboard-status-text">{live ? 'Published' : 'Draft'}</span>
+                        </div>
+                        <div className="dashboard-details">
+                          <span><CalendarDays size={14} />{date}</span>
+                          {invitation.location && <span><MapPin size={14} />{invitation.location}</span>}
+                          {invitation.music_url && <span><Music2 size={14} />Music added</span>}
+                        </div>
+                        <DashboardCardActions invitationId={invitation.id} slug={invitation.slug} live={live} />
+                        <GuestbookModeration invitationId={invitation.id} live={live} />
+                      </div>
+                    </article>
+                  );
+                })}
               </div>
-              <h3 className="serif mt-3 text-2xl">Let your story find the words.</h3>
-              <p className="mt-2 max-w-xl text-sm leading-6 text-[#75645c]">
-                Our upcoming story assistant will help polish your love story while keeping your memories and details yours.
-              </p>
-            </div>
-            <Link href="/create" className="mt-5 inline-flex items-center rounded-full border border-[#b58a52] px-5 py-3 text-sm md:mt-0">
-              Start a draft <ArrowUpRight className="ml-2" size={15} />
-            </Link>
-          </div>
+            ) : !hasError ? (
+              <div className="dashboard-empty">
+                <span className="dashboard-empty-flower" aria-hidden="true">✿</span>
+                <p className="dashboard-kicker">A NEW CHAPTER BEGINS</p>
+                <h3>Your first invitation is waiting to bloom.</h3>
+                <p>Start with the couple’s details. You can shape the design, add your story, and preview it before saving.</p>
+                <Link href="/create" className="dashboard-create"><FilePlus2 size={17} /> Create your first invitation <ArrowUpRight size={16} /></Link>
+              </div>
+            ) : null}
+          </section>
 
+          <div className="dashboard-note"><Eye size={16} /><p>Preview your full invitation before sharing it. Draft links remain private to your account.</p></div>
         </div>
       </main>
     </Layout>
-  );
-}
-
-// Simple stat component – may be used in future enhancements
-function Stat({ label, value, hint }: { label: string; value: string; hint: string }) {
-  return (
-    <div className="rounded-2xl border border-[#e5d8cb] bg-white/70 p-5">
-      <p className="text-sm text-[#8b776c]">{label}</p>
-      <p className="serif mt-2 text-4xl">{value}</p>
-      <p className="mt-1 text-xs text-[#9b8b80]">{hint}</p>
-    </div>
   );
 }
