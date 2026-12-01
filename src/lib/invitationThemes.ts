@@ -1,10 +1,10 @@
 export const INVITATION_THEMES = [
-  { id: 'jaipur', tag: 'ROYAL', title: 'Royal Palace', subtitle: 'Soft pastels and palace architecture, made for royalty.', symbol: '🏵️', image: '/samples/couple1.jpg' },
+  { id: 'jaipur', tag: 'ROYAL', title: 'Jaipur Palace Arch', subtitle: 'A ceremonial palace arch, parchment details, and warm antique gold.', symbol: '🏵️', image: '/samples/couple1.jpg' },
   { id: 'diya', tag: 'MIDNIGHT', title: 'Midnight Diya', subtitle: 'A grand night celebration with deep tones and regal lights.', symbol: '🪔', image: '/samples/couple2.jpg' },
-  { id: 'lotus', tag: 'TEMPLE', title: 'Temple Lotus', subtitle: 'Minimal, refined, and quietly luxurious temple gates.', symbol: '🪷', image: '/samples/couple_realistic.png' },
+  { id: 'lotus', tag: 'TEMPLE', title: 'Lotus Mandala', subtitle: 'Blush lotus petals, sacred-water details, and a soft rose palette.', symbol: '🪷', image: '/samples/couple_realistic.png' },
   { id: 'elephant', tag: 'ROYAL', title: 'Royal Elephant', subtitle: 'Carved sandstone windows, lush marigolds, and peacocks.', symbol: '🦚', image: '/samples/couple_realistic.png' },
-  { id: 'thread', tag: 'SACRED', title: 'Sacred Knot', subtitle: 'Classic red and yellow cotton tassels with swinging bells.', symbol: '🔔', image: '/samples/flowers.jpg' },
-  { id: 'garland', tag: 'MARIGOLD', title: 'Marigold Garland', subtitle: 'Lush orange-yellow flowers, mango leaves, and paper diyas.', symbol: '🌸', image: '/samples/flowers.jpg' },
+  { id: 'thread', tag: 'SACRED', title: 'Mangal Sutra Thread', subtitle: 'A sacred thread, auspicious knot, and vermilion-gold details.', symbol: '🔔', image: '/samples/flowers.jpg' },
+  { id: 'garland', tag: 'MARIGOLD', title: 'Floral Garland', subtitle: 'A marigold varmala, leafy strands, and a festive floral palette.', symbol: '🌸', image: '/samples/flowers.jpg' },
 ] as const;
 
 export type InvitationThemeId = (typeof INVITATION_THEMES)[number]['id'];
