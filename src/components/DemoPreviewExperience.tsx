@@ -417,7 +417,7 @@ export default function DemoPreviewExperience({ initialInvitation, closeHref = '
           </div>
           <div className="demo-cover-bottom">📍 {displayDate} &nbsp; • &nbsp; {sample.city}</div>
         </div>
-        <div className="demo-watermark">▦ GETSHAADILINK.IN</div>
+        <div className="demo-watermark">✦ VIVAAH</div>
       </section>}
       {entered && <div className="demo-invitation">
         <section className="demo-welcome-card demo-reveal">
@@ -465,7 +465,7 @@ export default function DemoPreviewExperience({ initialInvitation, closeHref = '
           <form onSubmit={submitBlessing} className="demo-blessing-form"><label htmlFor="demo-name">{copy.yourName}</label><input id="demo-name" value={blessingName} onChange={(event) => setBlessingName(event.target.value)} required maxLength={80} placeholder={copy.yourName}/><label htmlFor="demo-message">{copy.yourMessage}</label><textarea id="demo-message" rows={4} value={blessingMessage} onChange={(event) => setBlessingMessage(event.target.value)} required maxLength={1200} placeholder={copy.yourMessage}/><label className="demo-honeypot" aria-hidden="true">Leave this field blank<input name="website" tabIndex={-1} autoComplete="off"/></label><small>⚠️ {copy.publicNote}</small>{upiId && <><label htmlFor="demo-shagun">{copy.shagun}</label><div className="demo-shagun"><span>₹</span><input id="demo-shagun" type="number" min="1" step="1" value={shagunAmount} onChange={(event) => setShagunAmount(event.target.value)} placeholder="0"/></div>{upiPayHref && <a className="demo-upi-pay" href={upiPayHref}>{upiPayCopy[language] || upiPayCopy.English}</a>}</>}{blessingError&&<p role="alert" className="demo-error">{blessingError}</p>}<button disabled={submittingBlessing} className="demo-submit-blessing">{submittingBlessing ? 'Submitting…' : copy.submitBlessing}</button>{sent&&<div className="demo-success" role="status">{initialInvitation ? pendingBlessingCopy[language] || pendingBlessingCopy.English : copy.blessingAdded}</div>}</form>
           <h3 className="demo-ledger-title">{copy.ledger} &nbsp;({visibleBlessings.length})</h3><div className="demo-ledger">{visibleBlessings.map((blessing, index) => <article key={`${blessing.name}-${index}`}><b>{blessing.name}</b><p>{blessing.message}</p></article>)}</div>
         </section>
-        <footer className="demo-footer demo-reveal">{bride.toUpperCase()} &amp; {groom.toUpperCase()} &nbsp; {copy.bestWishes}<br/><span>{copy.footer} <Link href="/">GetShaadilink.in</Link></span></footer>
+        <footer className="demo-footer demo-reveal">{bride.toUpperCase()} &amp; {groom.toUpperCase()} &nbsp; {copy.bestWishes}<br/><span>{copy.footer} <Link href="/">Vivaah</Link></span></footer>
       </div>}
 
       <div className="demo-floating-controls"><button aria-label={musicOn ? musicLabels[1] : musicLabels[0]} aria-pressed={musicOn} title={musicOn ? musicLabels[1] : musicLabels[0]} onClick={() => void toggleMusic()}>{musicOn ? '♫' : '♪'}</button><a href={`https://wa.me/?text=${shareText}`} target="_blank" rel="noreferrer">{copy.whatsapp}</a><button onClick={() => void copyInvitation()}>{copied ? copy.linkCopied : copy.copyLink}</button></div>
