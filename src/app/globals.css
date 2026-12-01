@@ -1583,3 +1583,111 @@ body { background:#0c0717; color:#f3efe0; font-family:Inter,Arial,sans-serif; }
     scroll-behavior:auto!important;
   }
 }
+
+
+/* Vivaah theme compositions: each invitation uses a different editorial layout. */
+.demo-page[data-theme="jaipur"] .demo-invitation,
+.demo-page[data-theme="diya"] .demo-invitation,
+.demo-page[data-theme="lotus"] .demo-invitation,
+.demo-page[data-theme="elephant"] .demo-invitation,
+.demo-page[data-theme="thread"] .demo-invitation,
+.demo-page[data-theme="garland"] .demo-invitation {
+  display:flex;
+  flex-direction:column;
+  gap:clamp(24px,4vw,48px);
+}
+.demo-page[data-theme="jaipur"] .demo-invitation { max-width:900px; }
+.demo-page[data-theme="jaipur"] .demo-welcome-card { order:0; border-radius:48% 48% 12px 12px / 18% 18% 12px 12px; padding:clamp(72px,10vw,120px) 32px 56px; border:8px double #b17a43; outline:1px solid #e6c98f; outline-offset:7px; }
+.demo-page[data-theme="jaipur"] .demo-lagna { order:1; text-align:center; border:3px double #b17a43; background:linear-gradient(135deg,#fff9eb,#f0dfc4); }
+.demo-page[data-theme="jaipur"] .demo-couple-card { order:2; border-radius:50% 50% 16px 16px / 20% 20% 16px 16px; }
+.demo-page[data-theme="jaipur"] .demo-event-card { order:3; border:5px double #b17a43; background:#fff8e9; }
+.demo-page[data-theme="jaipur"] .demo-story-card { order:4; text-align:center; font-family:Georgia,serif; font-size:1.18em; }
+.demo-page[data-theme="jaipur"] .demo-sacred-card { order:5; }
+.demo-page[data-theme="jaipur"] .demo-gallery-card { order:6; }
+.demo-page[data-theme="jaipur"] .demo-venue-card { order:7; }
+.demo-page[data-theme="jaipur"] .demo-blessings-card { order:8; }
+
+.demo-page[data-theme="diya"] .demo-invitation { max-width:760px; gap:30px; }
+.demo-page[data-theme="diya"] .demo-welcome-card { order:0; min-height:72vh; display:flex; flex-direction:column; justify-content:center; border:1px solid #b98b49; background:radial-gradient(ellipse at 50% 0%,#49304d,#171020 68%); }
+.demo-page[data-theme="diya"] .demo-story-card { order:1; text-align:center; border-left:3px solid #d4a755; border-right:3px solid #d4a755; }
+.demo-page[data-theme="diya"] .demo-lagna { order:2; }
+.demo-page[data-theme="diya"] .demo-couple-card { order:3; }
+.demo-page[data-theme="diya"] .demo-sacred-card { order:4; }
+.demo-page[data-theme="diya"] .demo-event-card { order:5; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; }
+.demo-page[data-theme="diya"] .demo-event-card>.demo-section-eyebrow { grid-column:1/-1; }
+.demo-page[data-theme="diya"] .demo-event { border:1px solid rgba(231,185,94,.28); border-radius:14px; padding:18px; }
+.demo-page[data-theme="diya"] .demo-gallery-card { order:6; }
+.demo-page[data-theme="diya"] .demo-venue-card { order:7; text-align:center; }
+.demo-page[data-theme="diya"] .demo-blessings-card { order:8; }
+
+.demo-page[data-theme="lotus"] .demo-invitation { max-width:820px; }
+.demo-page[data-theme="lotus"] .demo-welcome-card { order:0; border-radius:50%; aspect-ratio:1.25; justify-content:center; margin-inline:auto; width:min(100%,680px); border:1px solid #c98d9d; outline:12px double rgba(201,141,157,.2); outline-offset:8px; }
+.demo-page[data-theme="lotus"] .demo-story-card { order:1; text-align:center; border-radius:48% 48% 18px 18px / 28% 28% 18px 18px; }
+.demo-page[data-theme="lotus"] .demo-couple-card { order:2; }
+.demo-page[data-theme="lotus"] .demo-lagna { order:3; text-align:center; }
+.demo-page[data-theme="lotus"] .demo-sacred-card { order:4; }
+.demo-page[data-theme="lotus"] .demo-gallery-card { order:5; }
+.demo-page[data-theme="lotus"] .demo-event-card { order:6; border-radius:48% 48% 18px 18px / 14% 14% 18px 18px; }
+.demo-page[data-theme="lotus"] .demo-event { padding:22px 12px; border-bottom:1px solid rgba(163,93,112,.2); }
+.demo-page[data-theme="lotus"] .demo-venue-card { order:7; text-align:center; }
+.demo-page[data-theme="lotus"] .demo-blessings-card { order:8; }
+
+.demo-page[data-theme="elephant"] .demo-invitation { max-width:1040px; }
+.demo-page[data-theme="elephant"] .demo-welcome-card { order:0; min-height:58vh; border-radius:8px; border:10px ridge #b68b50; background:linear-gradient(135deg,#f6e8cc,#e6d0a8); }
+.demo-page[data-theme="elephant"] .demo-lagna { order:1; }
+.demo-page[data-theme="elephant"] .demo-event-card { order:2; border-left:8px solid #9b7047; padding-left:34px; }
+.demo-page[data-theme="elephant"] .demo-event { position:relative; padding:22px 24px; border:1px solid rgba(139,103,68,.22); background:linear-gradient(90deg,#f2e4ca,#fff9ee); }
+.demo-page[data-theme="elephant"] .demo-story-card { order:3; text-align:left; }
+.demo-page[data-theme="elephant"] .demo-couple-card { order:4; }
+.demo-page[data-theme="elephant"] .demo-gallery-card { order:5; }
+.demo-page[data-theme="elephant"] .demo-sacred-card { order:6; }
+.demo-page[data-theme="elephant"] .demo-venue-card { order:7; }
+.demo-page[data-theme="elephant"] .demo-blessings-card { order:8; }
+
+.demo-page[data-theme="thread"] .demo-invitation { max-width:820px; }
+.demo-page[data-theme="thread"] .demo-welcome-card { order:0; border-top:12px double #a93735; border-bottom:12px double #a93735; border-radius:0; }
+.demo-page[data-theme="thread"] .demo-lagna { order:1; border:2px solid #a93735; border-radius:4px; }
+.demo-page[data-theme="thread"] .demo-story-card { order:2; text-align:center; border-top:1px solid #b98c59; border-bottom:1px solid #b98c59; }
+.demo-page[data-theme="thread"] .demo-event-card { order:3; border-left:3px solid #a93735; border-radius:0 18px 18px 0; }
+.demo-page[data-theme="thread"] .demo-event { position:relative; padding-left:28px; }
+.demo-page[data-theme="thread"] .demo-event::before { position:absolute; left:-36px; top:24px; width:14px; height:14px; border:3px solid #a93735; border-radius:50%; background:#f7e8dd; content:""; }
+.demo-page[data-theme="thread"] .demo-couple-card { order:4; }
+.demo-page[data-theme="thread"] .demo-sacred-card { order:5; }
+.demo-page[data-theme="thread"] .demo-gallery-card { order:6; }
+.demo-page[data-theme="thread"] .demo-venue-card { order:7; }
+.demo-page[data-theme="thread"] .demo-blessings-card { order:8; }
+
+.demo-page[data-theme="garland"] .demo-invitation { max-width:1040px; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:start; }
+.demo-page[data-theme="garland"] .demo-welcome-card,
+.demo-page[data-theme="garland"] .demo-lagna,
+.demo-page[data-theme="garland"] .demo-event-card,
+.demo-page[data-theme="garland"] .demo-story-card,
+.demo-page[data-theme="garland"] .demo-couple-card,
+.demo-page[data-theme="garland"] .demo-sacred-card,
+.demo-page[data-theme="garland"] .demo-gallery-card,
+.demo-page[data-theme="garland"] .demo-venue-card,
+.demo-page[data-theme="garland"] .demo-blessings-card { width:100%; min-width:0; }
+.demo-page[data-theme="garland"] .demo-welcome-card { order:0; grid-column:1/-1; border-radius:44% 44% 18px 18px / 22% 22% 18px 18px; }
+.demo-page[data-theme="garland"] .demo-lagna { order:1; grid-column:1/-1; }
+.demo-page[data-theme="garland"] .demo-story-card { order:2; grid-column:1; min-height:100%; }
+.demo-page[data-theme="garland"] .demo-event-card { order:3; grid-column:2; }
+.demo-page[data-theme="garland"] .demo-couple-card { order:4; grid-column:1/-1; }
+.demo-page[data-theme="garland"] .demo-gallery-card { order:5; grid-column:1; }
+.demo-page[data-theme="garland"] .demo-sacred-card { order:6; grid-column:2; }
+.demo-page[data-theme="garland"] .demo-venue-card { order:7; grid-column:1; }
+.demo-page[data-theme="garland"] .demo-blessings-card { order:8; grid-column:2; }
+.demo-page[data-theme="garland"] .demo-event { border:1px solid rgba(87,115,72,.22); border-radius:18px; padding:16px; background:#f6f9ed; }
+
+@media (max-width:680px) {
+  .demo-page[data-theme="diya"] .demo-event-card,
+  .demo-page[data-theme="garland"] .demo-invitation { display:flex; flex-direction:column; }
+  .demo-page[data-theme="garland"] .demo-welcome-card,
+  .demo-page[data-theme="garland"] .demo-lagna,
+  .demo-page[data-theme="garland"] .demo-story-card,
+  .demo-page[data-theme="garland"] .demo-event-card,
+  .demo-page[data-theme="garland"] .demo-couple-card,
+  .demo-page[data-theme="garland"] .demo-sacred-card,
+  .demo-page[data-theme="garland"] .demo-gallery-card,
+  .demo-page[data-theme="garland"] .demo-venue-card,
+  .demo-page[data-theme="garland"] .demo-blessings-card { grid-column:auto; }
+}
