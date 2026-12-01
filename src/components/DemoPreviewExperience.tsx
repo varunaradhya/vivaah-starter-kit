@@ -69,12 +69,12 @@ type InvitationPreviewData = {
   timeline: unknown; gallery: string[] | null; cover_photo_url: string | null; music_url: string | null; upi_id: string | null;
 };
 const samples: Record<ThemeId, DemoSample> = {
-  jaipur: { id:'jaipur', names: ['Karan', 'Aditi'], date: 'DECEMBER 8, 2026', city: 'UDAIPUR', venue: 'Royal Palace Resort', cover: `${base}/samples/couple1.jpg`, accent:'#8a3a1a', ink:'#fff9ef', glass:'rgba(87,38,25,.23)', wash:'rgba(112,44,31,.1)', paper:'#fff6ee', paperLine:'#efd3c4' },
-  diya: { id:'diya', names: ['Kabir', 'Riya'], date: 'DECEMBER 12, 2026', city: 'MUMBAI', venue: 'Taj Palace', cover: `${base}/samples/couple2.jpg`, accent:'#d49b35', ink:'#fff7e5', glass:'rgba(9,4,21,.38)', wash:'rgba(9,4,21,.58)', paper:'#f7f1ff', paperLine:'#d9cce8' },
-  lotus: { id:'lotus', names: ['Dev', 'Ishika'], date: 'NOVEMBER 18, 2026', city: 'BANGALORE', venue: 'Lalit Mandir', cover: `${base}/samples/couple_realistic.png`, accent:'#8a3a1a', ink:'#653b2c', glass:'rgba(255,250,244,.32)', wash:'rgba(245,238,226,.18)', paper:'#faf8f5', paperLine:'#e8e0d5' },
-  elephant: { id:'elephant', names: ['Aditi', 'Karan'], date: 'DECEMBER 11, 2026', city: 'UDAIPUR', venue: 'Royal Palace Resort', cover: `${base}/samples/couple_realistic.png`, accent:'#986b41', ink:'#68462e', glass:'rgba(255,250,242,.32)', wash:'rgba(84,53,31,.13)', paper:'#faf6f0', paperLine:'#e5d6c4' },
-  thread: { id:'thread', names: ['Vikram', 'Pooja'], date: 'DECEMBER 14, 2026', city: 'HYDERABAD', venue: 'Grand Lawn', cover: `${base}/samples/flowers.jpg`, accent:'#ad2828', ink:'#702622', glass:'rgba(255,247,242,.34)', wash:'rgba(129,25,27,.12)', paper:'#fff5f2', paperLine:'#f0d5cd' },
-  garland: { id:'garland', names: ['Siddharth', 'Neha'], date: 'DECEMBER 20, 2026', city: 'PUNE', venue: 'Hyatt Regency', cover: `${base}/samples/flowers.jpg`, accent:'#df741a', ink:'#634324', glass:'rgba(248,255,244,.32)', wash:'rgba(19,76,43,.2)', paper:'#f4f9ef', paperLine:'#d7e2ce' },
+  jaipur: { id:'jaipur', names: ['Karan', 'Aditi'], date: 'DECEMBER 8, 2026', city: 'UDAIPUR', venue: 'Royal Palace Resort', cover: themeArtwork.jaipur, accent:'#8a3a1a', ink:'#fff9ef', glass:'rgba(87,38,25,.23)', wash:'rgba(112,44,31,.1)', paper:'#fff6ee', paperLine:'#efd3c4' },
+  diya: { id:'diya', names: ['Kabir', 'Riya'], date: 'DECEMBER 12, 2026', city: 'MUMBAI', venue: 'Taj Palace', cover: themeArtwork.diya, accent:'#d49b35', ink:'#fff7e5', glass:'rgba(9,4,21,.38)', wash:'rgba(9,4,21,.58)', paper:'#f7f1ff', paperLine:'#d9cce8' },
+  lotus: { id:'lotus', names: ['Dev', 'Ishika'], date: 'NOVEMBER 18, 2026', city: 'BANGALORE', venue: 'Lalit Mandir', cover: themeArtwork.lotus, accent:'#8a3a1a', ink:'#653b2c', glass:'rgba(255,250,244,.32)', wash:'rgba(245,238,226,.18)', paper:'#faf8f5', paperLine:'#e8e0d5' },
+  elephant: { id:'elephant', names: ['Aditi', 'Karan'], date: 'DECEMBER 11, 2026', city: 'UDAIPUR', venue: 'Royal Palace Resort', cover: themeArtwork.elephant, accent:'#986b41', ink:'#68462e', glass:'rgba(255,250,242,.32)', wash:'rgba(84,53,31,.13)', paper:'#faf6f0', paperLine:'#e5d6c4' },
+  thread: { id:'thread', names: ['Vikram', 'Pooja'], date: 'DECEMBER 14, 2026', city: 'HYDERABAD', venue: 'Grand Lawn', cover: themeArtwork.thread, accent:'#ad2828', ink:'#702622', glass:'rgba(255,247,242,.34)', wash:'rgba(129,25,27,.12)', paper:'#fff5f2', paperLine:'#f0d5cd' },
+  garland: { id:'garland', names: ['Siddharth', 'Neha'], date: 'DECEMBER 20, 2026', city: 'PUNE', venue: 'Hyatt Regency', cover: themeArtwork.garland, accent:'#df741a', ink:'#634324', glass:'rgba(248,255,244,.32)', wash:'rgba(19,76,43,.2)', paper:'#f4f9ef', paperLine:'#d7e2ce' },
 };
 
 export default function DemoPreviewExperience({ initialInvitation, closeHref = '/', publishHref }: { initialInvitation?: InvitationPreviewData; closeHref?: string; publishHref?: string }) {
@@ -253,7 +253,7 @@ export default function DemoPreviewExperience({ initialInvitation, closeHref = '
 
   async function playReferenceMusic() {
     const audio = musicAudio.current;
-    if (!audio) return;
+    if (!audio || !audio.src) return;
     audio.volume = 0.72;
     try {
       await audio.play();
@@ -380,7 +380,7 @@ export default function DemoPreviewExperience({ initialInvitation, closeHref = '
   return (
     <main className={`demo-page ${entered ? 'demo-entered' : ''} ${paperStage ? 'demo-paper-stage' : ''} ${opening ? 'demo-opening' : ''}`} data-theme={sample.id} style={{ '--demo-accent':sample.accent, '--demo-ink':sample.ink, '--demo-glass':sample.glass, '--demo-wash':sample.wash, '--demo-paper':sample.paper, '--demo-paper-line':sample.paperLine, '--demo-scene': `url("${sample.cover}")` } as CSSProperties}>
       <div className="demo-preview-bar"><span>💡 &nbsp; {copy.previewBadge} · {samples[sample.id] ? sample.id.toUpperCase() : 'INVITATION'}</span><div className="demo-preview-actions">{publishHref && <Link href={publishHref} className="demo-publish-link">PUBLISH &amp; PAY · ₹499</Link>}<Link href={initialInvitation ? `/create?edit=${encodeURIComponent(initialInvitation.id)}` : '/register?intent=save'} className="demo-save-link" title={copy.saveInvitation}>{initialInvitation ? 'EDIT INVITATION' : copy.saveInvitation}</Link><Link href={closeHref} className="demo-close">✕ {copy.closePreview}</Link></div></div>
-      <audio ref={musicAudio} src={invitationMusic || themeMusic[sample.id]} preload="none" loop />
+      <audio ref={musicAudio} src={invitationMusic || undefined} preload="none" loop />
       <div className={`demo-petal-rain petals-${sample.id}`} aria-hidden="true">
         {Array.from({ length: 24 }, (_, index) => <i key={index} style={{ '--petal-left': `${(index * 47 + 9) % 100}%`, '--petal-delay': `${-((index * 1.73) % 19)}s`, '--petal-duration': `${13 + ((index * 7) % 12)}s`, '--petal-drift': `${((index * 37) % 150) - 75}px`, '--petal-scale': `${0.62 + ((index * 13) % 60) / 100}` } as CSSProperties} />)}
       </div>
