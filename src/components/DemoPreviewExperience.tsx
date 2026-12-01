@@ -9,7 +9,7 @@ const themeArtwork: Record<ThemeId, string> = {
   jaipur: '/themes/original/mandap.jpg',
   diya: '/themes/original/couple_realistic.jpeg',
   lotus: '/themes/original/flowers.jpg',
-  elephant: '/themes/original/couple1.jpg',
+  elephant: '/themes/original/royal-elephant.svg',
   thread: '/themes/original/couple2.jpg',
   garland: '/themes/original/flowers.jpg',
 };
