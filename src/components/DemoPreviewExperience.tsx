@@ -5,21 +5,15 @@ import { CSSProperties, FormEvent, PointerEvent as ReactPointerEvent, useEffect,
 import InvitationThemeScene from '@/components/InvitationThemeScene';
 import { getThemeExperienceCopy } from '@/lib/invitationThemeExperience';
 
-const base = 'https://getshaadilink.in';
-const themeMusic: Record<ThemeId, string> = {
-  jaipur: '/audio/theme-music/main_shayar_to_nahin.mp3',
-  diya: '/audio/theme-music/janam_janam_ka_saath_hai.mp3',
-  lotus: '/audio/theme-music/gaata_rahe_mera_dil.mp3',
-  elephant: '/audio/theme-music/pal_pal_dil_ke_paas.mp3',
-  thread: '/audio/theme-music/ek_pyar_ka_nagma_hai.mp3',
-  garland: '/audio/theme-music/aaja_sanam_madhur_chandni.mp3',
+const themeArtwork: Record<ThemeId, string> = {
+  jaipur: '/themes/jaipur.svg',
+  diya: '/themes/diya.svg',
+  lotus: '/themes/lotus.svg',
+  elephant: '/themes/elephant.svg',
+  thread: '/themes/thread.svg',
+  garland: '/themes/garland.svg',
 };
-const photos = [
-  `${base}/samples/couple_realistic.png`,
-  `${base}/samples/couple1.jpg`,
-  `${base}/samples/couple2.jpg`,
-  `${base}/samples/mandap.jpg`,
-];
+const photos = Object.values(themeArtwork);
 type PreviewEvent = [string, string, string, string];
 const events: PreviewEvent[] = [
   ['🌿', 'Mehendi Ceremony', 'Dec 11, 2026 · 02:00 PM', 'Henna artistry, botanical scent, and afternoon light.'],
