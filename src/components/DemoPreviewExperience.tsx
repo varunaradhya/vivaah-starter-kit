@@ -6,14 +6,28 @@ import InvitationThemeScene from '@/components/InvitationThemeScene';
 import { getThemeExperienceCopy } from '@/lib/invitationThemeExperience';
 
 const themeArtwork: Record<ThemeId, string> = {
-  jaipur: '/themes/jaipur.svg',
-  diya: '/themes/diya.svg',
-  lotus: '/themes/lotus.svg',
-  elephant: '/themes/elephant.svg',
-  thread: '/themes/thread.svg',
-  garland: '/themes/garland.svg',
+  jaipur: '/themes/original/mandap.jpg',
+  diya: '/themes/original/couple_realistic.jpeg',
+  lotus: '/themes/original/flowers.jpg',
+  elephant: '/themes/original/couple1.jpg',
+  thread: '/themes/original/couple2.jpg',
+  garland: '/themes/original/flowers.jpg',
 };
-const photos = Object.values(themeArtwork);
+const photos = [
+  '/themes/original/couple_realistic.jpeg',
+  '/themes/original/couple1.jpg',
+  '/themes/original/couple2.jpg',
+  '/themes/original/mandap.jpg',
+  '/themes/original/flowers.jpg',
+];
+const themeMusic: Record<ThemeId, string> = {
+  jaipur: '/audio/theme-music/main_shayar_to_nahin.mp3',
+  diya: '/audio/theme-music/janam_janam_ka_saath_hai.mp3',
+  lotus: '/audio/theme-music/aaja_sanam_madhur_chandni.mp3',
+  elephant: '/audio/theme-music/gaata_rahe_mera_dil.mp3',
+  thread: '/audio/theme-music/ek_pyar_ka_nagma_hai.mp3',
+  garland: '/audio/theme-music/pal_pal_dil_ke_paas.mp3',
+};
 type PreviewEvent = [string, string, string, string];
 const events: PreviewEvent[] = [
   ['🌿', 'Mehendi Ceremony', 'Dec 11, 2026 · 02:00 PM', 'Henna artistry, botanical scent, and afternoon light.'],
@@ -374,7 +388,7 @@ export default function DemoPreviewExperience({ initialInvitation, closeHref = '
   return (
     <main className={`demo-page ${entered ? 'demo-entered' : ''} ${paperStage ? 'demo-paper-stage' : ''} ${opening ? 'demo-opening' : ''}`} data-theme={sample.id} style={{ '--demo-accent':sample.accent, '--demo-ink':sample.ink, '--demo-glass':sample.glass, '--demo-wash':sample.wash, '--demo-paper':sample.paper, '--demo-paper-line':sample.paperLine, '--demo-scene': `url("${sample.cover}")` } as CSSProperties}>
       <div className="demo-preview-bar"><span>💡 &nbsp; {copy.previewBadge} · {samples[sample.id] ? sample.id.toUpperCase() : 'INVITATION'}</span><div className="demo-preview-actions">{publishHref && <Link href={publishHref} className="demo-publish-link">PUBLISH &amp; PAY · ₹499</Link>}<Link href={initialInvitation ? `/create?edit=${encodeURIComponent(initialInvitation.id)}` : '/register?intent=save'} className="demo-save-link" title={copy.saveInvitation}>{initialInvitation ? 'EDIT INVITATION' : copy.saveInvitation}</Link><Link href={closeHref} className="demo-close">✕ {copy.closePreview}</Link></div></div>
-      <audio ref={musicAudio} src={invitationMusic || undefined} preload="none" loop />
+      <audio ref={musicAudio} src={invitationMusic || themeMusic[sample.id]} preload="none" loop />
       <div className={`demo-petal-rain petals-${sample.id}`} aria-hidden="true">
         {Array.from({ length: 24 }, (_, index) => <i key={index} style={{ '--petal-left': `${(index * 47 + 9) % 100}%`, '--petal-delay': `${-((index * 1.73) % 19)}s`, '--petal-duration': `${13 + ((index * 7) % 12)}s`, '--petal-drift': `${((index * 37) % 150) - 75}px`, '--petal-scale': `${0.62 + ((index * 13) % 60) / 100}` } as CSSProperties} />)}
       </div>
@@ -462,7 +476,7 @@ export default function DemoPreviewExperience({ initialInvitation, closeHref = '
         <footer className="demo-footer demo-reveal">{bride.toUpperCase()} &amp; {groom.toUpperCase()} &nbsp; {copy.bestWishes}<br/><span>{copy.footer} <Link href="/">Vivaah</Link></span></footer>
       </div>}
 
-      <div className="demo-floating-controls">{invitationMusic && <button aria-label={musicOn ? musicLabels[1] : musicLabels[0]} aria-pressed={musicOn} title={musicOn ? musicLabels[1] : musicLabels[0]} onClick={() => void toggleMusic()}>{musicOn ? '♫' : '♪'}</button>}<a href={`https://wa.me/?text=${shareText}`} target="_blank" rel="noreferrer">{copy.whatsapp}</a><button onClick={() => void copyInvitation()}>{copied ? copy.linkCopied : copy.copyLink}</button></div>
+      <div className="demo-floating-controls"><button aria-label={musicOn ? musicLabels[1] : musicLabels[0]} aria-pressed={musicOn} title={musicOn ? musicLabels[1] : musicLabels[0]} onClick={() => void toggleMusic()}>{musicOn ? '♫' : '♪'}</button><a href={`https://wa.me/?text=${shareText}`} target="_blank" rel="noreferrer">{copy.whatsapp}</a><button onClick={() => void copyInvitation()}>{copied ? copy.linkCopied : copy.copyLink}</button></div>
       <div className="demo-music-bars" aria-hidden="true">{[0,1,2,3,4].map((bar)=><i key={bar} className={musicOn?'playing':''}/>)}</div>
     </main>
   );
