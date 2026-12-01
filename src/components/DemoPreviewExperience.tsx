@@ -6,12 +6,12 @@ import InvitationThemeScene from '@/components/InvitationThemeScene';
 import { getThemeExperienceCopy } from '@/lib/invitationThemeExperience';
 
 const themeArtwork: Record<ThemeId, string> = {
-  jaipur: '/themes/original/mandap.jpg',
-  diya: '/themes/original/couple_realistic.jpeg',
-  lotus: '/themes/original/flowers.jpg',
+  jaipur: '/themes/jaipur.svg',
+  diya: '/themes/diya.svg',
+  lotus: '/themes/lotus.svg',
   elephant: '/themes/original/royal-elephant.svg',
-  thread: '/themes/original/couple2.jpg',
-  garland: '/themes/original/flowers.jpg',
+  thread: '/themes/thread.svg',
+  garland: '/themes/garland.svg',
 };
 const photos = [
   '/themes/original/couple_realistic.jpeg',
