@@ -400,7 +400,7 @@ export default function DemoPreviewExperience({ initialInvitation, closeHref = '
             {sample.id === 'jaipur' && <div className="demo-palace-doors"><span className="demo-palace-door left"/><span className="demo-palace-door right"/></div>}
             {sample.id === 'diya' && <div className="demo-diya-motif"><i/><span>🪔</span></div>}
             {sample.id === 'lotus' && <div className="demo-lotus-motif">{Array.from({length:8},(_,index)=><i key={index}/>)}</div>}
-            {sample.id === 'elephant' && <div className="demo-elephant-motif"><span>🐘</span></div>}
+            {sample.id === 'elephant' && <div className="demo-elephant-motif"><img src="/themes/original/royal-elephant-motif.svg" alt="" /></div>}
             {sample.id === 'thread' && <div className="demo-thread-motif"><i/><i/><span>∞</span></div>}
             {sample.id === 'garland' && <div className="demo-garland-motif"><span/><span/><span/><span/><span/></div>}
           </div>
