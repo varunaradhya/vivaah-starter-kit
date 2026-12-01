@@ -2,7 +2,7 @@ export const INVITATION_THEMES = [
   { id: 'jaipur', tag: 'ROYAL', title: 'Jaipur Palace Arch', subtitle: 'A ceremonial palace arch, parchment details, and warm antique gold.', symbol: '🏵️', image: '/themes/original/mandap.jpg' },
   { id: 'diya', tag: 'MIDNIGHT', title: 'Midnight Diya', subtitle: 'A grand night celebration with deep tones and regal lights.', symbol: '🪔', image: '/themes/original/couple_realistic.jpeg' },
   { id: 'lotus', tag: 'TEMPLE', title: 'Lotus Mandala', subtitle: 'Blush lotus petals, sacred-water details, and a soft rose palette.', symbol: '🪷', image: '/themes/original/flowers.jpg' },
-  { id: 'elephant', tag: 'ROYAL', title: 'Royal Elephant', subtitle: 'Carved sandstone windows, lush marigolds, and peacocks.', symbol: '🦚', image: '/themes/original/couple1.jpg' },
+  { id: 'elephant', tag: 'ROYAL', title: 'Royal Elephant', subtitle: 'A majestic decorated elephant, carved sandstone, and royal marigolds.', symbol: '🐘', image: '/themes/original/royal-elephant.svg' },
   { id: 'thread', tag: 'SACRED', title: 'Mangal Sutra Thread', subtitle: 'A sacred thread, auspicious knot, and vermilion-gold details.', symbol: '🔔', image: '/themes/original/couple2.jpg' },
   { id: 'garland', tag: 'MARIGOLD', title: 'Floral Garland', subtitle: 'A marigold varmala, leafy strands, and a festive floral palette.', symbol: '🌸', image: '/themes/original/flowers.jpg' },
 ] as const;
