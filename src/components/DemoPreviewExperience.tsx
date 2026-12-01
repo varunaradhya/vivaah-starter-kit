@@ -462,7 +462,7 @@ export default function DemoPreviewExperience({ initialInvitation, closeHref = '
         <footer className="demo-footer demo-reveal">{bride.toUpperCase()} &amp; {groom.toUpperCase()} &nbsp; {copy.bestWishes}<br/><span>{copy.footer} <Link href="/">Vivaah</Link></span></footer>
       </div>}
 
-      <div className="demo-floating-controls"><button aria-label={musicOn ? musicLabels[1] : musicLabels[0]} aria-pressed={musicOn} title={musicOn ? musicLabels[1] : musicLabels[0]} onClick={() => void toggleMusic()}>{musicOn ? '♫' : '♪'}</button><a href={`https://wa.me/?text=${shareText}`} target="_blank" rel="noreferrer">{copy.whatsapp}</a><button onClick={() => void copyInvitation()}>{copied ? copy.linkCopied : copy.copyLink}</button></div>
+      <div className="demo-floating-controls">{invitationMusic && <button aria-label={musicOn ? musicLabels[1] : musicLabels[0]} aria-pressed={musicOn} title={musicOn ? musicLabels[1] : musicLabels[0]} onClick={() => void toggleMusic()}>{musicOn ? '♫' : '♪'}</button>}<a href={`https://wa.me/?text=${shareText}`} target="_blank" rel="noreferrer">{copy.whatsapp}</a><button onClick={() => void copyInvitation()}>{copied ? copy.linkCopied : copy.copyLink}</button></div>
       <div className="demo-music-bars" aria-hidden="true">{[0,1,2,3,4].map((bar)=><i key={bar} className={musicOn?'playing':''}/>)}</div>
     </main>
   );
