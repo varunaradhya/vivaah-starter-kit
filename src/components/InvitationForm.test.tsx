@@ -38,12 +38,12 @@ describe('invitation editor', () => {
     expect(screen.getByRole('link', { name: /home/i })).toHaveAttribute('href', '/');
     expect(screen.getAllByRole('link', { name: /preview/i })).toHaveLength(2);
     expect(screen.getAllByRole('button', { name: /publish & pay/i })).toHaveLength(2);
-    for (const theme of ['Royal Palace', 'Midnight Diya', 'Temple Lotus', 'Royal Elephant', 'Sacred Knot', 'Marigold Garland']) {
+    for (const theme of ['Jaipur Palace Arch', 'Midnight Diya', 'Lotus Mandala', 'Royal Elephant', 'Mangal Sutra Thread', 'Floral Garland']) {
       expect(screen.getByRole('radio', { name: new RegExp(theme, 'i') })).toBeInTheDocument();
     }
 
-    fireEvent.click(screen.getByRole('radio', { name: /Temple Lotus/i }));
-    expect(screen.getByRole('radio', { name: /Temple Lotus/i })).toHaveAttribute('aria-checked', 'true');
-    expect(screen.getByText('LIVE PREVIEW · Temple Lotus')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('radio', { name: /Lotus Mandala/i }));
+    expect(screen.getByRole('radio', { name: /Lotus Mandala/i })).toHaveAttribute('aria-checked', 'true');
+    expect(screen.getByText('LIVE PREVIEW · Lotus Mandala')).toBeInTheDocument();
   });
 });

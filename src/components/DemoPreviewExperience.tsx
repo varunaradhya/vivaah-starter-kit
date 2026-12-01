@@ -5,21 +5,29 @@ import { CSSProperties, FormEvent, PointerEvent as ReactPointerEvent, useEffect,
 import InvitationThemeScene from '@/components/InvitationThemeScene';
 import { getThemeExperienceCopy } from '@/lib/invitationThemeExperience';
 
-const base = 'https://getshaadilink.in';
+const themeArtwork: Record<ThemeId, string> = {
+  jaipur: '/themes/original/mandap.jpg',
+  diya: '/themes/original/couple_realistic.jpeg',
+  lotus: '/themes/original/flowers.jpg',
+  elephant: '/themes/original/couple1.jpg',
+  thread: '/themes/original/couple2.jpg',
+  garland: '/themes/original/flowers.jpg',
+};
+const photos = [
+  '/themes/original/couple_realistic.jpeg',
+  '/themes/original/couple1.jpg',
+  '/themes/original/couple2.jpg',
+  '/themes/original/mandap.jpg',
+  '/themes/original/flowers.jpg',
+];
 const themeMusic: Record<ThemeId, string> = {
   jaipur: '/audio/theme-music/main_shayar_to_nahin.mp3',
   diya: '/audio/theme-music/janam_janam_ka_saath_hai.mp3',
-  lotus: '/audio/theme-music/gaata_rahe_mera_dil.mp3',
-  elephant: '/audio/theme-music/pal_pal_dil_ke_paas.mp3',
+  lotus: '/audio/theme-music/aaja_sanam_madhur_chandni.mp3',
+  elephant: '/audio/theme-music/gaata_rahe_mera_dil.mp3',
   thread: '/audio/theme-music/ek_pyar_ka_nagma_hai.mp3',
-  garland: '/audio/theme-music/aaja_sanam_madhur_chandni.mp3',
+  garland: '/audio/theme-music/pal_pal_dil_ke_paas.mp3',
 };
-const photos = [
-  `${base}/samples/couple_realistic.png`,
-  `${base}/samples/couple1.jpg`,
-  `${base}/samples/couple2.jpg`,
-  `${base}/samples/mandap.jpg`,
-];
 type PreviewEvent = [string, string, string, string];
 const events: PreviewEvent[] = [
   ['🌿', 'Mehendi Ceremony', 'Dec 11, 2026 · 02:00 PM', 'Henna artistry, botanical scent, and afternoon light.'],
@@ -69,12 +77,12 @@ type InvitationPreviewData = {
   timeline: unknown; gallery: string[] | null; cover_photo_url: string | null; music_url: string | null; upi_id: string | null;
 };
 const samples: Record<ThemeId, DemoSample> = {
-  jaipur: { id:'jaipur', names: ['Karan', 'Aditi'], date: 'DECEMBER 8, 2026', city: 'UDAIPUR', venue: 'Royal Palace Resort', cover: `${base}/samples/couple1.jpg`, accent:'#8a3a1a', ink:'#fff9ef', glass:'rgba(87,38,25,.23)', wash:'rgba(112,44,31,.1)', paper:'#fff6ee', paperLine:'#efd3c4' },
-  diya: { id:'diya', names: ['Kabir', 'Riya'], date: 'DECEMBER 12, 2026', city: 'MUMBAI', venue: 'Taj Palace', cover: `${base}/samples/couple2.jpg`, accent:'#d49b35', ink:'#fff7e5', glass:'rgba(9,4,21,.38)', wash:'rgba(9,4,21,.58)', paper:'#f7f1ff', paperLine:'#d9cce8' },
-  lotus: { id:'lotus', names: ['Dev', 'Ishika'], date: 'NOVEMBER 18, 2026', city: 'BANGALORE', venue: 'Lalit Mandir', cover: `${base}/samples/couple_realistic.png`, accent:'#8a3a1a', ink:'#653b2c', glass:'rgba(255,250,244,.32)', wash:'rgba(245,238,226,.18)', paper:'#faf8f5', paperLine:'#e8e0d5' },
-  elephant: { id:'elephant', names: ['Aditi', 'Karan'], date: 'DECEMBER 11, 2026', city: 'UDAIPUR', venue: 'Royal Palace Resort', cover: `${base}/samples/couple_realistic.png`, accent:'#986b41', ink:'#68462e', glass:'rgba(255,250,242,.32)', wash:'rgba(84,53,31,.13)', paper:'#faf6f0', paperLine:'#e5d6c4' },
-  thread: { id:'thread', names: ['Vikram', 'Pooja'], date: 'DECEMBER 14, 2026', city: 'HYDERABAD', venue: 'Grand Lawn', cover: `${base}/samples/flowers.jpg`, accent:'#ad2828', ink:'#702622', glass:'rgba(255,247,242,.34)', wash:'rgba(129,25,27,.12)', paper:'#fff5f2', paperLine:'#f0d5cd' },
-  garland: { id:'garland', names: ['Siddharth', 'Neha'], date: 'DECEMBER 20, 2026', city: 'PUNE', venue: 'Hyatt Regency', cover: `${base}/samples/flowers.jpg`, accent:'#df741a', ink:'#634324', glass:'rgba(248,255,244,.32)', wash:'rgba(19,76,43,.2)', paper:'#f4f9ef', paperLine:'#d7e2ce' },
+  jaipur: { id:'jaipur', names: ['Karan', 'Aditi'], date: 'DECEMBER 8, 2026', city: 'UDAIPUR', venue: 'Royal Palace Resort', cover: themeArtwork.jaipur, accent:'#8a3a1a', ink:'#fff9ef', glass:'rgba(87,38,25,.23)', wash:'rgba(112,44,31,.1)', paper:'#fff6ee', paperLine:'#efd3c4' },
+  diya: { id:'diya', names: ['Kabir', 'Riya'], date: 'DECEMBER 12, 2026', city: 'MUMBAI', venue: 'Taj Palace', cover: themeArtwork.diya, accent:'#d49b35', ink:'#fff7e5', glass:'rgba(9,4,21,.38)', wash:'rgba(9,4,21,.58)', paper:'#f7f1ff', paperLine:'#d9cce8' },
+  lotus: { id:'lotus', names: ['Dev', 'Ishika'], date: 'NOVEMBER 18, 2026', city: 'BANGALORE', venue: 'Lalit Mandir', cover: themeArtwork.lotus, accent:'#8a3a1a', ink:'#653b2c', glass:'rgba(255,250,244,.32)', wash:'rgba(245,238,226,.18)', paper:'#faf8f5', paperLine:'#e8e0d5' },
+  elephant: { id:'elephant', names: ['Aditi', 'Karan'], date: 'DECEMBER 11, 2026', city: 'UDAIPUR', venue: 'Royal Palace Resort', cover: themeArtwork.elephant, accent:'#986b41', ink:'#68462e', glass:'rgba(255,250,242,.32)', wash:'rgba(84,53,31,.13)', paper:'#faf6f0', paperLine:'#e5d6c4' },
+  thread: { id:'thread', names: ['Vikram', 'Pooja'], date: 'DECEMBER 14, 2026', city: 'HYDERABAD', venue: 'Grand Lawn', cover: themeArtwork.thread, accent:'#ad2828', ink:'#702622', glass:'rgba(255,247,242,.34)', wash:'rgba(129,25,27,.12)', paper:'#fff5f2', paperLine:'#f0d5cd' },
+  garland: { id:'garland', names: ['Siddharth', 'Neha'], date: 'DECEMBER 20, 2026', city: 'PUNE', venue: 'Hyatt Regency', cover: themeArtwork.garland, accent:'#df741a', ink:'#634324', glass:'rgba(248,255,244,.32)', wash:'rgba(19,76,43,.2)', paper:'#f4f9ef', paperLine:'#d7e2ce' },
 };
 
 export default function DemoPreviewExperience({ initialInvitation, closeHref = '/', publishHref }: { initialInvitation?: InvitationPreviewData; closeHref?: string; publishHref?: string }) {
@@ -253,7 +261,7 @@ export default function DemoPreviewExperience({ initialInvitation, closeHref = '
 
   async function playReferenceMusic() {
     const audio = musicAudio.current;
-    if (!audio) return;
+    if (!audio || !audio.src) return;
     audio.volume = 0.72;
     try {
       await audio.play();
@@ -417,7 +425,7 @@ export default function DemoPreviewExperience({ initialInvitation, closeHref = '
           </div>
           <div className="demo-cover-bottom">📍 {displayDate} &nbsp; • &nbsp; {sample.city}</div>
         </div>
-        <div className="demo-watermark">▦ GETSHAADILINK.IN</div>
+        <div className="demo-watermark">✦ VIVAAH</div>
       </section>}
       {entered && <div className="demo-invitation">
         <section className="demo-welcome-card demo-reveal">
@@ -465,7 +473,7 @@ export default function DemoPreviewExperience({ initialInvitation, closeHref = '
           <form onSubmit={submitBlessing} className="demo-blessing-form"><label htmlFor="demo-name">{copy.yourName}</label><input id="demo-name" value={blessingName} onChange={(event) => setBlessingName(event.target.value)} required maxLength={80} placeholder={copy.yourName}/><label htmlFor="demo-message">{copy.yourMessage}</label><textarea id="demo-message" rows={4} value={blessingMessage} onChange={(event) => setBlessingMessage(event.target.value)} required maxLength={1200} placeholder={copy.yourMessage}/><label className="demo-honeypot" aria-hidden="true">Leave this field blank<input name="website" tabIndex={-1} autoComplete="off"/></label><small>⚠️ {copy.publicNote}</small>{upiId && <><label htmlFor="demo-shagun">{copy.shagun}</label><div className="demo-shagun"><span>₹</span><input id="demo-shagun" type="number" min="1" step="1" value={shagunAmount} onChange={(event) => setShagunAmount(event.target.value)} placeholder="0"/></div>{upiPayHref && <a className="demo-upi-pay" href={upiPayHref}>{upiPayCopy[language] || upiPayCopy.English}</a>}</>}{blessingError&&<p role="alert" className="demo-error">{blessingError}</p>}<button disabled={submittingBlessing} className="demo-submit-blessing">{submittingBlessing ? 'Submitting…' : copy.submitBlessing}</button>{sent&&<div className="demo-success" role="status">{initialInvitation ? pendingBlessingCopy[language] || pendingBlessingCopy.English : copy.blessingAdded}</div>}</form>
           <h3 className="demo-ledger-title">{copy.ledger} &nbsp;({visibleBlessings.length})</h3><div className="demo-ledger">{visibleBlessings.map((blessing, index) => <article key={`${blessing.name}-${index}`}><b>{blessing.name}</b><p>{blessing.message}</p></article>)}</div>
         </section>
-        <footer className="demo-footer demo-reveal">{bride.toUpperCase()} &amp; {groom.toUpperCase()} &nbsp; {copy.bestWishes}<br/><span>{copy.footer} <Link href="/">GetShaadilink.in</Link></span></footer>
+        <footer className="demo-footer demo-reveal">{bride.toUpperCase()} &amp; {groom.toUpperCase()} &nbsp; {copy.bestWishes}<br/><span>{copy.footer} <Link href="/">Vivaah</Link></span></footer>
       </div>}
 
       <div className="demo-floating-controls"><button aria-label={musicOn ? musicLabels[1] : musicLabels[0]} aria-pressed={musicOn} title={musicOn ? musicLabels[1] : musicLabels[0]} onClick={() => void toggleMusic()}>{musicOn ? '♫' : '♪'}</button><a href={`https://wa.me/?text=${shareText}`} target="_blank" rel="noreferrer">{copy.whatsapp}</a><button onClick={() => void copyInvitation()}>{copied ? copy.linkCopied : copy.copyLink}</button></div>
