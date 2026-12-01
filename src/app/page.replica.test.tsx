@@ -87,7 +87,7 @@ describe('interactive invitation preview', () => {
     expect(page).toHaveAttribute('data-theme', theme);
     expect(page?.querySelector(`.ceremony-${theme}`)).toBeInTheDocument();
     expect(page?.querySelectorAll(`.petals-${theme} i`)).toHaveLength(24);
-    expect(container.querySelector('audio')).not.toHaveAttribute('src');
+    expect(container.querySelector('audio')).toHaveAttribute('src', `/audio/theme-music/${({ jaipur:'main_shayar_to_nahin', diya:'janam_janam_ka_saath_hai', lotus:'aaja_sanam_madhur_chandni', elephant:'gaata_rahe_mera_dil', thread:'ek_pyar_ka_nagma_hai', garland:'pal_pal_dil_ke_paas' } as const)[theme]}.mp3`);
     unmount();
     window.history.replaceState({}, '', '/');
   });
@@ -100,7 +100,7 @@ describe('interactive invitation preview', () => {
     expect(container.querySelector('.demo-page')).toHaveClass('demo-opening');
     expect(container.querySelector('.demo-page')).not.toHaveClass('demo-entered');
     await waitFor(() => expect(screen.getByRole('heading', { name: /Aditi WEDS Karan/ })).toBeInTheDocument(), { timeout: 3000 });
-    expect(play).not.toHaveBeenCalled();
+    expect(play).toHaveBeenCalledTimes(1);
     expect(screen.getByRole('heading', { name: /Aditi WEDS Karan/ })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Mehendi Ceremony' })).toBeInTheDocument();
 
@@ -142,14 +142,16 @@ describe('interactive invitation preview', () => {
     jest.restoreAllMocks();
   });
 
-  it('does not autoplay unlicensed sample music and still supports sharing', async () => {
+  it('keeps the selected theme music available without autoplay and still supports sharing', async () => {
     const play = jest.spyOn(HTMLMediaElement.prototype, 'play').mockResolvedValue(undefined);
     const pause = jest.spyOn(HTMLMediaElement.prototype, 'pause').mockImplementation(() => {});
     render(<DemoPreviewPage />);
     const audio = document.querySelector('audio');
-    expect(audio?.getAttribute('src')).toBeNull();
-    expect(screen.queryByRole('button', { name: 'Play wedding music' })).not.toBeInTheDocument();
+    expect(audio?.getAttribute('src')).toBe('/audio/theme-music/gaata_rahe_mera_dil.mp3');
+    expect(screen.getByRole('button', { name: 'Play wedding music' })).toBeInTheDocument();
     expect(play).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole('button', { name: 'Play wedding music' }));
+    await waitFor(() => expect(play).toHaveBeenCalledTimes(1));
     expect(pause).not.toHaveBeenCalled();
     expect(screen.getByRole('link', { name: 'WHATSAPP INVITE' })).toHaveAttribute('href', expect.stringContaining('wa.me'));
     expect(screen.getByRole('button', { name: 'COPY LINK' })).toBeEnabled();
